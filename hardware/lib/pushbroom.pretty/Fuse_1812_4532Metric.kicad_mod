@@ -131,4 +131,15 @@
 		(uuid "c68742cb-1225-483c-a8b7-54f8c692540e")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3d/R_1812_4532Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

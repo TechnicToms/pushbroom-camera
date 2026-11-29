@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-			(symbol "pushbroom:+5V"
+		(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:C"
+		(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -304,7 +304,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:ESP32-C3-WROOM-02"
+		(symbol "pushbroom:ESP32-C3-WROOM-02"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -743,7 +743,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:GND"
+		(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -858,7 +858,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:R"
+		(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1795,7 +1795,7 @@
 		(dnp no)
 		(uuid "48a3c0e5-67b1-5695-a5a6-4cd113d61b73")
 		(property "Reference" "R1301"
-			(at 82.55 97.79 270)
+			(at 80.518 99.568 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1806,7 +1806,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 82.55 105.41 270)
+			(at 82.042 103.886 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2879,7 +2879,7 @@
 			)
 		)
 		(property "Value" "C_3V3"
-			(at 77.47 97.79 0)
+			(at 74.168 98.044 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

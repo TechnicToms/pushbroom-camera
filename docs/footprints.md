@@ -24,7 +24,7 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | TPS7A2033 | SOT-23-5 (DBV) | `SOT-23-5` | see note below |
 | RP2040 | QFN-56 7 x 7 mm | `QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm` | the RP2040 symbol's own default |
 | W25Q128JV | WSON-8 6 x 5 mm, order W25Q128JVPIQ | `WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm` | Winbond rev F, D2 3.40, E2 4.30 mm |
-| ESP32-C3-WROOM-02 | module | `ESP32-C3-WROOM-02` | KiCad, antenna to the board edge |
+| ESP32-C3-WROOM-02 | module with PCB antenna | `ESP32-C3-WROOM-02` | Espressif datasheet, see antenna below |
 | B140, SMAJ15A | SMA (DO-214AC) | `D_SMA` | pad 1 cathode |
 | Resistors, LED | 0603 | `R_0603_1608Metric`, `LED_0603_1608Metric` | |
 | 100n, 10n, 1n C0G, 33n, 15p, 1u | 0603 | `C_0603_1608Metric` | 1u in 25 V X7R for the 10.5 V rail |
@@ -43,13 +43,13 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | SWD, turntable, spare inputs, GPIO | 2.54 mm SMD pin headers | `PinHeader_1xNN_P2.54mm_Vertical_SMD_Pin1Left`, `PinHeader_2x06_..._SMD` | |
 | Ribbon J2, J1401 | 2 x 13 IDC box header, SMD | `IDC-Header_2x13_P2.54mm_Vertical_SMD` | |
 | SMA test input | edge mount | `SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | |
-| USB-C | HRO TYPE-C-31-M-12 | `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | shell tabs are through-hole, every USB-C socket with 16 contacts has them |
+| USB-C | GCT USB4105-GF-A, 16 contacts, USB 2.0 | `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | same pad names as the HRO TYPE-C-31-M-12 it replaced, chosen because KiCad has its 3D model. Shell tabs are through-hole, every 16-contact socket has them |
 
 Notes.
 
 - TPS7A2033 stays in SOT-23-5. Its leadless version is a 1 x 1 mm X2SON with 0.48 mm pitch, which is hard to align by hand under hot air, and it is a single part.
 - OPA4323 stays in TSSOP-14. The only leadless quad is the OPA4323S with shutdown pins in a WQFN-16.
-- No 3D model ships with KiCad 10 for the USB-C socket, the 1812 PTC, the DGN PowerPAD, the Phoenix terminal and the Keystone test point. The footprints work without them.
+- 3D models. The 1812 PTC uses the 1812 resistor body and the TPS7A49 DGN package the MSOP-8 body with exposed pad (same 3 x 3 mm body and 0.65 mm pitch), both only for the 3D view. The Phoenix terminal and the Keystone test point have no model in KiCad 10.
 
 ## Pin numbers of the leadless packages
 
@@ -63,6 +63,10 @@ The QFN and SON packages number their pins differently from the TSSOP the symbol
 | W25Q128JV | same numbers as the SOIC | pad 9, not connected inside, left open, no vias under it (Winbond) |
 
 The exposed pads are extra hidden pins stacked on the VSS or GND pin of each symbol, so they join that net without changing the drawing.
+
+## ESP32-C3 antenna
+
+The WROOM-02 carries its own PCB antenna, the meander at the narrow end of the module, so nothing extra goes on the board (the WROOM-02U would need a U.FL cable and an external antenna instead). The footprint marks the antenna end and its keep-out zone only as text, it is not a rule area. In the layout the module goes to the outer edge of the controller board with the antenna end overhanging the edge or over a cut-out, and a keep-out rule area (no copper on any layer, no parts) goes under and around the antenna as in the Espressif datasheet. Keep the antenna away from the snap-off edge and from the USB and 12 V cables.
 
 ## Photodiode orientation on the focal plane
 

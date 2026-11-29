@@ -376,4 +376,15 @@
 		(uuid "fdf38f5b-82d4-4eab-ae80-0bcb6af6a8bf")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3d/MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

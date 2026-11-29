@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-			(symbol "pushbroom:Conn_01x04"
+		(symbol "pushbroom:Conn_01x04"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -226,7 +226,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Conn_02x13_Odd_Even"
+		(symbol "pushbroom:Conn_02x13_Odd_Even"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1080,7 +1080,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:GND"
+		(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1195,7 +1195,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:R"
+		(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)

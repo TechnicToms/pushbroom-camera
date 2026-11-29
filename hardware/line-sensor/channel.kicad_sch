@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-			(symbol "pushbroom:+5V"
+		(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:ADG1212"
+		(symbol "pushbroom:ADG1212"
 			(pin_names
 				(offset 0.254)
 			)
@@ -358,6 +358,24 @@
 						(type none)
 					)
 				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin input line
 					(at -1.27 -5.08 90)
 					(length 2.54)
@@ -387,24 +405,6 @@
 						)
 					)
 					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 8.89 2.54 180)
-					(length 2.54)
-					(name "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -854,24 +854,6 @@
 						)
 					)
 				)
-	(pin passive line
-					(at -2.54 -7.62 90)
-					(length 2.54) (hide yes)
-					(name "VSS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin power_in line
 					(at 2.54 -7.62 90)
 					(length 2.54)
@@ -926,10 +908,29 @@
 						)
 					)
 				)
+				(pin passive line
+					(at -2.54 -7.62 90)
+					(length 2.54)
+					(hide yes)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:C"
+		(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1084,7 +1085,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:GND"
+		(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1199,7 +1200,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:MUX36S16"
+		(symbol "pushbroom:MUX36S16"
 			(pin_names
 				(offset 0.762)
 			)
@@ -1282,60 +1283,6 @@
 					)
 					(fill
 						(type background)
-					)
-				)
-				(pin power_in line
-					(at 0 25.4 270)
-					(length 2.54)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "31"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 10.16 12.7 180)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 10.16 10.16 180)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
 					)
 				)
 				(pin passive line
@@ -1500,24 +1447,6 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 10.16 7.62 180)
-					(length 2.54)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "26"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin input line
 					(at 10.16 -15.24 180)
 					(length 2.54)
@@ -1547,6 +1476,42 @@
 						)
 					)
 					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 10.16 10.16 180)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1770,17 +1735,17 @@
 						)
 					)
 				)
-	(pin passive line
-					(at 2.54 -22.86 90)
-					(length 2.54) (hide yes)
-					(name "VSS"
+				(pin no_connect line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "NC"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "33"
+					(number "26"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1806,10 +1771,47 @@
 						)
 					)
 				)
+				(pin power_in line
+					(at 0 25.4 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -22.86 90)
+					(length 2.54)
+					(hide yes)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "33"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:R"
+		(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1949,7 +1951,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:SST4117"
+		(symbol "pushbroom:SST4117"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -2199,7 +2201,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TEMD7000X01"
+		(symbol "pushbroom:TEMD7000X01"
 			(pin_numbers
 				(hide yes)
 			)

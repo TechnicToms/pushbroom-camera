@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-			(symbol "pushbroom:+5V"
+		(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:B140"
+		(symbol "pushbroom:B140"
 			(pin_numbers
 				(hide yes)
 			)
@@ -315,7 +315,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:C"
+		(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -470,7 +470,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:C_Polarized"
+		(symbol "pushbroom:C_Polarized"
 			(pin_numbers
 				(hide yes)
 			)
@@ -647,7 +647,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:GND"
+		(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -762,7 +762,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:L"
+		(symbol "pushbroom:L"
 			(pin_numbers
 				(hide yes)
 			)
@@ -940,7 +940,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:PWR_FLAG"
+		(symbol "pushbroom:PWR_FLAG"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1055,7 +1055,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Polyfuse"
+		(symbol "pushbroom:Polyfuse"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1220,7 +1220,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:R"
+		(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1360,7 +1360,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:SMAJ15A"
+		(symbol "pushbroom:SMAJ15A"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1526,7 +1526,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Screw_Terminal_01x02"
+		(symbol "pushbroom:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1732,7 +1732,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TPS62933F"
+		(symbol "pushbroom:TPS62933F"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1974,7 +1974,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TPS7A2033"
+		(symbol "pushbroom:TPS7A2033"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2161,7 +2161,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TPS7A49"
+		(symbol "pushbroom:TPS7A49"
 			(pin_names
 				(offset 0.762)
 			)
@@ -2411,7 +2411,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TestPoint"
+		(symbol "pushbroom:TestPoint"
 			(pin_numbers
 				(hide yes)
 			)

@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-			(symbol "pushbroom:+5V"
+		(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:C"
+		(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -304,7 +304,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Conn_01x03"
+		(symbol "pushbroom:Conn_01x03"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -491,7 +491,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Conn_02x06_Odd_Even"
+		(symbol "pushbroom:Conn_02x06_Odd_Even"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -939,7 +939,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:Crystal_GND24"
+		(symbol "pushbroom:Crystal_GND24"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1222,7 +1222,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:GND"
+		(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1337,7 +1337,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:LED"
+		(symbol "pushbroom:LED"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1538,7 +1538,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:R"
+		(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1678,7 +1678,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:RP2040"
+		(symbol "pushbroom:RP2040"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2832,7 +2832,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:SW_Push"
+		(symbol "pushbroom:SW_Push"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2996,7 +2996,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:TestPoint"
+		(symbol "pushbroom:TestPoint"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3119,7 +3119,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:USB_C_Receptacle_USB2.0_16P"
+		(symbol "pushbroom:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -3832,7 +3832,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "pushbroom:W25Q128JVS"
+		(symbol "pushbroom:W25Q128JVS"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -7695,7 +7695,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pushbroom:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(property "Footprint" "pushbroom:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 			(at 59.69 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -9775,7 +9775,7 @@
 		(dnp no)
 		(uuid "92f17a9e-289b-5e81-adf0-1a93bdeb490e")
 		(property "Reference" "S1201"
-			(at 154.94 115.57 0)
+			(at 147.828 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9786,7 +9786,7 @@
 			)
 		)
 		(property "Value" "RESET"
-			(at 154.94 118.11 0)
+			(at 148.082 112.776 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9867,7 +9867,7 @@
 			)
 		)
 		(property "Value" "W25Q128JVPIQ"
-			(at 131.572 144.78 90)
+			(at 128.27 149.098 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
