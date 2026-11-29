@@ -55,7 +55,7 @@ If `plot` does not open a window on the Mac, install gnuplot (`brew install gnup
 ngspice -b sim/reset_compare.cir
 ```
 
-Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
+Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist, the circuit is drawn in `reset_compare.svg`. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
 
 ## Changing the circuit
 

@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="660" viewBox="0 0 1060 660" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1060" height="660" fill="#fff"/>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#111">Reset switch comparison as simulated in sim/reset_compare.cir</text>
+  <text x="20" y="50" fill="#555" font-size="12">Same pixel as pixel_3t.cir. The reset switch is reduced to an ideal switch plus three elements whose values change per candidate.</text>
+
+  <!-- switch model box -->
+  <rect x="165" y="175" width="255" height="200" fill="#fff6e8" stroke="#c0640f" stroke-dasharray="6 4" stroke-width="1.4"/>
+  <text x="172" y="192" font-size="12" fill="#c0640f" font-weight="bold">switch model, values per candidate</text>
+
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <!-- ground rail -->
+    <line x1="120" y1="440" x2="920" y2="440"/>
+    <line x1="560" y1="440" x2="560" y2="455"/>
+    <line x1="545" y1="455" x2="575" y2="455"/>
+    <line x1="551" y1="461" x2="569" y2="461"/>
+    <line x1="557" y1="467" x2="563" y2="467"/>
+
+    <!-- VRST -->
+    <line x1="120" y1="230" x2="120" y2="315"/>
+    <circle cx="120" cy="335" r="20"/>
+    <line x1="120" y1="355" x2="120" y2="440"/>
+    <line x1="120" y1="230" x2="180" y2="230"/>
+
+    <!-- S1 -->
+    <circle cx="184" cy="230" r="3.5" fill="#fff"/>
+    <circle cx="246" cy="230" r="3.5" fill="#fff"/>
+    <line x1="187" y1="229" x2="240" y2="210"/>
+    <line x1="250" y1="230" x2="740" y2="230"/>
+
+    <!-- control and VRC -->
+    <line x1="215" y1="221" x2="215" y2="340" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <line x1="215" y1="340" x2="275" y2="340"/>
+    <line x1="215" y1="340" x2="215" y2="385"/>
+    <circle cx="215" cy="405" r="20"/>
+    <path d="M203,412 L208,412 L208,398 L222,398 L222,412 L227,412" stroke-width="1.4"/>
+    <line x1="215" y1="425" x2="215" y2="440"/>
+
+    <!-- CINJ sn to rc -->
+    <line x1="275" y1="230" x2="275" y2="280"/>
+    <line x1="260" y1="280" x2="290" y2="280"/>
+    <line x1="260" y1="290" x2="290" y2="290"/>
+    <line x1="275" y1="290" x2="275" y2="340"/>
+
+    <!-- COFF sn to ground -->
+    <line x1="330" y1="230" x2="330" y2="300"/>
+    <line x1="315" y1="300" x2="345" y2="300"/>
+    <line x1="315" y1="310" x2="345" y2="310"/>
+    <line x1="330" y1="310" x2="330" y2="440"/>
+
+    <!-- ILK current source -->
+    <line x1="385" y1="230" x2="385" y2="285"/>
+    <circle cx="385" cy="305" r="20"/>
+    <line x1="385" y1="292" x2="385" y2="320" marker-end="url(#a)"/>
+    <line x1="385" y1="325" x2="385" y2="440"/>
+
+    <!-- DPD -->
+    <line x1="470" y1="230" x2="470" y2="318"/>
+    <line x1="455" y1="318" x2="485" y2="318"/>
+    <path d="M455,345 L485,345 L470,318 z" fill="#111"/>
+    <line x1="470" y1="345" x2="470" y2="440"/>
+    <line x1="428" y1="296" x2="450" y2="312" marker-end="url(#a)" stroke-width="1.4"/>
+    <line x1="428" y1="314" x2="450" y2="330" marker-end="url(#a)" stroke-width="1.4"/>
+
+    <!-- IPH -->
+    <line x1="540" y1="230" x2="540" y2="315"/>
+    <circle cx="540" cy="335" r="20"/>
+    <line x1="540" y1="322" x2="540" y2="350" marker-end="url(#a)"/>
+    <line x1="540" y1="355" x2="540" y2="440"/>
+
+    <!-- IDK -->
+    <line x1="610" y1="230" x2="610" y2="315"/>
+    <circle cx="610" cy="335" r="20"/>
+    <line x1="610" y1="322" x2="610" y2="350" marker-end="url(#a)"/>
+    <line x1="610" y1="355" x2="610" y2="440"/>
+
+    <!-- CBRD -->
+    <line x1="680" y1="230" x2="680" y2="330"/>
+    <line x1="665" y1="330" x2="695" y2="330"/>
+    <line x1="665" y1="340" x2="695" y2="340"/>
+    <line x1="680" y1="340" x2="680" y2="440"/>
+
+    <!-- J1 -->
+    <line x1="740" y1="230" x2="765" y2="230" marker-end="url(#a)"/>
+    <line x1="765" y1="200" x2="765" y2="260" stroke-width="3"/>
+    <line x1="765" y1="208" x2="800" y2="208"/>
+    <line x1="800" y1="208" x2="800" y2="90"/>
+    <line x1="765" y1="252" x2="800" y2="252"/>
+    <line x1="800" y1="252" x2="800" y2="300"/>
+    <line x1="770" y1="90" x2="830" y2="90" stroke-width="2.5"/>
+
+    <!-- out -->
+    <line x1="800" y1="300" x2="970" y2="300"/>
+    <circle cx="970" cy="300" r="4" fill="#fff"/>
+    <line x1="855" y1="300" x2="855" y2="335"/>
+    <rect x="845" y="335" width="20" height="50"/>
+    <line x1="855" y1="385" x2="855" y2="440"/>
+    <line x1="920" y1="300" x2="920" y2="365"/>
+    <line x1="905" y1="365" x2="935" y2="365"/>
+    <line x1="905" y1="375" x2="935" y2="375"/>
+    <line x1="920" y1="375" x2="920" y2="440"/>
+  </g>
+
+  <g fill="#111">
+    <circle cx="275" cy="230" r="3.5"/><circle cx="330" cy="230" r="3.5"/><circle cx="385" cy="230" r="3.5"/>
+    <circle cx="470" cy="230" r="3.5"/><circle cx="540" cy="230" r="3.5"/><circle cx="610" cy="230" r="3.5"/>
+    <circle cx="680" cy="230" r="3.5"/><circle cx="215" cy="340" r="3.5"/>
+    <circle cx="800" cy="300" r="3.5"/><circle cx="855" cy="300" r="3.5"/><circle cx="920" cy="300" r="3.5"/>
+    <circle cx="215" cy="440" r="3.5"/><circle cx="330" cy="440" r="3.5"/><circle cx="385" cy="440" r="3.5"/>
+    <circle cx="470" cy="440" r="3.5"/><circle cx="540" cy="440" r="3.5"/><circle cx="610" cy="440" r="3.5"/>
+    <circle cx="680" cy="440" r="3.5"/><circle cx="855" cy="440" r="3.5"/><circle cx="560" cy="440" r="3.5"/>
+  </g>
+
+  <!-- labels -->
+  <g fill="#111">
+    <text x="45" y="330" font-weight="bold">VRST</text><text x="45" y="346">3.5 V</text>
+    <text x="126" y="326" font-size="12">+</text>
+    <text x="190" y="212" font-weight="bold">S1</text><text x="190" y="252" font-size="11" fill="#555">ideal</text>
+    <text x="155" y="410" font-weight="bold">VRC</text><text x="226" y="356" font-size="12">rc</text>
+    <text x="250" y="270" font-weight="bold" font-size="12">CINJ</text><text x="282" y="304" font-size="11">qinj/5</text>
+    <text x="337" y="290" font-weight="bold" font-size="12">COFF</text><text x="337" y="328" font-size="11">coff</text>
+    <text x="392" y="275" font-weight="bold" font-size="12">ILK</text><text x="392" y="342" font-size="11">ileak</text>
+
+    <text x="478" y="372" font-weight="bold">DPD</text>
+    <text x="564" y="330" font-weight="bold">IPH</text><text x="564" y="346" font-size="12">250p</text>
+    <text x="634" y="330" font-weight="bold">IDK</text><text x="634" y="346" font-size="12">2p</text>
+    <text x="690" y="320" font-weight="bold">CBRD</text><text x="690" y="358" font-size="12">1p</text>
+
+    <text x="520" y="215" font-weight="bold" font-size="15">sn</text>
+    <text x="715" y="170" font-size="12">SST4117 n-JFET</text><text x="745" y="185" font-weight="bold">J1</text>
+    <text x="746" y="225" font-size="11">G</text><text x="804" y="204" font-size="11">D</text><text x="804" y="266" font-size="11">S</text>
+    <text x="835" y="94" font-weight="bold">VDD 5 V</text>
+    <text x="978" y="296" font-weight="bold">out</text><text x="978" y="312" font-size="12">to mux</text>
+    <text x="872" y="355" font-weight="bold">RL</text><text x="872" y="371" font-size="12">220k</text>
+    <text x="937" y="360" font-weight="bold">CL</text><text x="937" y="388" font-size="12">10p</text>
+
+    <text x="30" y="485" font-size="12">VRC reset pulse 0/5 V, 1 ms every 20 ms (high closes S1).</text>
+    <text x="30" y="500" font-size="12">CINJ from the 5 V control step injects qinj into sn when S1 opens. COFF and ILK are the off capacitance and leakage of the switch pin on sn.</text>
+    <text x="30" y="515" font-size="12">DPD is the TEMD7000X01, IDK the photodiode plus JFET gate leakage. Each candidate runs once dark and once at 250 pA.</text>
+  </g>
+
+  <!-- candidate table -->
+  <g font-size="12" fill="#111">
+    <rect x="30" y="530" width="1000" height="112" fill="#fafafa" stroke="#bbb"/>
+    <text x="45" y="550" font-weight="bold">Candidate</text>
+    <text x="165" y="550" font-weight="bold">qinj</text>
+    <text x="235" y="550" font-weight="bold">CINJ</text>
+    <text x="305" y="550" font-weight="bold">coff</text>
+    <text x="370" y="550" font-weight="bold">ileak (typ)</text>
+    <text x="470" y="550" font-weight="bold">source of the numbers</text>
+    <text x="800" y="550" font-weight="bold">swing at 250 pA, last run</text>
+    <line x1="40" y1="557" x2="1020" y2="557" stroke="#bbb"/>
+    <text x="45" y="575">ideal</text><text x="165" y="575">1 pC</text><text x="235" y="575">0.2 pF</text><text x="305" y="575">0</text><text x="370" y="575">0</text><text x="470" y="575">reference</text><text x="800" y="575">1.35 V</text>
+    <text x="45" y="593">TMUX1112</text><text x="165" y="593">1.5 pC</text><text x="235" y="593">0.3 pF</text><text x="305" y="593">7 pF</text><text x="370" y="593">5 pA</text><text x="470" y="593">TI datasheet SCDS408C, 5 V table</text><text x="800" y="593">0.43 V</text>
+    <text x="45" y="611">ADG611</text><text x="165" y="611">1 pC</text><text x="235" y="611">0.2 pF</text><text x="305" y="611">5 pF</text><text x="370" y="611">10 pA</text><text x="470" y="611">ADI product page (unverified)</text><text x="800" y="611">0.55 V</text>
+    <text x="45" y="629" font-weight="bold">ADG1212</text><text x="165" y="629">0.3 pC</text><text x="235" y="629">0.06 pF</text><text x="305" y="629">1.2 pF</text><text x="370" y="629">20 pA</text><text x="470" y="629">ADI datasheet Rev. C, single supply table (chosen)</text><text x="800" y="629" font-weight="bold">1.10 V</text>
+  </g>
+</svg>
