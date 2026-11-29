@@ -18,3 +18,16 @@
 .model JSST4117_LO NJF(VTO=-0.6 BETA=83u LAMBDA=0.005 CGS=1.5p CGD=1.5p IS=1e-17 RD=50 RS=50)
 * high IDSS, 90 uA
 .model JSST4117_HI NJF(VTO=-1.8 BETA=28u LAMBDA=0.005 CGS=1.5p CGD=1.5p IS=1e-17 RD=50 RS=50)
+
+* ADG1212, one switch channel, as used for the pixel reset.
+* Pins D (to VRST), S (to the sense node, S has the lower off capacitance), IN.
+* Ideal switch plus charge injection (0.3 pC for a 5 V control step),
+* source off capacitance 1.2 pF and off leakage 20 pA typ (100 pA max at 25 C).
+* Supply pins are not modelled. Switch is on for IN high (VIH 2.0 V, VIL 0.8 V).
+.subckt ADG1212_CH D S IN
+S1   D S IN 0 SWADG
+.model SWADG SW(VT=1.4 VH=0.1 RON=300 ROFF=1e14)
+CINJ IN S 0.06p
+COFF S 0 1.2p
+ILK  S 0 20p
+.ends
