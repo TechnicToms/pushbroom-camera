@@ -19,6 +19,13 @@ I'm Tom, an electrical engineer (B.Sc./M.Sc. Paderborn) doing a PhD in planetary
 - **Scanning upgrade.** Rotating 45° front-surface mirror (about 40 x 60 mm) in front of the lens, camera fixed. Mirror steps are half the IFOV (0.202°, about 9 microsteps), the range is about ±30°, and the low mass allows about 15 ms per line. Image comes out mirrored.
 - **EMI.** Stepper driver and motor wiring away from the focal plane board, separate supply return, quiet chopper mode or reduced current during exposure. Compare dark frames with the motor powered and unpowered.
 
+## Pixel-proto board (planned)
+
+- **Layout.** One PCB with two sections separated by a breakaway line (mouse bites). Signals cross the line only through pin headers on both sides with jumpers, so both parts still work after snapping.
+- **Pixel part.** Two identical pixel channels that differ only in the reset switch (ADG1212 and TMUX1112), SST4117 followers, output buffers so a scope cable does not load the pixel, guard rings around the sense nodes driven from the follower outputs, adjustable VRST, 1k series resistor in each IN line (protects the switch logic input, 3 ns delay). 12 V input from the lab supply, low-noise LDO to 5 V (about 10 mA, 70 mW loss), ADG1212 supply at 12 V or 5 V by jumper. Headers for the reset input and the analog outputs, so bench instruments can drive it alone.
+- **Controller part.** RP2040 bare chip (QSPI flash, 12 MHz crystal, USB for programming and data), PIO generates the reset and CDS sample timing. 16-bit SAR ADC on SPI, CDS done digitally (reset sample minus signal sample). ESP32-C3 module as WiFi coprocessor on UART, antenna at the outer board edge, data rate is only about 13 kB/s for 128 px at 50 lines/s. Buck converter 12 V to 3.3 V sized for about 1 A because of the roughly 350 mA transmit peaks, bulk capacitor at the module. Firmware transmits only between exposures, compare dark frames with WiFi on and off.
+- **Order of work.** Complete board schematic, then layout, then one order for PCB and parts (the layout fixes the packages).
+
 ## Build order
 
 1. Single 3T pixel with one TEMD7000X01, in ngspice and on a small test board. Measure sense node capacitance, leakage, conversion gain, linearity, noise and full well. This fixes the follower part and reset timing for all 128 pixels.
@@ -43,7 +50,7 @@ Later extensions are multispectral rows under filter strips, time delay integrat
 - Reset switch candidates compared in `sim/reset_compare.cir` (ideal, TMUX1112, ADG611, ADG1212).
 - KiCad project `hardware/pixel-proto` created, own libraries in `hardware/lib` (`pushbroom.kicad_sym`, `pushbroom.pretty`, `3d/`), STEP and WRL files go through Git LFS.
 - Pixel drawn in `pixel-proto.kicad_sch` and simulated in KiCad (setup in `pixel-proto.wbk`), result matches `sim/pixel_3t.cir` (reset level 3.47 V, 1.10 V swing at 250 pA). Own ADG1212 symbol in `pushbroom.kicad_sym`, four switch units plus a power unit, simulation model `ADG1212_CH` pre-assigned for unit A. KiCad simulation pitfalls are listed in `sim/README.md`. Remaining symbols (R, C, D_Photo, Q_NJFET_DGS, sources, power) still come from the global libraries.
-- Next is ordering bench parts, footprints for the pixel-proto board (TSSOP-16, SOT-23, 0805), and placing ADG1212 units B to D with their IN pins tied to GND.
+- Next is the complete pixel-proto board schematic (see the section above), then footprints and layout, then one combined order. Unused ADG1212 units B to D get their IN pins tied to GND.
 - Photodiode chosen is the Vishay TEMD7000X01 (0805, 0.23 mm², 350 to 1120 nm, about 2 pF junction capacitance at 0 V). The TEMD6200FX01 (eye-matched, 430 to 610 nm) was considered but dropped because of discontinuation notices and long lead times. LEDs as detectors were also considered and give roughly 100x less signal.
 - Grayscale first. A screw-in UV/IR-cut filter on the lens removes the NIR response. Bench tests on pixel-proto run without a filter.
 - Plan changed from a 32-pixel line on a full-frame SLR lens to 128 pixels on a 180 mm enlarger lens, built directly without an intermediate 8-pixel strip. Scanning with a turntable for testing, mirror scanner as a later upgrade. A sliding sensor in the focal plane was rejected because the image circle limits it to about 100 lines.
