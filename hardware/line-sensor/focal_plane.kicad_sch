@@ -3377,7 +3377,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 156.21 0)
+			(at 340.36 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3534,7 +3534,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 166.37 0)
+			(at 340.36 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3611,7 +3611,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 248.92 157.48 0)
+			(at 245.11 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3848,7 +3848,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 148.59 0)
+			(at 340.36 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3925,7 +3925,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 176.53 0)
+			(at 340.36 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4002,7 +4002,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 146.05 0)
+			(at 340.36 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4079,7 +4079,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 151.13 0)
+			(at 340.36 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4156,7 +4156,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 287.02 207.01 0)
+			(at 283.21 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4233,7 +4233,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 158.75 0)
+			(at 340.36 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4310,7 +4310,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 326.39 173.99 0)
+			(at 322.58 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4387,7 +4387,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 256.54 207.01 0)
+			(at 252.73 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4616,7 +4616,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 241.3 207.01 0)
+			(at 237.49 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4693,7 +4693,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 161.29 0)
+			(at 340.36 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4770,7 +4770,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 163.83 0)
+			(at 340.36 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5167,7 +5167,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 271.78 207.01 0)
+			(at 267.97 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5324,7 +5324,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 173.99 0)
+			(at 340.36 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5561,7 +5561,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 326.39 176.53 0)
+			(at 322.58 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5638,7 +5638,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 344.17 153.67 0)
+			(at 340.36 156.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
