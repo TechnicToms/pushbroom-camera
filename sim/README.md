@@ -49,6 +49,14 @@ quit
 
 If `plot` does not open a window on the Mac, install gnuplot (`brew install gnuplot`) and use `gnuplot pl v(sn) v(out)` instead. The waveforms of every sweep point are also in `sim/out/pixel_3t_iph_*` as plain text columns (time, v(sn), v(out), v(rc)) for plotting in Python.
 
+## Reset switch comparison
+
+```
+ngspice -b sim/reset_compare.cir
+```
+
+Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
+
 ## Changing the circuit
 
 Circuit values sit in the `.param` block at the top of `pixel_3t.cir`. Edit, save, run again.
@@ -61,6 +69,6 @@ Before each run, predict the result by hand with dV = I t / C, then compare.
 
 1. Run the netlist unchanged and reproduce the table (250 pA gives about 1.48 V at the sense node).
 2. Worst case JFET. Set `rload = 100k` and change the model of `J1` to `JSST4117_LO` (IDSS 30 µA). VGS after reset turns positive, so the gate junction is no longer reverse biased. Then try 220k again.
-3. Reset charge injection. Set `cinj = 5p`, roughly a 2N7002 used as the reset switch, and look at the reset level with `plot v(sn)`. Compare with 0.2p.
+3. Reset switch. Set `qinj = 25p` and `coff = 5p`, roughly a 2N7002 used as the reset switch, and look at the reset level with `plot v(sn)` and at the swing. Compare with the ADG1212 values (0.3p and 1.2p).
 4. Linearity fix. Add a fixed 2.2 pF capacitor from `sn` to ground and see how C_eff varies across the sweep, and what it costs in swing.
-5. Leakage. Set `idark = 20p` (roughly the photodiode at 50 °C) and see how much of the indoor signal it eats.
+5. Leakage. Set `ileak = 100p` (ADG1212 maximum at 25 °C) and see how much of the indoor signal it eats. Leakage roughly doubles every 8 to 10 °C.

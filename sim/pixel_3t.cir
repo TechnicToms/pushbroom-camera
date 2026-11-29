@@ -12,9 +12,12 @@
 .param vdd   = 5
 .param vrst  = 3.5      ; reset level, sets the photodiode reverse bias
 .param iph   = 250p     ; photocurrent, 250 pA = indoor scene at f/5.6
-.param idark = 2p       ; total leakage at the sense node (diode, switch, gate)
+.param idark = 2p       ; photodiode plus JFET gate leakage
 .param cbrd  = 1p       ; pads, traces, guard ring
-.param cinj  = 0.2p     ; reset switch control to sense node coupling
+* reset switch ADG1212, one channel (see reset_compare.cir for the sources)
+.param qinj  = 0.3p     ; charge injected into the sense node when it opens
+.param coff  = 1.2p     ; off capacitance of the switch pin on the sense node
+.param ileak = 20p      ; off leakage, typ at 25 C (max 100 pA)
 .param rload = 220k     ; follower source load, 100k forward-biases the gate
 *                         of a low-IDSS (30 uA) part right after reset
 .param cload = 10p      ; mux input plus trace
@@ -28,11 +31,13 @@ VRST vrst 0 {vrst}
 VRC  rc   0 PULSE(0 5 0 1u 1u {trst} {tper})
 
 * ---------------------------------------------------------------- reset switch
-* Ideal switch plus a coupling capacitor that models charge injection.
-* Replace with a real part model once the reset device is chosen.
+* ADG1212 reduced to an ideal switch plus three elements, charge injection
+* (capacitor qinj / 5 V from the 0 to 5 V control), off capacitance and leakage.
 S1   vrst sn rc 0 SWRST
-.model SWRST SW(VT=2.5 VH=0.1 RON=200 ROFF=1e14)
-CINJ rc sn {cinj}
+.model SWRST SW(VT=2.5 VH=0.1 RON=300 ROFF=1e14)
+CINJ rc sn {qinj/5}
+COFF sn 0 {coff}
+ILK  sn 0 {ileak}
 
 * ---------------------------------------------------------------- photodiode
 * anode to ground, cathode on the sense node
@@ -56,6 +61,8 @@ set wr_vecnames
 shell mkdir -p sim/out
 echo
 echo "   iph        dV_sn [V]   dV_out [V]   follower gain   C_eff [pF]   VGS after reset [V]"
+* dark run first, its drop is subtracted when C_eff is computed
+set dsn0 = 0
 foreach ip 0 50p 250p 500p 1n
   alterparam iph = $ip
   reset
@@ -67,11 +74,13 @@ foreach ip 0 50p 250p 500p 1n
   let dsn  = sn1 - sn2
   let dout = out1 - out2
   let gain = dout / dsn
-  let ip_val = $ip + 1e-30
-  let ceff = ip_val * 18.8e-3 / dsn * 1e12
+  let ceff = $ip * 18.8e-3 / (dsn - $dsn0 + 1e-30) * 1e12
   let vgs  = sn1 - out1
   echo "  $ip       $&dsn     $&dout     $&gain     $&ceff     $&vgs"
   wrdata sim/out/pixel_3t_iph_$ip v(sn) v(out) v(rc)
+  if $dsn0 = 0
+    set dsn0 = $&dsn
+  end
 end
 * VGS must stay below about -0.15 V, otherwise the JFET gate junction leaks.
 * In interactive mode you stay at the prompt with the last run (1 nA) loaded,

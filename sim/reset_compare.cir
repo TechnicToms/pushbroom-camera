@@ -1,0 +1,169 @@
+* Reset switch comparison for the 3T pixel
+*
+* Run from the repo root with   ngspice -b sim/reset_compare.cir
+*
+* Same pixel as pixel_3t.cir. Each candidate switch is modelled by three numbers
+*   qinj  charge injected into the sense node when the switch opens
+*         (modelled as a capacitor qinj / 5 V from the 0 to 5 V control line)
+*   coff  off capacitance of the switch pin on the sense node, the other pin
+*         sits on VRST which is AC ground, so it simply adds to the node
+*   ileak off leakage of that pin, added to the 2 pA of the photodiode and JFET
+* Connect the pin with the lower off capacitance to the sense node.
+*
+* Candidate numbers (typ, 25 C, 5 V single supply)
+*   ideal     reference, only the 0.2 pF coupling of pixel_3t.cir
+*   TMUX1112  TI datasheet SCDS408C, QC -1.5 pC (VS = 1 V), CS(off) 7 pF,
+*             CD(off) 10 pF, IS(off) +-5 pA typ, +-80 pA max at 25 C
+*   ADG611    ADI product page, 1 pC, 10 pA typ, CS(off) about 5 pF (unverified)
+*   ADG1212   ADI datasheet ADG1211/1212/1213 Rev. C, single supply table
+*             (VDD 12 V, allowed 5 V to 16.5 V), charge injection 0 pC typ at
+*             VS 6 V (-0.3 pC dual supply, 0.3 pC used here), CS(off) 1.2 pF typ,
+*             1.4 pF max, IS(off) +-20 pA typ, +-100 pA max at 25 C.
+*             ADG1212 is the logic-high-on version of the ADG1211.
+
+.include models/pixel.lib
+
+* ---------------------------------------------------------------- parameters
+.param vdd   = 5
+.param vrst  = 3.5
+.param iph   = 250p
+.param idark = 2p       ; photodiode plus JFET gate
+.param cbrd  = 1p
+.param rload = 220k
+.param cload = 10p
+.param tper  = 20m
+.param trst  = 1m
+* switch parameters, overwritten per candidate in the control block
+.param qinj  = 1p
+.param coff  = 0
+.param ileak = 0
+
+* ---------------------------------------------------------------- circuit
+VDD  vdd  0 {vdd}
+VRST vrst 0 {vrst}
+VRC  rc   0 PULSE(0 5 0 1u 1u {trst} {tper})
+
+S1   vrst sn rc 0 SWRST
+.model SWRST SW(VT=2.5 VH=0.1 RON=200 ROFF=1e14)
+CINJ rc sn {qinj/5}
+COFF sn 0 {coff+1e-18}
+ILK  sn 0 {ileak}
+
+DPD  0 sn DTEMD
+IPH  sn 0 {iph}
+IDK  sn 0 {idark}
+CBRD sn 0 {cbrd}
+
+J1   vdd sn out JSST4117
+RL   out 0 {rload}
+CL   out 0 {cload}
+
+* ---------------------------------------------------------------- analysis
+.control
+* One block per candidate. ngspice vectors do not survive a new run,
+* so results are carried over as variables (set x = $&vec).
+echo
+echo "  switch      reset level [V]  dV_out at 250 pA [V]  C_eff [pF]  dark [mV/frame]  dark/signal [%]"
+
+* ---- ideal
+alterparam qinj = 1p
+alterparam coff = 0
+alterparam ileak = 0
+alterparam iph = 250p
+reset
+tran 5u 41m
+meas tran rl   FIND v(sn)  AT=21.1m
+meas tran sn2  FIND v(sn)  AT=39.9m
+meas tran out1 FIND v(out) AT=21.1m
+meas tran out2 FIND v(out) AT=39.9m
+let dout = out1 - out2
+let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
+set rlv = $&rl
+set doutv = $&dout
+set ceffv = $&ceff
+alterparam iph = 0
+reset
+tran 5u 41m
+meas tran d1 FIND v(out) AT=21.1m
+meas tran d2 FIND v(out) AT=39.9m
+let dark = (d1 - d2) * 1000
+let ratio = (d1 - d2) / $doutv * 100
+echo "  ideal       $rlv       $doutv       $ceffv       $&dark       $&ratio"
+
+* ---- TMUX1112
+alterparam qinj = 1.5p
+alterparam coff = 7p
+alterparam ileak = 5p
+alterparam iph = 250p
+reset
+tran 5u 41m
+meas tran rl   FIND v(sn)  AT=21.1m
+meas tran sn2  FIND v(sn)  AT=39.9m
+meas tran out1 FIND v(out) AT=21.1m
+meas tran out2 FIND v(out) AT=39.9m
+let dout = out1 - out2
+let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
+set rlv = $&rl
+set doutv = $&dout
+set ceffv = $&ceff
+alterparam iph = 0
+reset
+tran 5u 41m
+meas tran d1 FIND v(out) AT=21.1m
+meas tran d2 FIND v(out) AT=39.9m
+let dark = (d1 - d2) * 1000
+let ratio = (d1 - d2) / $doutv * 100
+echo "  TMUX1112       $rlv       $doutv       $ceffv       $&dark       $&ratio"
+
+* ---- ADG611
+alterparam qinj = 1p
+alterparam coff = 5p
+alterparam ileak = 10p
+alterparam iph = 250p
+reset
+tran 5u 41m
+meas tran rl   FIND v(sn)  AT=21.1m
+meas tran sn2  FIND v(sn)  AT=39.9m
+meas tran out1 FIND v(out) AT=21.1m
+meas tran out2 FIND v(out) AT=39.9m
+let dout = out1 - out2
+let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
+set rlv = $&rl
+set doutv = $&dout
+set ceffv = $&ceff
+alterparam iph = 0
+reset
+tran 5u 41m
+meas tran d1 FIND v(out) AT=21.1m
+meas tran d2 FIND v(out) AT=39.9m
+let dark = (d1 - d2) * 1000
+let ratio = (d1 - d2) / $doutv * 100
+echo "  ADG611       $rlv       $doutv       $ceffv       $&dark       $&ratio"
+
+* ---- ADG1212
+alterparam qinj = 0.3p
+alterparam coff = 1.2p
+alterparam ileak = 20p
+alterparam iph = 250p
+reset
+tran 5u 41m
+meas tran rl   FIND v(sn)  AT=21.1m
+meas tran sn2  FIND v(sn)  AT=39.9m
+meas tran out1 FIND v(out) AT=21.1m
+meas tran out2 FIND v(out) AT=39.9m
+let dout = out1 - out2
+let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
+set rlv = $&rl
+set doutv = $&dout
+set ceffv = $&ceff
+alterparam iph = 0
+reset
+tran 5u 41m
+meas tran d1 FIND v(out) AT=21.1m
+meas tran d2 FIND v(out) AT=39.9m
+let dark = (d1 - d2) * 1000
+let ratio = (d1 - d2) / $doutv * 100
+echo "  ADG1212       $rlv       $doutv       $ceffv       $&dark       $&ratio"
+.endc
+
+.end
