@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0640f"/></marker>
+  </defs>
+  <rect width="1300" height="760" fill="#fff"/>
+  <text x="20" y="32" font-size="20" font-weight="bold" fill="#111">Schematic hierarchy, hardware/line-sensor</text>
+  <text x="20" y="52" fill="#555">Sheets, their contents and the signals between them. Details and values in docs/schematic-plan.md.</text>
+  <g font-size="12">
+    <line x1="900" y1="28" x2="930" y2="28" stroke="#2e7d32" stroke-width="2.5"/><text x="936" y="32" fill="#2e7d32">analog</text>
+    <line x1="1000" y1="28" x2="1030" y2="28" stroke="#1f5fa8" stroke-width="2"/><text x="1036" y="32" fill="#1f5fa8">digital</text>
+    <line x1="1100" y1="28" x2="1130" y2="28" stroke="#c0640f" stroke-width="2"/><text x="1136" y="32" fill="#c0640f">power</text>
+  </g>
+
+  <!-- root -->
+  <rect x="520" y="70" width="260" height="46" rx="6" fill="#f7f7f7" stroke="#555"/>
+  <text x="650" y="92" text-anchor="middle" font-weight="bold">line-sensor.kicad_sch</text>
+  <text x="650" y="108" text-anchor="middle" font-size="11" fill="#555">root, two sheet symbols</text>
+  <line x1="600" y1="116" x2="420" y2="150" stroke="#555" stroke-width="1.4"/>
+  <line x1="700" y1="116" x2="1080" y2="150" stroke="#555" stroke-width="1.4"/>
+
+  <!-- focal plane board -->
+  <rect x="20" y="150" width="880" height="590" rx="8" fill="#f2f8f2" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="35" y="174" font-weight="bold" font-size="14" fill="#1b5e20">focal_plane.kicad_sch  (focal plane board)</text>
+
+  <!-- focal_power -->
+  <rect x="40" y="195" width="270" height="270" rx="6" fill="#fff8f0" stroke="#c0640f"/>
+  <text x="52" y="216" font-weight="bold" fill="#8a4508">focal_power.kicad_sch</text>
+  <g font-size="11" fill="#111">
+    <text x="52" y="238">J1 screw terminal 12 V</text>
+    <text x="52" y="254">D1 B140, F1 PTC 0.2 A, D2 SMAJ15A, C1 47 µF</text>
+    <text x="52" y="276">U1 TPS7A49 → 5V_PIX (R1 324k)</text>
+    <text x="52" y="292">U2 TPS7A49 → 5V_A (R1 324k)</text>
+    <text x="52" y="308">U3 TPS7A49 → 10V5_SW (R1 787k)</text>
+    <text x="52" y="324" fill="#555">each R2 100k, C_FF and C_NR 10 nF, 10 µF in/out</text>
+    <text x="52" y="346">JP1 solder jumper → VDD_SW</text>
+    <text x="52" y="362" fill="#555">10V5_SW by default, 5V_A for comparison</text>
+    <text x="52" y="384">VRST: 2.2k, 5k trimmer, 6.2k from 5V_PIX</text>
+    <text x="52" y="400">U4 OPA320 buffer, 22 Ω, 4.7 µF</text>
+    <text x="52" y="416" fill="#555">adjustable 2.32 to 4.20 V</text>
+    <text x="52" y="438">test points on every rail and VRST</text>
+  </g>
+
+  <!-- channel x8 -->
+  <rect x="356" y="203" width="300" height="300" rx="6" fill="#eef5ee" stroke="#9bbf9b"/>
+  <rect x="350" y="197" width="300" height="300" rx="6" fill="#f6faf6" stroke="#9bbf9b"/>
+  <rect x="344" y="191" width="300" height="300" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="356" y="212" font-weight="bold" fill="#1b5e20">channel.kicad_sch   x8 (CH1 to CH8)</text>
+  <g stroke="#111" stroke-width="1.3" fill="none">
+    <rect x="360" y="228" width="160" height="96" rx="4" stroke="#9bbf9b"/>
+    <line x1="380" y1="262" x2="380" y2="290"/><path d="M372,290 L388,290 L380,276 z" fill="#111"/>
+    <line x1="380" y1="262" x2="430" y2="262"/>
+    <line x1="430" y1="250" x2="430" y2="274" stroke-width="2.4"/>
+    <line x1="430" y1="254" x2="448" y2="254"/><line x1="448" y1="254" x2="448" y2="240"/>
+    <line x1="430" y1="270" x2="448" y2="270"/><line x1="448" y1="270" x2="448" y2="300"/>
+    <rect x="443" y="284" width="10" height="16"/>
+    <line x1="448" y1="276" x2="510" y2="276"/>
+    <line x1="400" y1="262" x2="400" y2="246"/><circle cx="400" cy="243" r="2"/><line x1="402" y1="242" x2="416" y2="236"/>
+  </g>
+  <g font-size="10" fill="#111">
+    <text x="366" y="243">x16</text>
+    <text x="362" y="316">TEMD7000X01</text>
+    <text x="450" y="250">SST4117</text>
+    <text x="457" y="297">220k</text>
+    <text x="395" y="232">ADG1212</text>
+    <text x="474" y="272">PIXk</text>
+    <text x="384" y="258">SNk</text>
+  </g>
+  <path d="M535,232 L572,250 L572,300 L535,318 z" fill="#e8f3e8" stroke="#2e7d32" stroke-width="1.4"/>
+  <text x="553" y="278" text-anchor="middle" font-size="10" font-weight="bold">16:1</text>
+  <line x1="520" y1="276" x2="535" y2="276" stroke="#2e7d32" stroke-width="1.8"/>
+  <g font-size="11" fill="#111">
+    <text x="356" y="346">16 pixels: photodiode, follower, 220k load</text>
+    <text x="356" y="362">4 x ADG1212, all 16 switches used</text>
+    <text x="356" y="378">1 x MUX36S16, EN tied to 5V_A</text>
+    <text x="356" y="394">100 nF at every switch and mux IC</text>
+    <text x="356" y="416" fill="#555">sheet pins: VRST, RST, A0 to A3, MUX_OUT</text>
+    <text x="356" y="432" fill="#555">rails by power symbol: 5V_PIX, 5V_A,</text>
+    <text x="356" y="448" fill="#555">VDD_SW, 10V5_SW, GND</text>
+    <text x="356" y="470" fill="#555">SN nets in net class SENSE (guard ring, short)</text>
+  </g>
+  <text x="580" y="270" font-size="10" fill="#2e7d32">MUX_OUT</text>
+
+  <!-- buffers -->
+  <rect x="690" y="195" width="190" height="170" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="702" y="216" font-weight="bold" fill="#1b5e20">buffers.kicad_sch</text>
+  <path d="M712,240 L712,280 L745,260 z" fill="#fff" stroke="#2e7d32" stroke-width="1.4"/>
+  <rect x="755" y="255" width="22" height="10" fill="#fff" stroke="#111"/>
+  <line x1="745" y1="260" x2="755" y2="260" stroke="#111"/><line x1="777" y1="260" x2="800" y2="260" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+  <g font-size="11" fill="#111">
+    <text x="702" y="300">2 x OPA4323, 8 followers</text>
+    <text x="702" y="316">75 Ω at every output</text>
+    <text x="702" y="332">on 5V_A, 100 nF + 1 µF</text>
+    <text x="702" y="352" fill="#555">MUX_OUT1..8 in, CH1..8 out</text>
+  </g>
+  <text x="757" y="250" font-size="10">75 Ω</text>
+
+  <!-- connector -->
+  <rect x="690" y="395" width="190" height="215" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="702" y="416" font-weight="bold" fill="#123e70">J2, 2 x 13 IDC</text>
+  <g font-size="11" fill="#111">
+    <text x="702" y="438">pins 1 to 16: CH1 to CH8,</text>
+    <text x="702" y="454">each next to a GND wire</text>
+    <text x="702" y="474">17 RST_IN, 19 to 22 A0 to A3</text>
+    <text x="702" y="490">rest GND, no supply in cable</text>
+    <text x="702" y="512">RST: 1k series, 100k pull-down</text>
+    <text x="702" y="528">A0 to A3: 100 Ω, 100k pull-down</text>
+    <text x="702" y="550" fill="#555">also the bench header for a</text>
+    <text x="702" y="566" fill="#555">function generator and scope</text>
+  </g>
+
+  <!-- signals between sheets -->
+  <g stroke-width="2" fill="none">
+    <path d="M310,250 L342,250" stroke="#c0640f" marker-end="url(#o)"/>
+    <path d="M310,290 L342,290" stroke="#c0640f" marker-end="url(#o)"/>
+    <path d="M310,330 L342,330" stroke="#c0640f" marker-end="url(#o)"/>
+    <path d="M310,400 L342,400" stroke="#2e7d32" marker-end="url(#g)"/>
+    <path d="M644,276 L688,276" stroke="#2e7d32" marker-end="url(#g)"/>
+    <path d="M785,365 L785,393" stroke="#2e7d32" marker-end="url(#g)"/>
+    <path d="M690,590 L500,590 L500,507" stroke="#1f5fa8" marker-end="url(#b)"/>
+  </g>
+  <g font-size="10">
+    <text x="312" y="244" fill="#c0640f">5V_PIX</text>
+    <text x="312" y="284" fill="#c0640f">VDD_SW</text>
+    <text x="312" y="324" fill="#c0640f">10V5_SW</text>
+    <text x="312" y="394" fill="#2e7d32">VRST</text>
+    <text x="646" y="270" fill="#2e7d32">x8</text>
+    <text x="790" y="384" fill="#2e7d32">CH1..8</text>
+    <text x="520" y="584" fill="#1f5fa8">RST, A0 to A3 (x8)</text>
+  </g>
+
+  <!-- focal plane footer -->
+  <g font-size="11" fill="#333">
+    <text x="40" y="640">Board: about 175 x 40 mm, 4 layers. Photodiodes on the front side facing the lens, all in the same orientation (die 0.18 mm off centre).</text>
+    <text x="40" y="658">5V_PIX as a plane along the line, no series resistance. Each board has its own 12 V input, the ribbon carries signals and ground only.</text>
+    <text x="40" y="676">Parts: 128 photodiodes, 128 SST4117, 128 x 220k, 32 ADG1212, 8 MUX36S16, 2 OPA4323, 1 OPA320, 3 TPS7A49.</text>
+    <text x="40" y="694">Populate CH1 first and measure it before the other 112 pixels go on.</text>
+  </g>
+
+  <!-- controller -->
+  <rect x="920" y="150" width="360" height="590" rx="8" fill="#f6f8fb" stroke="#1f5fa8" stroke-width="1.8" stroke-dasharray="8 5"/>
+  <text x="935" y="174" font-weight="bold" font-size="14" fill="#123e70">controller.kicad_sch  (next step)</text>
+  <g font-size="11" fill="#333">
+    <rect x="940" y="195" width="320" height="70" rx="5" fill="#fff" stroke="#bcd0e8"/>
+    <text x="952" y="215" font-weight="bold" fill="#123e70">ctrl_power</text>
+    <text x="952" y="233">input protection, TPS62933F 3V3_D,</text>
+    <text x="952" y="249">TPS7A49 5V_A, 5V3_REF, 10V5_SW, TPS7A2033</text>
+    <rect x="940" y="275" width="320" height="86" rx="5" fill="#fff" stroke="#bcd0e8"/>
+    <text x="952" y="295" font-weight="bold" fill="#123e70">adc</text>
+    <text x="952" y="313">16:1 top mux MUX36S16 (8 channels, 8 test)</text>
+    <text x="952" y="329">OPA320 driver, 150 Ω, 1 nF C0G</text>
+    <text x="952" y="345">ADS8860, REF6050</text>
+    <rect x="940" y="371" width="320" height="86" rx="5" fill="#fff" stroke="#bcd0e8"/>
+    <text x="952" y="391" font-weight="bold" fill="#123e70">mcu</text>
+    <text x="952" y="409">RP2040, QSPI flash, 12 MHz crystal</text>
+    <text x="952" y="425">USB-C, SWD header, turntable STEP/DIR</text>
+    <text x="952" y="441">PIO timing for RST, A, B, CONVST, SPI</text>
+    <rect x="940" y="467" width="320" height="54" rx="5" fill="#fff" stroke="#bcd0e8"/>
+    <text x="952" y="487" font-weight="bold" fill="#123e70">wifi</text>
+    <text x="952" y="505">ESP32-C3-MINI-1 on UART</text>
+    <rect x="940" y="531" width="320" height="54" rx="5" fill="#fff" stroke="#bcd0e8"/>
+    <text x="952" y="551" font-weight="bold" fill="#123e70">J2 counterpart, 2 x 13 IDC</text>
+    <text x="952" y="569">same pinout, separate net names</text>
+    <text x="952" y="610" fill="#555">Symbols still to make: ADS8860, REF6050,</text>
+    <text x="952" y="626" fill="#555">TPS7A2033, ESP32-C3-MINI-1.</text>
+  </g>
+  <path d="M880,500 Q905,520 938,558" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#b)" marker-start="url(#b)"/>
+  <text x="884" y="590" font-size="10" fill="#1f5fa8">ribbon cable</text>
+</svg>
