@@ -99,6 +99,7 @@ docs/                   notes, measurement logs, datasheet links
 ## How I like to work
 
 - Explain design choices with the actual numbers (currents, time constants, noise), not just rules of thumb.
+- PCB traces only run at 0, 45 and 90 degrees, and every bend is 45 degrees (no 90 degree corners), also for short pad-to-via stubs.
 - In schematics, parts that sit close together are connected by real wires. Net labels are only for connections over a distance (for example the 16 follower outputs to the mux), sheet pins and connectors.
 - Everything must be human readable without running tools. Every simulation gets an SVG of its circuit (`sim/<name>.svg`) and SVG plots of its results (`sim/plots/`, made by `sim/plot_sim.py`), both committed. Design decisions go into `docs/` as readable text or drawings.
 - When writing text for me (README, docs), keep it plain. No em dashes, and avoid colons in running prose.
