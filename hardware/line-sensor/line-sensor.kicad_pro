@@ -716,6 +716,26 @@
     [
       "f8941802-a3c1-53a3-937a-291371598f3a",
       "Buffers"
+    ],
+    [
+      "f674352c-5535-5a9f-9422-f0de7827bbe7",
+      "Controller board"
+    ],
+    [
+      "691bb591-8502-5afe-9363-c5c144a8b8a5",
+      "Controller power"
+    ],
+    [
+      "5073419b-4a88-58e6-9d72-e1c6817daf4f",
+      "ADC"
+    ],
+    [
+      "1506596a-c23f-5850-90d0-ec9e7a20165a",
+      "MCU"
+    ],
+    [
+      "28079a4f-2c22-563b-b19f-75f99ce25a55",
+      "WiFi"
     ]
   ],
   "text_variables": {},
