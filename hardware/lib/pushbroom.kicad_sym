@@ -5322,7 +5322,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smaj"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5333,7 +5333,7 @@
 				)
 			)
 		)
-		(property "Description" "TVS diode, 15 V standoff, 16.7 V breakdown, SMA. Input protection."
+		(property "Description" "Unidirectional TVS diode, 15 V standoff, 16.7 V breakdown, SMA. Cathode to the protected rail, anode to GND."
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5344,7 +5344,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "diode TVS thyrector"
+		(property "ki_keywords" "diode"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5369,19 +5369,7 @@
 		(symbol "SMAJ15A_0_1"
 			(polyline
 				(pts
-					(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
-				)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
 				)
 				(stroke
 					(width 0.254)
@@ -5403,12 +5391,24 @@
 					(type none)
 				)
 			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 		)
 		(symbol "SMAJ15A_1_1"
 			(pin passive line
 				(at -3.81 0 0)
 				(length 2.54)
-				(name "A1"
+				(name "K"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5426,7 +5426,7 @@
 			(pin passive line
 				(at 3.81 0 180)
 				(length 2.54)
-				(name "A2"
+				(name "A"
 					(effects
 						(font
 							(size 1.27 1.27)

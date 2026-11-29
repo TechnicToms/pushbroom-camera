@@ -2,13 +2,85 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid ce090a1c-41f7-4362-8538-97c9ca3c9a03)
-	(paper "A4")
+	(uuid "ce090a1c-41f7-4362-8538-97c9ca3c9a03")
+	(paper "A3")
+	(title_block
+		(title "Pushbroom camera line sensor")
+		(company "Pushbroom camera")
+		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
+	)
 	(lib_symbols)
+	(text "Overview of the whole camera: docs/system-architecture.svg. Sheet overview: docs/schematic-hierarchy.svg."
+		(exclude_from_sim no)
+		(at 39.37 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d839e705-b673-5b89-84b8-11bcd3dfd28a")
+	)
+	(text "Controller board (RP2040, ADS8860, WiFi) follows as a second sheet, see docs/schematic-plan.md."
+		(exclude_from_sim no)
+		(at 39.37 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f75b834d-51f2-5a10-aa98-c129602b4872")
+	)
+	(sheet
+		(at 39.37 49.53)
+		(size 59.69 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "37c07acb-d91c-594a-96e1-d903ed538d91")
+		(property "Sheetname" "Focal plane board"
+			(at 39.37 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "focal_plane.kicad_sch"
+			(at 39.37 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03"
+					(page "2")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )
