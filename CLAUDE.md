@@ -8,6 +8,8 @@ I'm Tom, an electrical engineer (B.Sc./M.Sc. Paderborn) doing a PhD in planetary
 
 ## Architecture (planned)
 
+Overview drawing of the whole system and the readout sequence in `docs/system-architecture.svg`.
+
 - **Focal plane.** 128 Vishay TEMD7000X01 photodiodes (0805) at 1.27 mm effective pitch, so the line is 162.6 mm long. The 0805 packages do not fit one row at that pitch, so they sit in two staggered sub-rows. Each sub-row has 2.54 mm pitch, the second is offset by 1.27 mm along the line and 3.81 mm in scan direction (3 lines), re-interleaved in software. Check the sub-row spacing against the datasheet land pattern.
 - **Optics.** 180 mm f/5.6 enlarger lens made for 5x7 (Componon-S 180 class, image circle about 210 mm). Lenses made for 4x5 only cover about 155 mm and are marginal for the 162.6 mm line. A 150 mm large-format taking lens (Symmar class) is the alternative. With 180 mm the IFOV is 7.06 mrad (0.404°), line FOV 48.6°, depth of focus about ±2.8 mm, hyperfocal distance about 11.6 m. Screw-in UV/IR-cut filter in front.
 - **Body.** Only the size along the line is fixed by the 175 mm focal plane PCB. The light fills a wedge (half-height about 16 mm at the aperture, 81 mm at the focal plane), so the body is a wedge about 65 mm tall at the lens, 200 mm tall at the back, about 220 mm deep and 55 mm wide. Lens board and focal plane carrier sit on an aluminium extrusion rail with about 40 mm focus travel (20 mm for distant scenes, more for close work), covered by a separate light-tight shell with baffles. Drawing in `docs/optics-layout.svg`.
