@@ -1,0 +1,31 @@
+* Behavioural models for the readout chain, shared by sim/readout_first_level.cir
+* and sim/readout_adc.cir. Not vendor models, numbers from the datasheets.
+
+* Op-amp. Single-pole gm stage with slew limit, second pole, output clamped to
+* 20 mV inside the rails, open-loop output resistance rout.
+* OPA4323: gbw=20e6 sr=33e6 cin=1p     OPA320: gbw=20e6 sr=10e6 cin=4p
+.subckt OPAMP inp inn out vdd params: gbw=20e6 sr=10e6 aol=1e5 rout=50 cin=1p p2=60e6
+Cip inp 0 {cin}
+Cin inn 0 {cin}
+G1 0 n1 value={max(min(2*3.14159*gbw*1e-12*(v(inp)-v(inn)), sr*1e-12), -sr*1e-12)}
+C1 n1 0 1p
+R1 n1 0 {aol/(2*3.14159*gbw*1e-12)}
+* internal clamp, a real op-amp saturates instead of winding up its integrator
+Dhi n1 nhi DCLAMP
+Vhi nhi 0 6
+Dlo nlo n1 DCLAMP
+Vlo nlo 0 -1
+.model DCLAMP D(IS=1e-14 N=0.05)
+E2 n2 0 n1 0 1
+R2 n2 n3 1k
+C2 n3 0 {1/(2*3.14159*1k*p2)}
+B3 n4 0 V=max(min(v(n3), v(vdd)-0.02), 0.02)
+Ro n4 out {rout}
+.ends
+
+* MUX36S16 switch at 10.5 V supply, 235 ohm on, 3.3 V logic
+.model SWMUX SW(VT=1.5 VH=0.1 RON=235 ROFF=1e12)
+
+* ADS8860 sampling switch
+.model SWADC SW(VT=1.65 VH=0.1 RON=30 ROFF=1e12)
+

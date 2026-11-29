@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="680" viewBox="0 0 1300 680" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker>
+  </defs>
+  <rect width="1300" height="680" fill="#fff"/>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#111">Readout chain as simulated in sim/readout_first_level.cir and sim/readout_adc.cir</text>
+  <text x="20" y="50" fill="#555">Node names match the netlists. Op-amps and switches are behavioural models from sim/models/readout.lib, values from the datasheets.</text>
+
+  <!-- ================= PART A ================= -->
+  <rect x="15" y="68" width="600" height="300" rx="6" fill="#f6faf6" stroke="#bcd7bc"/>
+  <text x="25" y="88" font-weight="bold" fill="#1b5e20">Part A, first mux level  (readout_first_level.cir)</text>
+
+  <!-- pixel stack shadows -->
+  <rect x="52" y="112" width="250" height="160" rx="4" fill="#eef5ee" stroke="#c9dcc9"/>
+  <rect x="46" y="106" width="250" height="160" rx="4" fill="#fff" stroke="#9bbf9b"/>
+  <text x="56" y="124" font-size="11" font-weight="bold" fill="#111">Pixel (x16)  subckt PIXEL</text>
+
+  <g stroke="#111" stroke-width="1.6" fill="none">
+    <!-- Vsn source -->
+    <line x1="85" y1="175" x2="85" y2="190"/><circle cx="85" cy="210" r="18"/><line x1="85" y1="228" x2="85" y2="250"/>
+    <line x1="85" y1="175" x2="140" y2="175" />
+    <!-- JFET -->
+    <line x1="140" y1="175" x2="158" y2="175" marker-end="url(#a)"/>
+    <line x1="160" y1="152" x2="160" y2="198" stroke-width="3"/>
+    <line x1="160" y1="158" x2="185" y2="158"/><line x1="185" y1="158" x2="185" y2="135"/>
+    <line x1="170" y1="135" x2="200" y2="135" stroke-width="2.4"/>
+    <line x1="160" y1="192" x2="185" y2="192"/><line x1="185" y1="192" x2="185" y2="212"/>
+    <!-- p node -->
+    <line x1="185" y1="212" x2="330" y2="212"/>
+    <line x1="210" y1="212" x2="210" y2="222"/><rect x="202" y="222" width="16" height="24"/><line x1="210" y1="246" x2="210" y2="252"/>
+    <line x1="250" y1="212" x2="250" y2="230"/><line x1="240" y1="230" x2="260" y2="230"/><line x1="240" y1="236" x2="260" y2="236"/><line x1="250" y1="236" x2="250" y2="252"/>
+  </g>
+  <g fill="#111" font-size="11">
+    <text x="80" y="214" font-size="10">±</text>
+    <text x="55" y="168">Vsn</text>
+    <text x="50" y="250" font-size="10">3.47 V or</text><text x="50" y="262" font-size="10">−0.45 V</text>
+    <text x="112" y="146" font-size="10">SST4117</text>
+    <text x="203" y="131" font-size="10">5 V</text>
+    <text x="222" y="240" font-size="10">220k</text>
+    <text x="262" y="236" font-size="10">2.4 pF</text>
+    <text x="196" y="206" font-size="10">p01..p16</text>
+  </g>
+
+  <!-- mux A -->
+  <path d="M330,140 L380,165 L380,300 L330,325 z" fill="#e8f3e8" stroke="#2e7d32" stroke-width="1.6"/>
+  <g stroke="#111" stroke-width="1.2"><line x1="305" y1="240" x2="330" y2="240"/><line x1="305" y1="268" x2="330" y2="268"/><line x1="305" y1="296" x2="330" y2="296"/></g>
+  <g font-size="10" fill="#111"><text x="282" y="243">p02</text><text x="288" y="271">…</text><text x="282" y="299">p16</text></g>
+  <text x="355" y="225" text-anchor="middle" font-weight="bold" font-size="11">16:1</text>
+  <text x="330" y="112" font-size="10" fill="#111">MUX36S16, 235 Ω on,</text>
+  <text x="330" y="124" font-size="10" fill="#111">steps every 200 µs, BBM 50 ns</text>
+
+  <g stroke="#111" stroke-width="1.6" fill="none">
+    <line x1="380" y1="232" x2="440" y2="232"/>
+    <line x1="400" y1="232" x2="400" y2="250"/><line x1="390" y1="250" x2="410" y2="250"/><line x1="390" y1="256" x2="410" y2="256"/><line x1="400" y1="256" x2="400" y2="290"/>
+    <!-- op-amp -->
+    <path d="M440,205 L440,265 L495,235 z" fill="#fff"/>
+    <line x1="495" y1="235" x2="520" y2="235"/>
+    <path d="M508,235 L508,282 L430,282 L430,252 L440,252"/>
+    <rect x="520" y="228" width="30" height="14"/>
+    <line x1="550" y1="235" x2="580" y2="235"/>
+    <line x1="570" y1="235" x2="570" y2="250"/><line x1="560" y1="250" x2="580" y2="250"/><line x1="560" y1="256" x2="580" y2="256"/><line x1="570" y1="256" x2="570" y2="290"/>
+    <line x1="580" y1="235" x2="600" y2="235" marker-end="url(#a)"/>
+  </g>
+  <g fill="#111" font-size="10">
+    <text x="443" y="225">+</text><text x="443" y="258">−</text>
+    <text x="384" y="226">d1</text><text x="408" y="270">14 pF, 10 pA</text>
+    <text x="446" y="300" font-weight="bold">OPA4323</text>
+    <text x="498" y="228">b1</text>
+    <text x="522" y="223">75 Ω</text>
+    <text x="582" y="266">30 pF</text><text x="560" y="278">cable</text>
+    <text x="566" y="228">c1</text>
+  </g>
+  <line x1="60" y1="290" x2="590" y2="290" stroke="#111" stroke-width="1.6"/>
+  <g stroke="#111" stroke-width="1.6"><line x1="85" y1="250" x2="85" y2="290"/><line x1="210" y1="252" x2="210" y2="290"/><line x1="250" y1="252" x2="250" y2="290"/></g>
+  <text x="25" y="320" font-size="11" fill="#333">Measured: b1 after each mux step, time until it stays within 1/2 LSB (38 µV) of its final value.</text>
+  <text x="25" y="336" font-size="11" fill="#333">Pattern: alternating 4.0 V and 0.5 V at the follower outputs, pixels 9 and 10 at mid-range values.</text>
+
+  <!-- ================= PART B ================= -->
+  <rect x="630" y="68" width="655" height="300" rx="6" fill="#f3f7fc" stroke="#bcd0e8"/>
+  <text x="640" y="88" font-weight="bold" fill="#123e70">Part B, top mux, ADC driver and ADC sampling  (readout_adc.cir)</text>
+
+  <g stroke="#111" stroke-width="1.6" fill="none">
+    <!-- source c2 -->
+    <circle cx="670" cy="160" r="16"/><line x1="670" y1="176" x2="670" y2="290"/>
+    <line x1="670" y1="144" x2="670" y2="130"/><line x1="670" y1="130" x2="700" y2="130"/>
+    <rect x="700" y="123" width="28" height="14"/><line x1="728" y1="130" x2="800" y2="130"/>
+    <line x1="760" y1="130" x2="760" y2="145"/><line x1="750" y1="145" x2="770" y2="145"/><line x1="750" y1="151" x2="770" y2="151"/><line x1="760" y1="151" x2="760" y2="290"/>
+    <!-- source c3 -->
+    <circle cx="670" cy="225" r="16" transform="translate(30 0)"/>
+    <line x1="700" y1="241" x2="700" y2="290"/>
+    <line x1="700" y1="209" x2="700" y2="195"/><line x1="700" y1="195" x2="712" y2="195"/>
+    <rect x="712" y="188" width="24" height="14"/><line x1="736" y1="195" x2="800" y2="195"/>
+    <line x1="780" y1="195" x2="780" y2="210"/><line x1="770" y1="210" x2="790" y2="210"/><line x1="770" y1="216" x2="790" y2="216"/><line x1="780" y1="216" x2="780" y2="290"/>
+  </g>
+  <g fill="#111" font-size="10">
+    <text x="638" y="164">0.45 V</text><text x="660" y="262">4.0 V</text>
+    <text x="702" y="118">75 Ω</text><text x="740" y="186">75 Ω</text>
+    <text x="736" y="166">30 pF</text><text x="744" y="232">30 pF</text>
+    <text x="778" y="124">c2</text><text x="784" y="189">c3</text>
+  </g>
+
+  <!-- top mux -->
+  <path d="M800,110 L845,130 L845,240 L800,260 z" fill="#e8f3e8" stroke="#2e7d32" stroke-width="1.6"/>
+  <text x="822" y="190" text-anchor="middle" font-weight="bold" font-size="11">16:1</text>
+  <text x="800" y="275" font-size="10">MUX36S16 top level,</text><text x="800" y="287" font-size="10">c2 and c3 alternate per slot</text>
+
+  <g stroke="#111" stroke-width="1.6" fill="none">
+    <line x1="845" y1="185" x2="895" y2="185"/>
+    <line x1="862" y1="185" x2="862" y2="200"/><line x1="852" y1="200" x2="872" y2="200"/><line x1="852" y1="206" x2="872" y2="206"/><line x1="862" y1="206" x2="862" y2="225"/>
+    <path d="M895,160 L895,210 L945,185 z" fill="#fff"/>
+    <line x1="945" y1="185" x2="970" y2="185"/>
+    <path d="M958,185 L958,228 L885,228 L885,200 L895,200"/>
+    <rect x="970" y="178" width="30" height="14"/>
+    <line x1="1000" y1="185" x2="1050" y2="185"/>
+    <line x1="1020" y1="185" x2="1020" y2="205"/><line x1="1010" y1="205" x2="1030" y2="205"/><line x1="1010" y1="211" x2="1030" y2="211"/><line x1="1020" y1="211" x2="1020" y2="290"/>
+    <!-- ADC model -->
+    <circle cx="1068" cy="185" r="3" fill="#fff"/><line x1="1070" y1="184" x2="1096" y2="172"/><circle cx="1100" cy="185" r="3" fill="#fff"/>
+    <line x1="1050" y1="185" x2="1065" y2="185"/><line x1="1103" y1="185" x2="1160" y2="185"/>
+    <line x1="1130" y1="185" x2="1130" y2="215"/><line x1="1118" y1="215" x2="1142" y2="215"/><line x1="1118" y1="222" x2="1142" y2="222"/><line x1="1130" y1="222" x2="1130" y2="290"/>
+    <line x1="1180" y1="185" x2="1180" y2="215"/><line x1="1160" y1="185" x2="1180" y2="185"/>
+    <circle cx="1180" cy="218" r="3" fill="#fff"/><line x1="1181" y1="221" x2="1192" y2="246"/><circle cx="1180" cy="250" r="3" fill="#fff"/>
+    <line x1="1180" y1="253" x2="1180" y2="290"/>
+  </g>
+  <rect x="1050" y="140" width="225" height="175" rx="4" fill="none" stroke="#1f5fa8" stroke-dasharray="5 4"/>
+  <g fill="#111" font-size="10">
+    <text x="848" y="178">d2</text><text x="868" y="244">14 pF</text>
+    <text x="897" y="248" font-weight="bold">OPA320</text>
+    <text x="946" y="178">dr</text><text x="972" y="173">150 Ω</text>
+    <text x="1026" y="232">1 nF</text><text x="1026" y="244">C0G</text>
+    <text x="1036" y="178">af</text>
+    <text x="1062" y="163">Sacq</text>
+    <text x="1112" y="178">cs</text><text x="1104" y="240">59 pF</text>
+    <text x="1196" y="236">Srst</text>
+    <text x="1170" y="158" font-weight="bold" fill="#123e70">ADS8860 input</text>
+    <text x="1058" y="300">Sacq closed during acquisition,</text>
+    <text x="1058" y="312">Srst closed during the 0.71 µs conversion</text>
+  </g>
+  <line x1="660" y1="290" x2="1200" y2="290" stroke="#111" stroke-width="1.6"/>
+  <text x="640" y="336" font-size="11" fill="#333">Measured: value held on cs at the end of each slot, compared with 0.45 V and 4.0 V, for slot lengths 1.5 to 8 µs.</text>
+  <text x="640" y="352" font-size="11" fill="#333">cs is discharged to 0 V in every conversion, the worst case for kickback onto the 1 nF filter capacitor.</text>
+
+  <!-- ================= op-amp model ================= -->
+  <rect x="15" y="385" width="600" height="150" rx="6" fill="#fafafa" stroke="#bbb"/>
+  <text x="25" y="405" font-weight="bold">Op-amp model (subckt OPAMP in models/readout.lib)</text>
+  <g font-size="11" fill="#222">
+    <text x="25" y="425">Transconductance stage into 1 pF, current limited, so slew rate = I_max / 1 pF.</text>
+    <text x="25" y="442">Gain-bandwidth gbw, DC gain 1e5, second pole p2 (50 to 60 MHz) for a realistic phase margin.</text>
+    <text x="25" y="459">Output clamped 20 mV inside the rails, 50 Ω open-loop output resistance, input capacitance cin.</text>
+    <text x="25" y="476">Internal clamp diodes, so the model saturates like a real op-amp instead of winding up.</text>
+    <text x="25" y="496">OPA4323: gbw 20 MHz, slew 33 V/µs, cin 1 pF.   OPA320: gbw 20 MHz, slew 10 V/µs, cin 4 pF.</text>
+    <text x="25" y="516" fill="#555">The finite DC gain gives a static error of V/1e5 (40 µV at 4 V), constant, removed by CDS and calibration.</text>
+  </g>
+
+  <!-- ================= slot timing ================= -->
+  <rect x="630" y="385" width="655" height="150" rx="6" fill="#fafafa" stroke="#bbb"/>
+  <text x="640" y="405" font-weight="bold">One top-mux slot in part B (length tslot, swept 1.5 to 8 µs)</text>
+  <g font-size="11" fill="#111">
+    <text x="640" y="433">top mux</text>
+    <text x="640" y="463">conversion</text>
+    <text x="640" y="493">sampling cap</text>
+  </g>
+  <g stroke="#1f5fa8" stroke-width="1.8" fill="none">
+    <path d="M730,438 L760,438 L765,423 L1180,423 L1185,438 L1230,438"/>
+    <path d="M730,468 L760,468 L762,453 L858,453 L860,468 L1180,468 L1182,453 L1230,453"/>
+  </g>
+  <rect x="760" y="480" width="100" height="18" fill="#f2f2f2" stroke="#bbb"/>
+  <rect x="860" y="480" width="320" height="18" fill="#e3eefb" stroke="#bbb"/>
+  <g font-size="10" fill="#111">
+    <text x="770" y="418">switches to the next channel at the slot start</text>
+    <text x="772" y="493">discharged</text>
+    <text x="905" y="493">connected, acquiring through the 150 Ω and 1 nF</text>
+    <text x="800" y="448">0.71 µs</text>
+    <text x="1120" y="448">next CONVST,</text><text x="1120" y="518">sample taken here</text>
+    <line x1="1180" y1="410" x2="1180" y2="505" stroke="#c0392b" stroke-dasharray="4 3"/>
+  </g>
+  <line x1="760" y1="525" x2="1180" y2="525" stroke="#111" marker-end="url(#a)"/>
+  <line x1="1180" y1="525" x2="760" y2="525" stroke="#111" marker-end="url(#a)"/>
+  <text x="940" y="520" font-size="10">tslot</text>
+
+  <!-- results -->
+  <rect x="15" y="550" width="1270" height="115" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="25" y="572" font-weight="bold" fill="#1b5e20">Results (plots in sim/plots/readout_first_level.svg, readout_adc.svg, readout_timing.svg)</text>
+  <g font-size="12" fill="#111">
+    <text x="25" y="595">First level settles to 1/2 LSB in 3.1 µs for a rising step and 13.0 µs for a falling step. Falling is slower because the JFET nearly turns off</text>
+    <text x="25" y="612">and only the 220k load discharges the about 17 pF at the mux output, until the JFET conducts again close to the final value.</text>
+    <text x="25" y="633">ADC slot of 3 µs is enough for both step directions (2 µs leaves 46 to 161 µV of error). With 1.5x margin one address step takes 56 µs,</text>
+    <text x="25" y="650">one scan of 128 pixels 0.89 ms, reset plus signal scan 1.78 ms per line, under 4 % of the 45 ms turntable line time.</text>
+  </g>
+</svg>

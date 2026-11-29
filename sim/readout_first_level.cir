@@ -1,0 +1,86 @@
+* Readout chain, part A: first mux level settling
+*
+* Run from the repo root with   ngspice -b sim/readout_first_level.cir
+* Plots with                     python3 sim/plot_sim.py readout_first_level
+* Circuit drawing                sim/readout_chain.svg (left half)
+*
+* One channel of 16 pixels. The sense nodes are held by ideal sources
+* (3.47 V just after reset, -0.45 V saturated, plus two mid values), so most mux
+* steps are full-scale steps at the follower outputs, alternately falling and
+* rising. The MUX36S16 steps every 200 us, the OPA4323 buffer output b1 shows
+* how long each step needs to settle to 1/2 LSB (38 uV at a 5 V reference).
+* Op-amps are behavioural, see models/readout.lib.
+
+.include models/pixel.lib
+.include models/readout.lib
+
+.param tstep = 200u     ; first-level mux dwell per pixel
+.param tbbm  = 50n      ; break-before-make gap of the MUX36S16 (30 to 54 ns)
+.param ccab  = 30p      ; ribbon cable plus traces per channel
+.param rser  = 75       ; series resistor at the channel buffer output
+
+V5  vdd5 0 5
+
+* 16 pixels: sense node source, SST4117 follower, 220k load, mux input cap
+.subckt PIXEL out vdd params: vsn=3.47
+Vsn sn 0 {vsn}
+J1 vdd sn out JSST4117
+RL out 0 220k
+Cs out 0 2.4p
+.ends
+X01 p01 vdd5 PIXEL vsn=3.47
+X02 p02 vdd5 PIXEL vsn=-0.45
+X03 p03 vdd5 PIXEL vsn=3.47
+X04 p04 vdd5 PIXEL vsn=-0.45
+X05 p05 vdd5 PIXEL vsn=3.47
+X06 p06 vdd5 PIXEL vsn=-0.45
+X07 p07 vdd5 PIXEL vsn=3.47
+X08 p08 vdd5 PIXEL vsn=-0.45
+X09 p09 vdd5 PIXEL vsn=1.5
+X10 p10 vdd5 PIXEL vsn=1.0
+X11 p11 vdd5 PIXEL vsn=3.47
+X12 p12 vdd5 PIXEL vsn=-0.45
+X13 p13 vdd5 PIXEL vsn=3.47
+X14 p14 vdd5 PIXEL vsn=-0.45
+X15 p15 vdd5 PIXEL vsn=3.47
+X16 p16 vdd5 PIXEL vsn=-0.45
+
+* MUX36S16 first level: 235 ohm on, 14 pF drain capacitance, 10 pA leakage
+.subckt MUXCH in d params: k=1
+Vc c 0 PULSE(0 3.3 {(k-1)*tstep+tbbm} 10n 10n {tstep-tbbm-20n} {16*tstep})
+S1 in d c 0 SWMUX
+.ends
+XM01 p01 d1 MUXCH k=1
+XM02 p02 d1 MUXCH k=2
+XM03 p03 d1 MUXCH k=3
+XM04 p04 d1 MUXCH k=4
+XM05 p05 d1 MUXCH k=5
+XM06 p06 d1 MUXCH k=6
+XM07 p07 d1 MUXCH k=7
+XM08 p08 d1 MUXCH k=8
+XM09 p09 d1 MUXCH k=9
+XM10 p10 d1 MUXCH k=10
+XM11 p11 d1 MUXCH k=11
+XM12 p12 d1 MUXCH k=12
+XM13 p13 d1 MUXCH k=13
+XM14 p14 d1 MUXCH k=14
+XM15 p15 d1 MUXCH k=15
+XM16 p16 d1 MUXCH k=16
+Cd1 d1 0 14p
+Ilk1 d1 0 10p
+
+* OPA4323 channel buffer, series resistor, ribbon cable
+XB1 d1 b1 b1 vdd5 OPAMP gbw=20e6 sr=33e6 rout=50 cin=1p p2=60e6
+Rs1 b1 c1 {rser}
+Cc1 c1 0 {ccab}
+
+.control
+set wr_singlescale
+set wr_vecnames
+shell mkdir -p sim/out
+tran 5n 3.2m 0 20n
+wrdata sim/out/readout_first_level v(b1) v(d1)
+echo "written sim/out/readout_first_level"
+.endc
+
+.end

@@ -57,15 +57,27 @@ ngspice -b sim/reset_compare.cir
 
 Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist, the circuit is drawn in `reset_compare.svg`. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
 
+## Readout chain
+
+```
+ngspice -b sim/readout_first_level.cir
+ngspice -b sim/readout_adc.cir
+```
+
+Part A (`readout_first_level.cir`) steps a MUX36S16 through 16 pixels whose follower outputs alternate between 4.0 V and 0.5 V and records the OPA4323 channel buffer output. Part B (`readout_adc.cir`) switches the top-level MUX36S16 between 0.45 V and 4.0 V into the OPA320 driver, the 150 Ω and 1 nF kickback filter and the ADS8860 sampling capacitor, and measures the held sample for slot lengths from 1.5 to 8 µs. The op-amps are behavioural models in `models/readout.lib` (gain-bandwidth, slew rate, input capacitance, second pole, rails), not vendor models. Results, first level 3.1 µs rising and 13.0 µs falling to 1/2 LSB, ADC slot 3 µs, 1.78 ms readout per line with 1.5x margin.
+
 ## Result plots
 
-Every simulation has a drawing of its circuit next to the netlist (`pixel_3t.svg`, `reset_compare.svg`) and plots of its results in `plots/`, so the results can be read without running anything.
+Every simulation has a drawing of its circuit next to the netlist (`pixel_3t.svg`, `reset_compare.svg`, `readout_chain.svg` for both readout netlists) and plots of its results in `plots/`, so the results can be read without running anything.
 
 | Plot | Shows |
 | --- | --- |
 | `plots/pixel_3t_waveforms.svg` | sense node and output over two frames for 0 to 1 nA, reset pulses, CDS sample instants |
 | `plots/pixel_3t_transfer.svg` | output swing versus photocurrent, saturation at 1 nA, sensitivity versus photocurrent |
 | `plots/reset_compare.svg` | sense node discharge, output swing and leakage for the four reset switch variants |
+| `plots/readout_first_level.svg` | channel buffer output during one scan of 16 pixels, settling to 1/2 LSB for rising and falling steps |
+| `plots/readout_adc.svg` | top mux, driver filter node and ADC sampling capacitor over three slots, sample error versus slot length |
+| `plots/readout_timing.svg` | timing of one address step and the resulting readout time per line |
 
 The plots are made by `plot_sim.py` from the waveform files in `out/`. After changing a netlist, regenerate them.
 

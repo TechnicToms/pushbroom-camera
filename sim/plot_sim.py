@@ -233,9 +233,168 @@ def plot_reset_compare():
     save(fig, "reset_compare.svg")
 
 
+# --------------------------------------------------------------------------
+HALF_LSB = 5.0 / 65536 / 2   # 1/2 LSB at VREF = 5 V, 38 uV
+TSTEP = 200e-6               # first-level mux dwell in readout_first_level.cir
+TBBM = 50e-9
+
+
+def first_level_steps():
+    d = load("readout_first_level")
+    t, b = d["time"], d["v(b1)"]
+    steps = []
+    for k in range(1, 16):
+        t0, t1 = k * TSTEP + TBBM, (k + 1) * TSTEP - 1e-6
+        m = (t >= t0) & (t <= t1)
+        tt, vv = t[m] - t0, b[m]
+        vf, v0 = vv[-1], float(np.interp(t0 - 1e-6, t, b))
+        bad = np.where(np.abs(vv - vf) > HALF_LSB)[0]
+        steps.append(dict(k=k, v0=v0, vf=vf, tt=tt, err=np.abs(vv - vf),
+                          tsettle=tt[bad[-1]] if len(bad) else 0.0))
+    return d, steps
+
+
+def plot_readout_first_level():
+    d, steps = first_level_steps()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw=dict(width_ratios=[1.2, 1]))
+    fig.subplots_adjust(left=0.06, right=0.97, top=0.8, bottom=0.12, wspace=0.25)
+    title(fig, "Readout chain, first mux level settling",
+          "sim/readout_first_level.cir. 16 pixels (SST4117, 220k) into a MUX36S16 stepping every 200 µs, "
+          "OPA4323 channel buffer. Steps alternate 4.0 V and 0.5 V, the worst case.")
+    ax1.plot(d["time"] * 1e3, d["v(b1)"], color=CATEGORICAL[0])
+    for st in steps[:2]:
+        ax1.annotate(f"{st['v0']:.1f} → {st['vf']:.1f} V", xy=((st['k']) * TSTEP * 1e3, st['vf']),
+                     xytext=(4, 8 if st['vf'] > 2 else -14), textcoords="offset points", fontsize=8.5)
+    ax1.set_xlabel("time (ms)")
+    ax1.set_ylabel("channel buffer output b1 (V)")
+    ax1.set_xlim(0, 3.2)
+    ax1.set_title("Buffer output during one scan of 16 pixels", fontsize=10, color=INK, loc="left")
+    ax1.text(1.62, 2.75, "pixels 9 and 10 hold\nmid-range values", fontsize=8.5, color=INK2)
+
+    fall = next(st for st in steps if st["vf"] < 1)
+    rise = next(st for st in steps if st["v0"] < 1 and st["vf"] > 3.5)
+    for st, col, lab in [(fall, CATEGORICAL[1], "falling 4.0 → 0.5 V"), (rise, CATEGORICAL[0], "rising 0.5 → 4.0 V")]:
+        m = st["tt"] > 0
+        ax2.semilogy(st["tt"][m] * 1e6, np.maximum(st["err"][m], 1e-7), color=col)
+        ax2.annotate(f"{lab}\nsettled after {st['tsettle'] * 1e6:.1f} µs",
+                     xy=(st["tsettle"] * 1e6, HALF_LSB), xytext=(st["tsettle"] * 1e6 + 2, HALF_LSB * (40 if col == CATEGORICAL[1] else 400)),
+                     fontsize=8.5, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax2.axhline(HALF_LSB, color=INK2, lw=0.9, ls="--")
+    ax2.text(29, HALF_LSB * 1.3, "1/2 LSB = 38 µV", fontsize=8.5, color=INK2, ha="right")
+    ax2.set_xlim(0, 30)
+    ax2.set_ylim(1e-6, 5)
+    ax2.set_xlabel("time after the mux switches (µs)")
+    ax2.set_ylabel("distance from final value (V)")
+    ax2.set_title("Settling to 1/2 LSB", fontsize=10, color=INK, loc="left")
+    ax2.text(0.97, 0.03, "falling is slower, the JFET nearly turns off\nand the 220k load discharges about 17 pF",
+             transform=ax2.transAxes, fontsize=8.5, color=INK2, ha="right")
+    save(fig, "readout_first_level.svg")
+
+
+def adc_errors():
+    rows = []
+    for line in open(OUT / "readout_adc_errors.txt"):
+        ts, ef, er = line.split()
+        val = float(ts.replace("u", "e-6"))
+        rows.append((val, float(ef), float(er)))
+    rows.sort()
+    ts = np.array([r[0] for r in rows])
+    ef = np.array([r[1] for r in rows]) * 1e-6
+    er = np.array([r[2] for r in rows]) * 1e-6
+    # relative to the settled value at the longest slot (removes the static
+    # gain error of the behavioural op-amp, which CDS and calibration remove)
+    return ts, np.abs(ef - ef[-1]), np.abs(er - er[-1])
+
+
+def plot_readout_adc():
+    w = load("readout_adc_wave_3u")
+    ts, ef, er = adc_errors()
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    fig.subplots_adjust(left=0.06, right=0.97, top=0.8, bottom=0.12, wspace=0.25)
+    title(fig, "Readout chain, top mux, ADC driver and sampling",
+          "sim/readout_adc.cir. MUX36S16 alternating 0.45 V and 4.0 V, OPA320 driver, 150 Ω and 1 nF kickback filter,\n"
+          "ADS8860 59 pF sampling capacitor, discharged during each 0.71 µs conversion (shaded).")
+    t = w["time"] * 1e6
+    m = (t >= 6) & (t <= 15)
+    for lo in np.arange(6, 15, 3):
+        ax1.axvspan(lo, lo + 0.71, color=RESET_SHADE, lw=0, zorder=0)
+    ax1.plot(t[m], w["v(d2)"][m], color=AXIS, lw=1.2)
+    ax1.plot(t[m], w["v(af)"][m], color=CATEGORICAL[2])
+    ax1.plot(t[m], w["v(cs)"][m], color=CATEGORICAL[3], lw=1.2)
+    ax1.text(6.05, 4.35, "conversion", fontsize=8.5, color=INK2)
+    ax1.annotate("top mux output", xy=(10.6, 4.0), xytext=(10.2, 3.0), fontsize=8.5,
+                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax1.annotate("filter node at the ADC input", xy=(9.45, 2.0), xytext=(6.9, 2.6), fontsize=8.5,
+                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax1.annotate("sampling capacitor,\nreset to 0 V in each conversion", xy=(12.3, 0.1), xytext=(12.4, 2.4), fontsize=8.5,
+                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
+    ax1.set_xlim(6, 15)
+    ax1.set_ylim(-0.2, 4.6)
+    ax1.set_xlabel("time (µs)")
+    ax1.set_ylabel("voltage (V)")
+    ax1.set_title("Three slots of 3 µs", fontsize=10, color=INK, loc="left")
+
+    ax2.semilogy(ts * 1e6, np.maximum(ef, 1e-7), color=CATEGORICAL[1], marker="o", ms=6)
+    ax2.semilogy(ts * 1e6, np.maximum(er, 1e-7), color=CATEGORICAL[0], marker="o", ms=6)
+    ax2.annotate("falling into 0.45 V", xy=(ts[1] * 1e6, ef[1]), xytext=(10, 6), textcoords="offset points", fontsize=8.5)
+    ax2.annotate("rising into 4.0 V", xy=(ts[1] * 1e6, er[1]), xytext=(10, 6), textcoords="offset points", fontsize=8.5)
+    ax2.axhline(HALF_LSB, color=INK2, lw=0.9, ls="--")
+    ax2.text(7.8, HALF_LSB * 1.3, "1/2 LSB = 38 µV", fontsize=8.5, color=INK2, ha="right")
+    ax2.set_xlabel("slot length per sample (µs)")
+    ax2.set_ylabel("error of the held sample (V)")
+    ax2.set_ylim(1e-7, 1e-2)
+    ax2.set_xlim(1, 8.5)
+    ax2.set_title("Sample error versus slot length", fontsize=10, color=INK, loc="left")
+    ax2.text(0.97, 0.06, "below 1/2 LSB from 3 µs per slot\n(points at 1e-7 V are settled exactly)",
+             transform=ax2.transAxes, fontsize=8.5, color=INK2, ha="right")
+    save(fig, "readout_adc.svg")
+
+
+def plot_readout_timing():
+    _, steps = first_level_steps()
+    ts, ef, er = adc_errors()
+    t_first = max(st["tsettle"] for st in steps)
+    t_slot = ts[np.argmax((ef < HALF_LSB) & (er < HALF_LSB))]
+    margin = 1.5
+    a = t_first * margin
+    sl = t_slot * margin
+    per_k = a + 8 * sl
+    scan = 16 * per_k
+    fig, ax = plt.subplots(figsize=(12, 3.6))
+    fig.subplots_adjust(left=0.06, right=0.97, top=0.72, bottom=0.24)
+    title(fig, "Readout timing for one line, from the two settling simulations",
+          f"Worst settling {t_first * 1e6:.1f} µs (first level) and {t_slot * 1e6:.0f} µs per ADC slot, "
+          f"both with 1.5x margin. Steps 3 and 5 of the readout sequence each scan 128 pixels.")
+    x = 0
+    for k in range(2):
+        ax.broken_barh([(x, a * 1e6)], (0, 0.8), color=CATEGORICAL[1], edgecolor="white", lw=2)
+        if k == 0:
+            ax.text(x + a * 1e6 / 2, 0.4, f"A = k\nsettle\n{a * 1e6:.0f} µs", ha="center", va="center", fontsize=8.5, color="white")
+        x += a * 1e6
+        for ch in range(8):
+            ax.broken_barh([(x, sl * 1e6)], (0, 0.8), color=CATEGORICAL[0], edgecolor="white", lw=2)
+            if k == 0:
+                ax.text(x + sl * 1e6 / 2, 0.4, f"ch{ch + 1}", ha="center", va="center", fontsize=8, color="white")
+            x += sl * 1e6
+    ax.text(x + 2, 0.4, "… 16 address steps per scan", va="center", fontsize=9, color=INK)
+    ax.set_xlim(0, x + 45)
+    ax.set_ylim(-0.1, 1.0)
+    ax.set_yticks([])
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("time (µs)")
+    fig.text(0.06, 0.03, f"One address step {per_k * 1e6:.0f} µs, one scan of 128 pixels {scan * 1e3:.2f} ms, "
+            f"reset plus signal scan {2 * scan * 1e3:.2f} ms per line.\nThe line time with the turntable is about 45 ms, "
+            "so the readout uses under 4 % of it. The 220k load can stay, the current sink is not needed for speed.",
+             fontsize=9, color=INK)
+    save(fig, "readout_timing.svg")
+
 PLOTS_BY_SIM = {
     "pixel_3t": (["pixel_3t_iph_250p"], plot_pixel_3t),
     "reset_compare": (["reset_compare_ADG1212"], plot_reset_compare),
+    "readout_first_level": (["readout_first_level"], plot_readout_first_level),
+    "readout_adc": (["readout_adc_errors.txt", "readout_adc_wave_3u", "readout_first_level"],
+                    lambda: (plot_readout_adc(), plot_readout_timing())),
 }
 
 

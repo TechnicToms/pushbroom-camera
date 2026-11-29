@@ -1,0 +1,88 @@
+* Readout chain, part B: top mux, ADC driver and ADC sampling
+*
+* Run from the repo root with   ngspice -b sim/readout_adc.cir
+* Plots with                     python3 sim/plot_sim.py readout_adc
+* Circuit drawing                sim/readout_chain.svg (right half)
+*
+* The top-level MUX36S16 alternates between two channel buffer outputs held at
+* 0.45 V and 4.0 V (worst-case full-scale steps). The OPA320 drives the RC
+* kickback filter and the ADS8860 sampling capacitor. Each top-mux slot of
+* length tslot starts with the ADC conversion (sampling capacitor disconnected
+* and discharged to 0 V, worst case for kickback, mux switches at the same
+* time), followed by acquisition until the next conversion start. The error of
+* the held sample is measured for several slot lengths.
+* Op-amps are behavioural, see models/readout.lib.
+
+.include models/pixel.lib
+.include models/readout.lib
+
+.param tbbm  = 50n      ; break-before-make gap of the MUX36S16
+.param tslot = 3u       ; top-mux slot per sample, swept below
+.param tconv = 710n     ; ADS8860 conversion time, max
+.param rf    = 150      ; kickback filter resistor
+.param cf    = 1n       ; kickback filter capacitor, C0G
+.param ccab  = 30p      ; ribbon cable plus traces per channel
+.param rser  = 75       ; series resistor at each channel buffer output
+
+V5  vdd5 0 5
+
+* two channel buffer outputs held at the extremes of the signal range
+Vb2 b2 0 0.45
+Rs2 b2 c2 {rser}
+Cc2 c2 0 {ccab}
+Vb3 b3 0 4.0
+Rs3 b3 c3 {rser}
+Cc3 c3 0 {ccab}
+
+* top-level MUX36S16 alternates c2 and c3, slot starts with the conversion
+Vt2 t2 0 PULSE(0 3.3 {tbbm} 10n 10n {tslot-tbbm-20n} {2*tslot})
+Vt3 t3 0 PULSE(0 3.3 {tslot+tbbm} 10n 10n {tslot-tbbm-20n} {2*tslot})
+St2 c2 d2 t2 0 SWMUX
+St3 c3 d2 t3 0 SWMUX
+Cd2 d2 0 14p
+Ilk2 d2 0 10p
+
+* OPA320 driver, RC kickback filter
+XD d2 dr dr vdd5 OPAMP gbw=20e6 sr=10e6 rout=50 cin=4p p2=50e6
+Rf dr af {rf}
+Cf af 0 {cf}
+
+* ADS8860 input: 59 pF sampling capacitor, connected during acquisition,
+* disconnected and discharged to 0 V during the conversion (worst case)
+Vcv cv 0 PULSE(0 3.3 0 5n 5n {tconv} {tslot})
+Ecvn cvn 0 VOL={3.3-v(cv)}
+Sacq af cs cvn 0 SWADC
+Srst cs 0 cv 0 SWADC
+Csmp cs 0 59p
+
+.control
+set wr_singlescale
+set wr_vecnames
+shell mkdir -p sim/out
+shell rm -f sim/out/readout_adc_errors.txt
+* part B, sample error versus slot length. Samples are taken just before the
+* conversion starts at the end of slot 15 (0.45 V, falling step into it) and
+* slot 16 (4.0 V, rising step into it).
+foreach ts 1.5u 2u 3u 4u 6u 8u
+  alterparam tslot = $ts
+  reset
+  * times are computed before the run and kept as variables, vectors of the
+  * old plot are no longer visible after tran
+  let tend = 17 * $ts
+  let tf = 15 * $ts - 1n
+  let tr = 16 * $ts - 1n
+  set tendv = $&tend
+  set tfv = $&tf
+  set trv = $&tr
+  tran 1n $tendv 0 2n
+  meas tran ef FIND v(cs) AT=$tfv
+  meas tran er FIND v(cs) AT=$trv
+  let errf = (ef - 0.45) * 1e6
+  let errr = (er - 4.0) * 1e6
+  echo "tslot $ts  error falling $&errf uV  rising $&errr uV"
+  echo $ts $&errf $&errr >> sim/out/readout_adc_errors.txt
+  wrdata sim/out/readout_adc_wave_$ts v(d2) v(dr) v(af) v(cs) v(cv)
+end
+.endc
+
+.end
