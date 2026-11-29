@@ -60,6 +60,9 @@ CL   out 0 {cload}
 
 * ---------------------------------------------------------------- analysis
 .control
+set wr_singlescale
+set wr_vecnames
+shell mkdir -p sim/out
 * One block per candidate. ngspice vectors do not survive a new run,
 * so results are carried over as variables (set x = $&vec).
 echo
@@ -81,12 +84,14 @@ let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
 set rlv = $&rl
 set doutv = $&dout
 set ceffv = $&ceff
+wrdata sim/out/reset_compare_ideal v(sn) v(out) v(rc)
 alterparam iph = 0
 reset
 tran 5u 41m
 meas tran d1 FIND v(out) AT=21.1m
 meas tran d2 FIND v(out) AT=39.9m
 let dark = (d1 - d2) * 1000
+wrdata sim/out/reset_compare_ideal_dark v(sn) v(out)
 let ratio = (d1 - d2) / $doutv * 100
 echo "  ideal       $rlv       $doutv       $ceffv       $&dark       $&ratio"
 
@@ -106,12 +111,14 @@ let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
 set rlv = $&rl
 set doutv = $&dout
 set ceffv = $&ceff
+wrdata sim/out/reset_compare_TMUX1112 v(sn) v(out) v(rc)
 alterparam iph = 0
 reset
 tran 5u 41m
 meas tran d1 FIND v(out) AT=21.1m
 meas tran d2 FIND v(out) AT=39.9m
 let dark = (d1 - d2) * 1000
+wrdata sim/out/reset_compare_TMUX1112_dark v(sn) v(out)
 let ratio = (d1 - d2) / $doutv * 100
 echo "  TMUX1112       $rlv       $doutv       $ceffv       $&dark       $&ratio"
 
@@ -131,12 +138,14 @@ let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
 set rlv = $&rl
 set doutv = $&dout
 set ceffv = $&ceff
+wrdata sim/out/reset_compare_ADG611 v(sn) v(out) v(rc)
 alterparam iph = 0
 reset
 tran 5u 41m
 meas tran d1 FIND v(out) AT=21.1m
 meas tran d2 FIND v(out) AT=39.9m
 let dark = (d1 - d2) * 1000
+wrdata sim/out/reset_compare_ADG611_dark v(sn) v(out)
 let ratio = (d1 - d2) / $doutv * 100
 echo "  ADG611       $rlv       $doutv       $ceffv       $&dark       $&ratio"
 
@@ -156,12 +165,14 @@ let ceff = 250e-12 * 18.8e-3 / (rl - sn2) * 1e12
 set rlv = $&rl
 set doutv = $&dout
 set ceffv = $&ceff
+wrdata sim/out/reset_compare_ADG1212 v(sn) v(out) v(rc)
 alterparam iph = 0
 reset
 tran 5u 41m
 meas tran d1 FIND v(out) AT=21.1m
 meas tran d2 FIND v(out) AT=39.9m
 let dark = (d1 - d2) * 1000
+wrdata sim/out/reset_compare_ADG1212_dark v(sn) v(out)
 let ratio = (d1 - d2) / $doutv * 100
 echo "  ADG1212       $rlv       $doutv       $ceffv       $&dark       $&ratio"
 .endc

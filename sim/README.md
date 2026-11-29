@@ -57,6 +57,24 @@ ngspice -b sim/reset_compare.cir
 
 Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist, the circuit is drawn in `reset_compare.svg`. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
 
+## Result plots
+
+Every simulation has a drawing of its circuit next to the netlist (`pixel_3t.svg`, `reset_compare.svg`) and plots of its results in `plots/`, so the results can be read without running anything.
+
+| Plot | Shows |
+| --- | --- |
+| `plots/pixel_3t_waveforms.svg` | sense node and output over two frames for 0 to 1 nA, reset pulses, CDS sample instants |
+| `plots/pixel_3t_transfer.svg` | output swing versus photocurrent, saturation at 1 nA, sensitivity versus photocurrent |
+| `plots/reset_compare.svg` | sense node discharge, output swing and leakage for the four reset switch variants |
+
+The plots are made by `plot_sim.py` from the waveform files in `out/`. After changing a netlist, regenerate them.
+
+```
+python3 sim/plot_sim.py --run          runs all netlists, then plots
+python3 sim/plot_sim.py --run pixel_3t only one simulation
+uv run sim/plot_sim.py --run           same with uv, it installs matplotlib and numpy itself
+```
+
 ## Simulating in KiCad
 
 The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms, matching `pixel_3t.cir`.
