@@ -4,10 +4,10 @@ Panel of two boards in `hardware/line-sensor/line-sensor.kicad_pcb`, JLCPCB 4 la
 
 | Board | Size | Mounting |
 | --- | --- | --- |
-| Focal plane | 182 x 47.25 mm | 4 x M3 in the corners, isolated |
+| Focal plane | 182 x 52.95 mm | 4 x M3 in the corners, isolated |
 | Controller | 100 x 62 mm | 2 x M3, isolated |
 
-The focal plane board grew from the planned 175 x 40 mm. Along the line, 8 mm at each end hold the M3 holes, the input protection and the ribbon resistors. Across the line the pixel array needs 34 mm (see below) plus a 13 mm band for the muxes, regulators and buffers. Both still fit the body (200 mm along the line at the back, 55 mm across).
+The focal plane board grew from the planned 175 x 40 mm. Along the line, 8 mm at each end hold the M3 holes, the input protection and the ribbon resistors. Across the line the pixel array needs 38 mm (see below) plus a 13 mm band for the muxes, regulators and buffers. 52.95 mm is close to the 55 mm body width estimated in the optics drawing, so the body must be at least about 57 mm wide inside.
 
 ## Stackup and grounds
 
@@ -24,19 +24,24 @@ The focal plane board grew from the planned 175 x 40 mm. Along the line, 8 mm at
 
 ## Pixel array
 
-The pixels sit in two sub-rows at 2.54 mm pitch. Row B is offset by 1.27 mm along the line. The diodes lie with their pads in scan direction (see footprints.md).
+The pixels sit in two sub-rows at 2.54 mm pitch. Row B is offset by 1.27 mm along the line. The diodes lie with their pads in scan direction (see footprints.md). The routed cell of channel 1 is shown in `docs/pcb/pixel-cell-ch1.svg` (L1 red, L2 guards green).
 
-- **Pixel order within a channel.** Pixels 1 to 8 (mux inputs S1 to S8) are row A, pixels 9 to 16 are row B. Along the line the order is A1 B9 A2 B10 ... A8 B16. With this order each ADG1212 serves 4 neighbouring pixels of one row, and no sense node has to cross between the rows. **The firmware has to read the line in this order**, together with the 3-line offset between the rows.
-- **Row distance.** Row A has its cathodes north, row B is mirrored with its cathodes south. Each die sits 0.18 mm towards its cathode, so row B is placed 3.45 mm from row A. That makes the dies 3.81 mm apart, exactly 3 lines.
-- **Bands, outwards from each diode row.**
+- **Pixel order within a channel.** Pixels 1 to 8 (mux inputs S1 to S8) are row A, pixels 9 to 16 are row B. Along the line the order is A1 B9 A2 B10 ... A8 B16. **The firmware has to read the line in this order**, together with the 3-line offset between the rows.
+- **Row distance.** Row A has its cathodes north, row B is mirrored with its cathodes south. Each die sits 0.18 mm towards its cathode, so row B is placed 3.45 mm from row A, and the dies end up exactly 3.81 mm (3 lines) apart.
+- **Cell.** One cell is 4 pixels of one row plus one ADG1212 and is 10.16 mm wide. Row B cells are the point reflection of row A cells, so both rows route the same way. Distances outward from the diode row:
 
-  | Band | Distance from the row | Parts |
-  | --- | --- | --- |
-  | JFET band 1 | 3.77 mm | JFETs of the even columns, gate pad towards the diode |
-  | JFET band 2 | 7.82 mm | JFETs of the odd columns, 220k loads of the even columns |
-  | switch band | 12.12 mm | ADG1212, the other two 220k loads, 100 nF |
+  | Distance | Parts |
+  | --- | --- |
+  | 3.77 mm | JFETs of positions 1 and 3, gate pad towards the diode |
+  | 7.82 mm | JFETs of positions 2 and 4, loads of positions 1 and 3 |
+  | 12.48 mm | ADG1212, rotated so VDD points away from the diodes, loads of positions 2 and 4 on either side |
+  | 16.4 mm | 100 nF of the ADG1212, behind the VDD via |
 
-  The SOT-23 courtyard is 3.5 mm wide and does not fit the 2.54 mm pitch, hence two JFET bands. The gate lines of band 2 run through the 1.6 mm gaps between the band 1 JFETs.
+  The SOT-23 courtyard is 3.5 mm wide and does not fit the 2.54 mm pitch, hence two JFET bands. The gate lines of the second band run through the 1.6 mm gaps of the first.
+- **Switch channels follow the geometry.** The two switch pins next to the diodes (S1, S4) serve the two inner pixels of a cell, the two far pins (S2, S3) the outer pixels, so no sense node crosses another. All four switches of an ADG1212 are identical, so this is a gate swap in the schematic: row A pixels 1 to 4 use units B, A, D, C, row B pixels 9 to 12 use units C, D, A, B (same for 5 to 8 and 13 to 16). Checked net by net, only the 128 sense nodes changed which switch pin they reach.
+- **Sense nodes.** One L1 trace from cathode to JFET gate to switch pin, 0.15 mm wide, no via. Every other pad of the cell (drains, sources, loads, switch control, VDD, anodes) gets a short stub to a via, so L1 in the pixel area carries almost only sense nodes.
+- **Bootstrapped guards.** The sense node traces are 10.8 to 18.0 mm long. Over the L2 ground plane (0.21 mm below, 71 fF/mm) they would add 0.76 to 1.27 pF to the 4.3 pF sense node, 18 to 30 % less signal and four gain classes. So under each sense node trace the L2 ground is replaced by a 0.75 mm wide patch connected to the pixel's own follower output (PIX). The follower gain is about 0.92, so only about 8 % of that capacitance remains, about 0.06 to 0.1 pF. The patch also keeps the ground plane potential away from the sense node.
+- **Planes.** 5V_PIX on In2 under the array with one via per drain, GND via per anode pair between the rows.
 - **Mux band.** It lies north only. It holds the MUX36S16 of each channel and, in the gaps between the channels, the three TPS7A49, the VRST buffer and the two OPA4323.
 - **No silkscreen references in the channels.** White ink next to the photodiodes scatters light. A black matte solder mask is recommended for the same reason.
 
@@ -55,7 +60,7 @@ Board minimums follow JLCPCB with margin: 0.1 mm track and space, 0.45 mm via wi
 
 ## Routing plan (next step)
 
-- **Sense nodes on L1 only, no vias.** Each sense node gets a guard ring on L1 driven by its own PIX net, so surface leakage from 5V_PIX or 10V5_SW ends on the guard and not on the sense node.
+- **Pixel array.** Channel 1 is routed (sense nodes, guards, fan-out vias). The L4 side (PIX lines to the mux, VRST, RST, VDD_SW) is still open. Surface leakage from the drain pads is estimated at well below 1 pA for a clean, masked board (more than 1e13 ohm/sq surface resistivity), so clean the board of flux after soldering.
 - **PIX lines.** Row A goes on L1 to the mux. Row B goes to L4 under the diode rows, with L2 GND in between.
 - **Address and reset lines.** A0 to A3 and RST run as a bus along the north edge on L4, away from the sense nodes, with GND between them and the analog lines.
 - **Controller.** The SPI from the ADS8860 to the RP2040 stays short and on top over unbroken C_GND. CONVST gets a series resistor at the RP2040. The 33 Ω resistors on the ribbon drive lines sit at the RP2040 as source terminations. USB D+/D- run as a 90 Ω pair.
