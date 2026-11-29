@@ -1155,7 +1155,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 162.56) (xy 340.36 162.56)
+			(xy 337.82 162.56) (xy 344.17 162.56)
 		)
 		(stroke
 			(width 0)
@@ -1305,7 +1305,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 152.4) (xy 340.36 152.4)
+			(xy 337.82 152.4) (xy 344.17 152.4)
 		)
 		(stroke
 			(width 0)
@@ -1345,7 +1345,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 147.32) (xy 340.36 147.32)
+			(xy 337.82 147.32) (xy 344.17 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2005,7 +2005,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 157.48) (xy 340.36 157.48)
+			(xy 337.82 157.48) (xy 344.17 157.48)
 		)
 		(stroke
 			(width 0)
@@ -3355,7 +3355,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 154.94 0)
+		(at 340.36 154.94 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3365,7 +3365,7 @@
 		(dnp no)
 		(uuid "02eedee3-c876-5603-b071-64b68d82a1ab")
 		(property "Reference" "#PWRf005"
-			(at 344.17 153.67 0)
+			(at 339.09 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3377,7 +3377,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 158.75 0)
+			(at 344.17 156.718 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3512,7 +3512,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 165.1 0)
+		(at 340.36 165.1 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3522,7 +3522,7 @@
 		(dnp no)
 		(uuid "1d184577-7315-52ca-a889-cc31a9364fdf")
 		(property "Reference" "#PWRf009"
-			(at 344.17 163.83 0)
+			(at 339.09 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3534,7 +3534,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 168.91 0)
+			(at 343.916 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3826,7 +3826,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 147.32 0)
+		(at 344.17 147.32 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3836,7 +3836,7 @@
 		(dnp no)
 		(uuid "39a5929c-9e78-5f8b-8046-f501d2b3f63e")
 		(property "Reference" "#PWRf002"
-			(at 344.17 146.05 0)
+			(at 342.9 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3848,7 +3848,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 151.13 0)
+			(at 347.98 149.352 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3859,7 +3859,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 147.32 0)
+			(at 344.17 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3870,7 +3870,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 147.32 0)
+			(at 344.17 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3880,7 +3880,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 340.36 147.32 0)
+			(at 344.17 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3980,7 +3980,8 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 144.78 0)
+		(at 340.36 144.78 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3990,7 +3991,7 @@
 		(dnp no)
 		(uuid "3f790e7f-569b-5f57-83ca-25f10b2cb487")
 		(property "Reference" "#PWRf001"
-			(at 344.17 143.51 0)
+			(at 339.09 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4002,7 +4003,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 148.59 0)
+			(at 344.17 142.494 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4057,7 +4058,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 149.86 0)
+		(at 340.36 149.86 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4067,7 +4068,7 @@
 		(dnp no)
 		(uuid "48784712-af52-5473-aa21-e8f7d1bc516e")
 		(property "Reference" "#PWRf003"
-			(at 344.17 148.59 0)
+			(at 339.09 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4079,7 +4080,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 153.67 0)
+			(at 344.17 151.892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4211,7 +4212,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 157.48 0)
+		(at 344.17 157.48 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4221,7 +4222,7 @@
 		(dnp no)
 		(uuid "5fdbea3d-bfa0-5796-a5c9-9e26262742c1")
 		(property "Reference" "#PWRf006"
-			(at 344.17 156.21 0)
+			(at 342.9 153.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4233,7 +4234,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 161.29 0)
+			(at 347.98 159.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4244,7 +4245,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 157.48 0)
+			(at 344.17 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4255,7 +4256,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 157.48 0)
+			(at 344.17 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4265,7 +4266,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 340.36 157.48 0)
+			(at 344.17 157.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4288,7 +4289,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 322.58 172.72 0)
+		(at 322.58 172.72 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4298,7 +4299,7 @@
 		(dnp no)
 		(uuid "68b1e305-7e3d-5d44-85e2-390f5964256f")
 		(property "Reference" "#PWRf010"
-			(at 326.39 171.45 0)
+			(at 323.85 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4310,7 +4311,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 322.58 176.53 0)
+			(at 318.77 170.688 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4463,7 +4464,7 @@
 			)
 		)
 		(property "Value" "Ribbon 2x13"
-			(at 334.01 161.29 0)
+			(at 326.898 141.732 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4671,7 +4672,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 160.02 0)
+		(at 340.36 160.02 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4681,7 +4682,7 @@
 		(dnp no)
 		(uuid "83382580-69da-5600-bede-c09e006aedd9")
 		(property "Reference" "#PWRf007"
-			(at 344.17 158.75 0)
+			(at 339.09 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4693,7 +4694,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 163.83 0)
+			(at 344.17 161.798 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4748,7 +4749,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 162.56 0)
+		(at 344.17 162.56 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4758,7 +4759,7 @@
 		(dnp no)
 		(uuid "8b4c8ba9-9b71-5000-825f-e0b9eee2de3b")
 		(property "Reference" "#PWRf008"
-			(at 344.17 161.29 0)
+			(at 342.9 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4770,7 +4771,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 166.37 0)
+			(at 347.98 164.338 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4781,7 +4782,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 162.56 0)
+			(at 344.17 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4792,7 +4793,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 162.56 0)
+			(at 344.17 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4802,7 +4803,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 340.36 162.56 0)
+			(at 344.17 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5302,7 +5303,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 172.72 0)
+		(at 340.36 172.72 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5312,7 +5313,7 @@
 		(dnp no)
 		(uuid "cb758a12-0e63-5dec-94c8-7e9f14791e3c")
 		(property "Reference" "#PWRf011"
-			(at 344.17 171.45 0)
+			(at 339.09 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5324,7 +5325,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 176.53 0)
+			(at 344.17 174.752 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5616,7 +5617,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 340.36 152.4 0)
+		(at 344.17 152.4 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5626,7 +5627,7 @@
 		(dnp no)
 		(uuid "ffc48f53-da8e-5d44-b3ee-b84de1157fcf")
 		(property "Reference" "#PWRf004"
-			(at 344.17 151.13 0)
+			(at 342.9 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5638,7 +5639,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 156.21 0)
+			(at 347.98 154.178 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5649,7 +5650,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 152.4 0)
+			(at 344.17 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5660,7 +5661,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 152.4 0)
+			(at 344.17 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5670,7 +5671,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 340.36 152.4 0)
+			(at 344.17 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

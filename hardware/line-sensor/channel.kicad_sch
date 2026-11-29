@@ -13500,7 +13500,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:+5V")
-		(at 252.73 242.57 0)
+		(at 252.73 242.57 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13510,7 +13510,7 @@
 		(dnp no)
 		(uuid "7d45d9b6-750d-521a-8346-87c93887eb9b")
 		(property "Reference" "#PWR1057"
-			(at 256.54 241.3 0)
+			(at 254 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13522,7 +13522,7 @@
 			)
 		)
 		(property "Value" "5V_A"
-			(at 252.73 238.76 0)
+			(at 256.54 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

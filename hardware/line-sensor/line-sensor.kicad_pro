@@ -662,13 +662,62 @@
       {
         "filename": "line-sensor.kicad_sch",
         "name": "line-sensor",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "ce090a1c-41f7-4362-8538-97c9ca3c9a03"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "ce090a1c-41f7-4362-8538-97c9ca3c9a03",
+      "line-sensor"
+    ],
+    [
+      "37c07acb-d91c-594a-96e1-d903ed538d91",
+      "Focal plane board"
+    ],
+    [
+      "dc147120-3a4b-57f5-9312-7031a64371dd",
+      "CH1"
+    ],
+    [
+      "e50ad1bd-163b-586e-abb9-08782a453ae8",
+      "CH2"
+    ],
+    [
+      "69dd58ba-35dd-5093-9da4-97ba5fafecec",
+      "CH3"
+    ],
+    [
+      "470e8bfa-1894-5d2b-9fbe-9c69d973ae2a",
+      "CH4"
+    ],
+    [
+      "0a0b155c-6fc2-508e-9fc8-23fa2dcde55b",
+      "CH5"
+    ],
+    [
+      "d5ecfbd6-d49c-510c-bef5-6d97b85905e2",
+      "CH6"
+    ],
+    [
+      "bec36302-1a26-5615-be82-6575cb9ba444",
+      "CH7"
+    ],
+    [
+      "3c58406a-c8a8-5c32-aea5-3bff5ca8fadf",
+      "CH8"
+    ],
+    [
+      "a926ae5b-8922-5808-bc38-47eb2203a6b5",
+      "Focal power"
+    ],
+    [
+      "f8941802-a3c1-53a3-937a-291371598f3a",
+      "Buffers"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
