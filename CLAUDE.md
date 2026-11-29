@@ -33,6 +33,11 @@ Later extensions are multispectral rows under filter strips, time delay integrat
 
 - Experimented in iCircuit (iPad) with an LED driving a photodiode into an op-amp TIA. The TIA reads 0 V even with the photodiode linked to the LED as its light source. Likely cause is that iCircuit models the photodiode as light-dependent reverse leakage, so it needs reverse bias to produce current. Not yet confirmed.
 - Next step is the transistor-only 3T pixel in simulation. Suggested starting values are 5 V supply, 1 ms reset pulse every 20 ms, sense node capacitance scaled so the expected photocurrent gives about 2 V of swing per exposure, source follower load of 10k to 100k.
+- Photodiode chosen is the Vishay TEMD7000X01 (0805, 0.23 mm², 350 to 1120 nm, about 2 pF junction capacitance at 0 V). The TEMD6200FX01 (eye-matched, 430 to 610 nm) was considered but dropped because of discontinuation notices and long lead times. LEDs as detectors were also considered and give roughly 100x less signal.
+- Grayscale first. A screw-in UV/IR-cut filter on the lens removes the NIR response. Bench tests on pixel-proto run without a filter.
+- Expected signal indoors (300 lx scene, f/2.8) is about 1 nA per pixel, so about 4 V swing in 20 ms on a 5 pF sense node. Exposures of 5 to 10 ms are likely enough.
+- 0805 parts do not fit a single row at 1.27 mm pitch. The 8-pixel strip uses 2.54 mm pitch. The full line will use two staggered rows offset by one pitch, re-interleaved in software.
+- Colour later via three rows under gel strips (each row spacing a multiple of the pitch, so the colour offsets are whole lines), plus a 3x3 colour matrix calibration.
 
 ## Environment
 
