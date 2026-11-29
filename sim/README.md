@@ -57,6 +57,31 @@ ngspice -b sim/reset_compare.cir
 
 Runs the same pixel with four reset switch variants (ideal, TMUX1112, ADG611, ADG1212). Each switch is reduced to its charge injection, its off capacitance on the sense node and its off leakage. The numbers and their sources are listed at the top of the netlist, the circuit is drawn in `reset_compare.svg`. The table shows the reset level, the output swing at 250 pA, the effective sense node capacitance and the dark signal per 20 ms frame.
 
+## Simulating in KiCad
+
+The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms, matching `pixel_3t.cir`.
+
+Sources (VDD5, VDD12, VRST1, VRC1, I1, I2) and CBRD only exist for the simulation and are excluded from the board.
+
+### Things that went wrong once
+
+- Model paths. The Simulation Model dialog stores an absolute path that breaks on the other machine. Set the `Sim.Library` field directly (symbol properties or Tools, Edit Symbol Fields) to `${KIPRJMOD}/../../sim/models/pixel.lib`. Plain `../../sim/models/pixel.lib` works too.
+- Photodiode pins. `Device:D_Photo` has pin 1 = K (cathode) and pin 2 = A (anode), so `Sim.Pins` must be `1=K 2=A`. Swapped, the diode is forward biased at reset.
+- Multi-unit symbols. Exclude from simulation acts on the whole component in the KiCad simulator, it takes the flag of the first unit it finds. Ticking it on the ADG1212 power unit silently removed the switch as well, so the sense node never reset. Leave the flag off and control what is simulated through `Sim.Pins`, pins that are not mapped stay out of the netlist. The library symbol maps unit A (`1=IN 2=D 3=S`). To simulate another switch unit, change its `Sim.Pins`, for unit B `16=IN 15=D 14=S`.
+- Duplicate names. Two sources with the same reference (both were `VDD`) stop ngspice with an error. Run Tools, Annotate Schematic after copying symbols.
+- ERC "power pin not driven". Simulation sources are passive, so put a `PWR_FLAG` on every supply net, including GND.
+
+### Checking the schematic from the command line
+
+These run without opening KiCad and show the netlist the simulation uses.
+
+```
+kicad-cli sch erc hardware/pixel-proto/pixel-proto.kicad_sch
+kicad-cli sch export netlist --format spice -o /tmp/pixel.cir hardware/pixel-proto/pixel-proto.kicad_sch
+```
+
+The export lists every simulated element with its nodes. The switch must appear as `XU1 <VRST net> /sn <reset net> ADG1212_CH` and the photodiode with the anode first, `DPD1 GND /sn DTEMD`. If a line is missing, the element is excluded from simulation.
+
 ## Changing the circuit
 
 Circuit values sit in the `.param` block at the top of `pixel_3t.cir`. Edit, save, run again.
