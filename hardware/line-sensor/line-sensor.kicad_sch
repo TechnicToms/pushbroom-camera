@@ -7,7 +7,7 @@
 	(title_block
 		(title "Pushbroom camera line sensor")
 		(company "Pushbroom camera")
-		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
+		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols)
 	(text "Overview: docs/system-architecture.svg. Sheet overview: docs/schematic-hierarchy.svg. Values: docs/schematic-plan.md and docs/power-design.md."

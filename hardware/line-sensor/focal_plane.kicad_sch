@@ -7,7 +7,7 @@
 	(title_block
 		(title "Focal plane board, 128 pixels")
 		(company "Pushbroom camera")
-		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
+		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
 		(symbol "pushbroom:Conn_02x13_Odd_Even"

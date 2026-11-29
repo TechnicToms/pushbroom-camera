@@ -7,7 +7,7 @@
 	(title_block
 		(title "Channel of 16 pixels (placed 8 times as CH1 to CH8)")
 		(company "Pushbroom camera")
-		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
+		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
 		(symbol "pushbroom:+5V"

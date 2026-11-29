@@ -7,7 +7,7 @@
 	(title_block
 		(title "Controller power: input protection, buck 3.3 V, low-noise analog rails")
 		(company "Pushbroom camera")
-		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
+		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
 		(symbol "pushbroom:+5V"
