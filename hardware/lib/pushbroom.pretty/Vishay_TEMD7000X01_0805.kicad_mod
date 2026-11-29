@@ -1,0 +1,164 @@
+(footprint "Vishay_TEMD7000X01_0805"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Vishay TEMD7000X01 photodiode 2 x 1.25 mm, recommended pads 1.0 x 1.45 mm with 0.6 mm gap (doc 81951 rev 1.6). Pad 1 cathode. Fab layer shows the 0.23 mm2 die, centred 0.18 mm towards the cathode")
+	(tags "photodiode TEMD7000X01 0805")
+	(property "Reference" "REF**"
+		(at 0 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "ca07bed3-a3cc-4362-bd06-d10417a8b025")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TEMD7000X01"
+		(at 0 1.7 0)
+		(layer "F.Fab")
+		(uuid "b6559625-5e8a-47c3-98b4-c36c8371ee8b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/81951/temd7000.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fe29466d-8555-4998-a749-49f66ecad8d9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6e04ff08-2efd-4b3a-8c39-a52740d4370e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.55 -0.95)
+		(end -1.55 0.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b23d1259-8ded-4780-a2e9-b0735bd1e10a")
+	)
+	(fp_rect
+		(start -1.6 -0.98)
+		(end 1.6 0.98)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "775eb3c8-61c2-43a9-9e7e-912007293bf7")
+	)
+	(fp_line
+		(start -1 -0.625)
+		(end -1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "508dbd02-1b2e-46ee-b48f-e19a99a09472")
+	)
+	(fp_line
+		(start -0.85 -0.625)
+		(end -0.85 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "79394be6-acd3-4871-a192-349e898a82af")
+	)
+	(fp_line
+		(start -0.28 0)
+		(end -0.08 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f773ace1-a325-460a-920d-c4e1fded2925")
+	)
+	(fp_line
+		(start -0.18 -0.1)
+		(end -0.18 0.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "56414db9-d77b-4d3b-a37d-d57c210e579f")
+	)
+	(fp_rect
+		(start -1 -0.625)
+		(end 1 0.625)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "08f1a59c-5b9c-4584-9b5d-2f944f3eb92d")
+	)
+	(fp_rect
+		(start -0.42 -0.24)
+		(end 0.06 0.24)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "cf04df78-e5fc-4976-8ec3-07ee668fd3c9")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "b0f2d548-0050-408e-828e-6c593c4208b0")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.8 0)
+		(size 1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "f139f3b2-8550-47e0-86e3-d10f11808b98")
+	)
+	(pad "2" smd roundrect
+		(at 0.8 0)
+		(size 1 1.45)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "4e137b3b-6fff-4c2b-a05d-5900d8400589")
+	)
+	(embedded_fonts no)
+)

@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-		(symbol "pushbroom:+5V"
+			(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:C"
+			(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -304,7 +304,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:ESP32-C3-WROOM-02"
+			(symbol "pushbroom:ESP32-C3-WROOM-02"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -330,7 +330,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RF_Module:ESP32-C3-WROOM-02"
+			(property "Footprint" "pushbroom:ESP32-C3-WROOM-02"
 				(at 0 0.635 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -743,7 +743,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:GND"
+			(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -858,7 +858,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:R"
+			(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1502,7 +1502,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 210.82 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -1659,7 +1659,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 124.46 127 0)
 			(hide yes)
 			(show_name no)
@@ -1816,7 +1816,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 83.82 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -1973,7 +1973,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 102.87 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2207,7 +2207,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 127 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -2287,7 +2287,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:ESP32-C3-WROOM-02"
 			(at 149.86 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2417,7 +2417,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 97.79 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -2728,7 +2728,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 196.85 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -2808,7 +2808,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 184.15 92.71 0)
 			(hide yes)
 			(show_name no)

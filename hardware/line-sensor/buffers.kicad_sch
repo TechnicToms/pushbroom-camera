@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-		(symbol "pushbroom:+5V"
+			(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:C"
+			(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -304,7 +304,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:GND"
+			(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -419,7 +419,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:OPA4323"
+			(symbol "pushbroom:OPA4323"
 			(pin_names
 				(offset 0.762)
 			)
@@ -448,7 +448,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -518,7 +518,7 @@
 				(pin output line
 					(at 7.62 0 180)
 					(length 2.54)
-					(name ""
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -622,7 +622,7 @@
 				(pin output line
 					(at 7.62 0 180)
 					(length 2.54)
-					(name ""
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -654,7 +654,7 @@
 				(pin output line
 					(at 7.62 0 180)
 					(length 2.54)
-					(name ""
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -758,7 +758,7 @@
 				(pin output line
 					(at 7.62 0 180)
 					(length 2.54)
-					(name ""
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -825,7 +825,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:R"
+			(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2121,7 +2121,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 72.39 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -2201,7 +2201,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 57.15 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2281,7 +2281,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 149.86 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -2396,7 +2396,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 39.37 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2511,7 +2511,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 59.69 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -2780,7 +2780,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 209.55 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2972,7 +2972,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 227.33 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3052,7 +3052,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 162.56 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -3132,7 +3132,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 294.64 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3247,7 +3247,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 227.33 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3404,7 +3404,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 124.46 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3519,7 +3519,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 209.55 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3634,7 +3634,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 83.82 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -3714,7 +3714,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 124.46 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3829,7 +3829,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 312.42 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3909,7 +3909,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 176.53 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -3989,7 +3989,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 39.37 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4104,7 +4104,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 294.64 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4219,7 +4219,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 142.24 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4299,7 +4299,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 142.24 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4379,7 +4379,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 57.15 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4459,7 +4459,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 312.42 119.38 0)
 			(hide yes)
 			(show_name no)

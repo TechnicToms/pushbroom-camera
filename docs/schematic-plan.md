@@ -89,7 +89,7 @@ Input protection
 
 | Ref | Symbol | Value | Connections |
 | --- | --- | --- | --- |
-| J1 | Screw_Terminal_01x02 | 5.08 mm | pin 1 12V_IN, pin 2 GND |
+| J1 | Screw_Terminal_01x02 | Phoenix PTSM push-in, SMD | pin 1 12V_IN, pin 2 GND |
 | D1 | B140 | B140 | anode 12V_IN, cathode 12V_D |
 | F1 | Polyfuse | 0.2 A hold, 1206 | 12V_D to 12V_F |
 | D2 | SMAJ15A | SMAJ15A | cathode 12V_F, anode GND |
@@ -178,9 +178,9 @@ Digital inputs from the connector
 | TPS7A49 | 3 |
 | 100 nF decoupling | about 45 |
 
-## Footprints still to make
+## Footprints
 
-Part of the layout step, listed here so nothing is forgotten. TEMD7000X01 (own, Vishay land pattern 1.0 x 1.45 mm pads, pad 1 cathode), SOT-23 for the SST4117, TSSOP-16 (ADG1212), TSSOP-28 (MUX36S16), TSSOP-14 (OPA4323), SOT-23-5 (OPA320), HVSSOP-8 PowerPAD (TPS7A49), 0603 passives, SMA diodes, 1206 polyfuse, 2 x 13 IDC header, 5.08 mm screw terminal. Copy from the KiCad libraries into `pushbroom.pretty` and check each against its datasheet.
+All chosen and assigned, see `docs/footprints.md`. The leadless ICs (ADG1212 LFCSP-16, MUX36S16 WQFN-32, ADS8860 VSON-10) changed the pin numbers in the symbols, not the drawings.
 
 ## Controller board
 
@@ -192,7 +192,7 @@ ctrl_power. Same input protection as the focal plane board with a 0.5 A PTC. TPS
 
 adc. Top-level MUX36S16 with S1 to S8 from the ribbon (CH1_IN to CH8_IN), S9 to C_GND, S10 VREF/2 (two 10k 0.1 % from REF_5V, 100 nF), S11 SMA input through 100 Ω, S12 to S16 to a spare header, A0 to A3 from B0 to B3, EN to C_3V3, VDD C_10V5. OPA320 follower on C_5VA, 150 Ω and 1 nF C0G to AINP, AINN to C_GND. ADS8860 with AVDD C_3V3A, DVDD C_3V3, REF from the REF6050 with 47 µF at the REF pin. REF6050 with EN and SS tied to VIN (C_5V3REF), 1 µF at VIN and FILT, OUT_F and OUT_S joined, GND_F and GND_S joined, route the sense pins separately in the layout.
 
-mcu. RP2040 after the minimal design. 100 nF per supply pin, 1 µF at VREG_VIN and VREG_VOUT, DVDD from VREG_VOUT. 12 MHz crystal with 15 pF loads and 1k on XOUT. W25Q128JVS QSPI flash, 10k pull-up and BOOTSEL button (1k) on QSPI_SS, RUN with 10k pull-up and reset button, TESTEN to GND, SWD header. USB-C for data and programming only (27 Ω series, 5.1k CC pull-downs, VBUS to a test point). Status LED on GPIO25.
+mcu. RP2040 after the minimal design. 100 nF per supply pin, 1 µF at VREG_VIN and VREG_VOUT, DVDD from VREG_VOUT. 12 MHz crystal with 15 pF loads and 1k on XOUT. W25Q128JV QSPI flash (W25Q128JVPIQ, WSON-8), 10k pull-up and BOOTSEL button (1k) on QSPI_SS, RUN with 10k pull-up and reset button, TESTEN to GND, SWD header. USB-C for data and programming only (27 Ω series, 5.1k CC pull-downs, VBUS to a test point). Status LED on GPIO25.
 
 | GPIO | Function | GPIO | Function |
 | --- | --- | --- | --- |

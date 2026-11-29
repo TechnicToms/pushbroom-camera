@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-		(symbol "pushbroom:+5V"
+			(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:B140"
+			(symbol "pushbroom:B140"
 			(pin_numbers
 				(hide yes)
 			)
@@ -182,7 +182,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "pushbroom:D_SMA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -315,7 +315,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:C"
+			(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -470,7 +470,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:C_Polarized"
+			(symbol "pushbroom:C_Polarized"
 			(pin_numbers
 				(hide yes)
 			)
@@ -647,7 +647,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:GND"
+			(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -762,7 +762,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:L"
+			(symbol "pushbroom:L"
 			(pin_numbers
 				(hide yes)
 			)
@@ -940,7 +940,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:PWR_FLAG"
+			(symbol "pushbroom:PWR_FLAG"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1055,7 +1055,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Polyfuse"
+			(symbol "pushbroom:Polyfuse"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1220,7 +1220,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:R"
+			(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1360,7 +1360,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:SMAJ15A"
+			(symbol "pushbroom:SMAJ15A"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1393,7 +1393,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "pushbroom:D_SMA"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1526,7 +1526,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Screw_Terminal_01x02"
+			(symbol "pushbroom:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1732,7 +1732,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:TPS62933F"
+			(symbol "pushbroom:TPS62933F"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1758,7 +1758,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
+			(property "Footprint" "pushbroom:SOT-583-8"
 				(at 0 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1974,7 +1974,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:TPS7A2033"
+			(symbol "pushbroom:TPS7A2033"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2000,7 +2000,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(property "Footprint" "pushbroom:SOT-23-5"
 				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2161,7 +2161,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:TPS7A49"
+			(symbol "pushbroom:TPS7A49"
 			(pin_names
 				(offset 0.762)
 			)
@@ -2190,7 +2190,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "pushbroom:Texas_DGN0008D_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x2.94mm_Mask1.57x1.89mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2411,7 +2411,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:TestPoint"
+			(symbol "pushbroom:TestPoint"
 			(pin_numbers
 				(hide yes)
 			)
@@ -4151,7 +4151,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 370.84 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -4308,7 +4308,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 229.87 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -4384,7 +4384,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 243.84 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -4541,7 +4541,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 52.07 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -4621,7 +4621,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 41.91 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -4701,7 +4701,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 49.53 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -4781,7 +4781,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 306.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -4934,7 +4934,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 250.19 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -5168,7 +5168,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 250.19 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -5248,7 +5248,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 243.84 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -5328,7 +5328,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:D_SMA"
 			(at 90.17 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5407,7 +5407,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 322.58 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -5487,7 +5487,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 250.19 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5644,7 +5644,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 260.35 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5724,7 +5724,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TerminalBlock_Phoenix_PTSM-0,5-2-2,5-V-SMD_1x02-1MP_P2.50mm_Vertical"
 			(at 30.48 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5881,7 +5881,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 118.11 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -5961,7 +5961,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SOT-583-8"
 			(at 69.85 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -6058,7 +6058,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -6138,7 +6138,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 125.73 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6295,7 +6295,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:CP_Elec_6.3x5.8"
 			(at 105.41 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6375,7 +6375,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 31.75 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -6532,7 +6532,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:L_Coilcraft_XAL4020-XXX"
 			(at 91.44 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -7074,7 +7074,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 293.37 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -7150,7 +7150,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Fuse_1812_4532Metric"
 			(at 69.85 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -7615,7 +7615,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 280.67 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -7768,7 +7768,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 260.35 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -7848,7 +7848,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 100.33 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -7928,7 +7928,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 320.04 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8008,7 +8008,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 209.55 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -8396,7 +8396,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 270.51 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -9015,7 +9015,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 360.68 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9095,7 +9095,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 255.27 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -9325,7 +9325,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 381 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9713,7 +9713,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 250.19 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9870,7 +9870,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 354.33 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10258,7 +10258,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 110.49 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -10338,7 +10338,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SOT-23-5"
 			(at 340.36 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -10426,7 +10426,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 209.55 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -10506,7 +10506,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 242.57 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -10582,7 +10582,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_1206_3216Metric"
 			(at 270.51 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -10662,7 +10662,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Texas_DGN0008D_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x2.94mm_Mask1.57x1.89mm"
 			(at 229.87 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -10916,7 +10916,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 355.6 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -10996,7 +10996,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Texas_DGN0008D_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x2.94mm_Mask1.57x1.89mm"
 			(at 229.87 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -11173,7 +11173,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 100.33 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -11407,7 +11407,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Texas_DGN0008D_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x2.94mm_Mask1.57x1.89mm"
 			(at 340.36 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -11507,7 +11507,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:D_SMA"
 			(at 49.53 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -11586,7 +11586,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 267.97 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -11662,7 +11662,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 82.55 135.89 0)
 			(hide yes)
 			(show_name no)

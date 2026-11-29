@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-		(symbol "pushbroom:+5V"
+			(symbol "pushbroom:+5V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -149,7 +149,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:C"
+			(symbol "pushbroom:C"
 			(pin_numbers
 				(hide yes)
 			)
@@ -304,7 +304,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Conn_01x03"
+			(symbol "pushbroom:Conn_01x03"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -491,7 +491,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Conn_02x06_Odd_Even"
+			(symbol "pushbroom:Conn_02x06_Odd_Even"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -939,7 +939,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Crystal_GND24"
+			(symbol "pushbroom:Crystal_GND24"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1222,7 +1222,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:GND"
+			(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1337,7 +1337,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:LED"
+			(symbol "pushbroom:LED"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1538,7 +1538,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:R"
+			(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1678,7 +1678,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:RP2040"
+			(symbol "pushbroom:RP2040"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1706,7 +1706,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
+			(property "Footprint" "pushbroom:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2832,7 +2832,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:SW_Push"
+			(symbol "pushbroom:SW_Push"
 			(pin_numbers
 				(hide yes)
 			)
@@ -2996,7 +2996,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:TestPoint"
+			(symbol "pushbroom:TestPoint"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3119,7 +3119,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:USB_C_Receptacle_USB2.0_16P"
+			(symbol "pushbroom:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
 			)
@@ -3832,7 +3832,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:W25Q128JVS"
+			(symbol "pushbroom:W25Q128JVS"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3858,7 +3858,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
+			(property "Footprint" "pushbroom:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6288,7 +6288,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 130.81 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -6522,7 +6522,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 231.14 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -6679,7 +6679,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -7067,7 +7067,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 166.37 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7147,7 +7147,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 158.75 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -7227,7 +7227,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 166.37 127 0)
 			(hide yes)
 			(show_name no)
@@ -7384,7 +7384,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 153.67 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7695,7 +7695,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 			(at 59.69 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -7820,7 +7820,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 161.29 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7900,7 +7900,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TestPoint_Keystone_5015_Micro_Mini"
 			(at 77.47 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7976,7 +7976,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 93.98 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -8133,7 +8133,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 138.43 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -8213,7 +8213,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
 			(at 199.39 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8534,7 +8534,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 176.53 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -8691,7 +8691,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 82.55 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -9002,7 +9002,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 95.25 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -9082,7 +9082,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 146.05 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -9239,7 +9239,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 146.05 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9319,7 +9319,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left"
 			(at 59.69 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -9402,7 +9402,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 115.57 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9559,7 +9559,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 123.19 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9716,7 +9716,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 124.46 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -9796,7 +9796,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SW_SPST_PTS810"
 			(at 151.13 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9866,7 +9866,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "W25Q128JVS"
+		(property "Value" "W25Q128JVPIQ"
 			(at 131.572 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9877,7 +9877,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
 			(at 139.7 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -10051,7 +10051,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:LED_0603_1608Metric"
 			(at 248.92 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -10208,7 +10208,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 243.84 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10519,7 +10519,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 255.27 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10599,7 +10599,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 158.75 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -10685,7 +10685,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 161.29 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -10765,7 +10765,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:C_0603_1608Metric"
 			(at 168.91 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -11153,7 +11153,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 95.25 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -11310,7 +11310,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:PinHeader_2x06_P2.54mm_Vertical_SMD"
 			(at 299.72 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -11574,7 +11574,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SW_SPST_PTS810"
 			(at 106.68 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -11654,7 +11654,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 163.83 165.1 0)
 			(hide yes)
 			(show_name no)

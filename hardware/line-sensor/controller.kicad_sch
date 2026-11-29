@@ -10,7 +10,7 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
-		(symbol "pushbroom:Conn_01x04"
+			(symbol "pushbroom:Conn_01x04"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -226,7 +226,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:Conn_02x13_Odd_Even"
+			(symbol "pushbroom:Conn_02x13_Odd_Even"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1080,7 +1080,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:GND"
+			(symbol "pushbroom:GND"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1195,7 +1195,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pushbroom:R"
+			(symbol "pushbroom:R"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3399,7 +3399,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:IDC-Header_2x13_P2.54mm_Vertical_SMD"
 			(at 330.2 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -3705,7 +3705,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 224.79 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -3939,7 +3939,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 280.67 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -4096,7 +4096,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 270.51 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4330,7 +4330,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 213.36 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4410,7 +4410,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 281.94 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4490,7 +4490,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 236.22 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4801,7 +4801,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 290.83 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5112,7 +5112,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left"
 			(at 330.2 219.71 0)
 			(hide yes)
 			(show_name no)
@@ -5198,7 +5198,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 259.08 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -5355,7 +5355,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 250.19 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5435,7 +5435,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 270.51 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5669,7 +5669,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 293.37 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -5826,7 +5826,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 260.35 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5983,7 +5983,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
 			(at 247.65 204.47 0)
 			(hide yes)
 			(show_name no)

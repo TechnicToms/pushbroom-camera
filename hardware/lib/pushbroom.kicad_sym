@@ -448,7 +448,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:LFCSP-16-1EP_3x3mm_P0.5mm_EP1.3x1.3mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -638,7 +638,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -656,7 +656,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -674,7 +674,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -775,7 +775,7 @@
 						)
 					)
 				)
-				(number "14"
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -793,7 +793,7 @@
 						)
 					)
 				)
-				(number "15"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -811,7 +811,7 @@
 						)
 					)
 				)
-				(number "16"
+				(number "14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -912,7 +912,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -930,7 +930,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -948,7 +948,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1049,7 +1049,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1067,7 +1067,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1085,7 +1085,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1116,7 +1116,25 @@
 						)
 					)
 				)
-				(number "4"
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+(pin passive line
+				(at -2.54 -7.62 90)
+				(length 2.54) (hide yes)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1134,7 +1152,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1152,7 +1170,7 @@
 						)
 					)
 				)
-				(number "12"
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1170,7 +1188,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1210,7 +1228,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Texas_DRC0010D_VSON-10-1EP_3x3mm_P0.5mm_EP1.05x2.55mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1356,6 +1374,24 @@
 					)
 				)
 			)
+(pin passive line
+				(at 0 -12.7 90)
+				(length 2.54) (hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin input line
 				(at 12.7 5.08 180)
 				(length 2.54)
@@ -1482,7 +1518,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:D_SMA"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4579,7 +4615,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-C3-WROOM-02"
+		(property "Footprint" "pushbroom:ESP32-C3-WROOM-02"
 			(at 0 0.635 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5515,7 +5551,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5581,7 +5617,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "31"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5599,7 +5635,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5617,7 +5653,7 @@
 						)
 					)
 				)
-				(number "3"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5635,7 +5671,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5653,7 +5689,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5671,7 +5707,7 @@
 						)
 					)
 				)
-				(number "6"
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5689,7 +5725,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5707,7 +5743,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5725,7 +5761,7 @@
 						)
 					)
 				)
-				(number "9"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5743,7 +5779,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5761,7 +5797,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5779,7 +5815,7 @@
 						)
 					)
 				)
-				(number "12"
+				(number "9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5797,7 +5833,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "26"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5815,7 +5851,7 @@
 						)
 					)
 				)
-				(number "14"
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5833,7 +5869,7 @@
 						)
 					)
 				)
-				(number "15"
+				(number "11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5851,7 +5887,7 @@
 						)
 					)
 				)
-				(number "16"
+				(number "14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5869,7 +5905,7 @@
 						)
 					)
 				)
-				(number "17"
+				(number "15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5887,7 +5923,7 @@
 						)
 					)
 				)
-				(number "18"
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5905,7 +5941,7 @@
 						)
 					)
 				)
-				(number "19"
+				(number "17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5923,7 +5959,7 @@
 						)
 					)
 				)
-				(number "20"
+				(number "18"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5941,7 +5977,7 @@
 						)
 					)
 				)
-				(number "21"
+				(number "19"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5959,7 +5995,7 @@
 						)
 					)
 				)
-				(number "22"
+				(number "20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5977,7 +6013,7 @@
 						)
 					)
 				)
-				(number "23"
+				(number "21"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5995,7 +6031,7 @@
 						)
 					)
 				)
-				(number "24"
+				(number "22"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6013,7 +6049,7 @@
 						)
 					)
 				)
-				(number "25"
+				(number "23"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6031,7 +6067,7 @@
 						)
 					)
 				)
-				(number "26"
+				(number "24"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6049,7 +6085,25 @@
 						)
 					)
 				)
-				(number "27"
+				(number "25"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+(pin passive line
+				(at 2.54 -22.86 90)
+				(length 2.54) (hide yes)
+				(name "VSS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "33"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6067,7 +6121,7 @@
 						)
 					)
 				)
-				(number "28"
+				(number "29"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6107,7 +6161,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SOT-23-5"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6286,7 +6340,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:TSSOP-14_4.4x5mm_P0.65mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7112,7 +7166,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:VSSOP-8_3x3mm_P0.65mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7343,7 +7397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
+		(property "Footprint" "pushbroom:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8715,7 +8769,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:D_SMA"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8880,7 +8934,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:SOT-23"
 			(at 5.08 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9752,7 +9806,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Vishay_TEMD7000X01_0805"
 			(at -1.27 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9980,7 +10034,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-583-8"
+		(property "Footprint" "pushbroom:SOT-583-8"
 			(at 0 -25.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10222,7 +10276,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "pushbroom:SOT-23-5"
 			(at 0 8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10412,7 +10466,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "pushbroom:Texas_DGN0008D_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x2.94mm_Mask1.57x1.89mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11495,7 +11549,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
+		(property "Footprint" "pushbroom:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
