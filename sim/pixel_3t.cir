@@ -3,18 +3,16 @@
 * Run from the repo root with   ngspice -b sim/pixel_3t.cir
 * Waveforms go to sim/out/ (git-ignored).
 *
-* All device values are estimates until they are measured on pixel-proto.
-* SST4117 (Linear Systems, SOT-23) datasheet ranges
-*   IDSS 30 to 90 uA, VGS(off) -0.6 to -1.8 V, Ciss 3 pF max, Crss 1.5 pF max,
-*   IGSS 10 pA max at -10 V (typically far lower at room temperature).
-* TEMD7000X01 junction capacitance is a guess, measure it with an LCR meter.
+* Device models live in sim/models/pixel.lib, shared with the KiCad schematic.
+* All values are estimates until they are measured on pixel-proto.
+
+.include models/pixel.lib
 
 * ---------------------------------------------------------------- parameters
 .param vdd   = 5
 .param vrst  = 3.5      ; reset level, sets the photodiode reverse bias
 .param iph   = 250p     ; photocurrent, 250 pA = indoor scene at f/5.6
 .param idark = 2p       ; total leakage at the sense node (diode, switch, gate)
-.param cpd0  = 2p       ; photodiode junction capacitance at 0 V
 .param cbrd  = 1p       ; pads, traces, guard ring
 .param cinj  = 0.2p     ; reset switch control to sense node coupling
 .param rload = 220k     ; follower source load, 100k forward-biases the gate
@@ -39,14 +37,13 @@ CINJ rc sn {cinj}
 * ---------------------------------------------------------------- photodiode
 * anode to ground, cathode on the sense node
 DPD  0 sn DTEMD
-.model DTEMD D(IS=1e-18 CJO={cpd0} VJ=0.7 M=0.4 BV=30)
 IPH  sn 0 {iph}
 IDK  sn 0 {idark}
 CBRD sn 0 {cbrd}
 
 * ---------------------------------------------------------------- follower
+* JSST4117 is a typical part, JSST4117_LO and JSST4117_HI are the IDSS corners
 J1   vdd sn out JSST4117
-.model JSST4117 NJF(VTO=-1.2 BETA=42u LAMBDA=0.005 CGS=1.5p CGD=1.5p IS=1e-17 RD=50 RS=50)
 RL   out 0 {rload}
 CL   out 0 {cload}
 

@@ -51,14 +51,16 @@ If `plot` does not open a window on the Mac, install gnuplot (`brew install gnup
 
 ## Changing the circuit
 
-All values sit in the `.param` block at the top of `pixel_3t.cir`. Edit, save, run again. The JFET model line (`.model JSST4117`) sets the follower, `VTO` is the pinch-off voltage and IDSS = BETA x VTO².
+Circuit values sit in the `.param` block at the top of `pixel_3t.cir`. Edit, save, run again.
+
+Device models are in `models/pixel.lib`, shared with the KiCad schematic (model path `${KIPRJMOD}/../../sim/models/pixel.lib`). For the JFET `VTO` is the pinch-off voltage and IDSS = BETA x VTO². Besides the typical `JSST4117` there are the corners `JSST4117_LO` (IDSS 30 µA) and `JSST4117_HI` (90 µA). The photodiode capacitance is `CJO` in the `DTEMD` model.
 
 ## Things to try
 
 Before each run, predict the result by hand with dV = I t / C, then compare.
 
 1. Run the netlist unchanged and reproduce the table (250 pA gives about 1.48 V at the sense node).
-2. Worst case JFET. Set `rload = 100k` and change the model to `VTO=-0.6 BETA=83u` (IDSS 30 µA). VGS after reset turns positive, so the gate junction is no longer reverse biased. Then try 220k again.
+2. Worst case JFET. Set `rload = 100k` and change the model of `J1` to `JSST4117_LO` (IDSS 30 µA). VGS after reset turns positive, so the gate junction is no longer reverse biased. Then try 220k again.
 3. Reset charge injection. Set `cinj = 5p`, roughly a 2N7002 used as the reset switch, and look at the reset level with `plot v(sn)`. Compare with 0.2p.
 4. Linearity fix. Add a fixed 2.2 pF capacitor from `sn` to ground and see how C_eff varies across the sweep, and what it costs in swing.
 5. Leakage. Set `idark = 20p` (roughly the photodiode at 50 °C) and see how much of the indoor signal it eats.
