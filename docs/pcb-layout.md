@@ -60,7 +60,7 @@ Board minimums follow JLCPCB with margin: 0.1 mm track and space, 0.45 mm via wi
 
 ## Routing plan (next step)
 
-- **Pixel array.** Channel 1 is routed (sense nodes, guards, fan-out vias). The L4 side (PIX lines to the mux, VRST, RST, VDD_SW) is still open. Surface leakage from the drain pads is estimated at well below 1 pA for a clean, masked board (more than 1e13 ohm/sq surface resistivity), so clean the board of flux after soldering.
+- **Pixel array.** All 8 channels are routed (128 sense nodes, 128 guards, fan-out vias, overview in `docs/pcb/focal-plane-l1-l2.svg`). The ribbon header J2 on the bottom moved into the mux band, where no pixel vias come through. The L4 side (PIX lines to the mux, VRST, RST, VDD_SW) is still open. Surface leakage from the drain pads is estimated at well below 1 pA for a clean, masked board (more than 1e13 ohm/sq surface resistivity), so clean the board of flux after soldering.
 - **PIX lines.** Row A goes on L1 to the mux. Row B goes to L4 under the diode rows, with L2 GND in between.
 - **Address and reset lines.** A0 to A3 and RST run as a bus along the north edge on L4, away from the sense nodes, with GND between them and the analog lines.
 - **Controller.** The SPI from the ADS8860 to the RP2040 stays short and on top over unbroken C_GND. CONVST gets a series resistor at the RP2040. The 33 Ω resistors on the ribbon drive lines sit at the RP2040 as source terminations. USB D+/D- run as a 90 Ω pair.
