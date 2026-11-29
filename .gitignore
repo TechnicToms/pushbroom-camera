@@ -29,9 +29,9 @@ fp-info-cache
 *.dsn
 *.ses
 
-# Exported BOM files
-*.xml
-*.csv
+# Exported BOM files (hardware only, analysis data stays trackable)
+hardware/**/*.xml
+hardware/**/*.csv
 
 # Archived Backups (KiCad 6.0)
 **/*-backups/*.zip
@@ -41,3 +41,20 @@ fp-info-cache
 
 # Local project settings
 *.kicad_prl
+
+# Python (analysis/)
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# PlatformIO (firmware/)
+.pio/
+
+# SPICE simulation output
+sim/**/*.raw
+sim/**/*.log
+
+# OS cruft
+.DS_Store
