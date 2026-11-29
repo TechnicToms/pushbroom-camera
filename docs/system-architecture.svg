@@ -91,7 +91,7 @@
   <text x="600" y="222" font-size="11" fill="#2e7d32">CH1</text>
   <text x="225" y="320" font-size="11" fill="#333">4 x ADG1212 per channel (32 in total), all reset switches on one RST line.</text>
   <text x="225" y="336" font-size="11" fill="#333">Guard ring around every sense node, driven from the follower output.</text>
-  <text x="225" y="352" font-size="11" fill="#333">First-level mux part still to be chosen, low output capacitance is the key spec.</text>
+  <text x="225" y="352" font-size="11" fill="#333">First-level mux MUX36S16 (16.2 pF on), buffer OPA4323, JFET drains on their own rail.</text>
 
   <!-- channels 2-8 -->
   <rect x="215" y="380" width="425" height="70" rx="6" fill="#fff" stroke="#2e7d32" stroke-dasharray="6 3"/>
@@ -106,8 +106,8 @@
   <text x="225" y="485" font-weight="bold" fill="#8a4508">Power and references</text>
   <g font-size="11" fill="#111">
     <text x="225" y="505">12 V from the lab supply</text>
-    <text x="225" y="523">→ low-noise LDO 5 V: followers, channel buffers (no switching converter)</text>
-    <text x="225" y="541">→ ADG1212 VDD 12 V, jumper for 5 V</text>
+    <text x="225" y="523">→ LDOs 5V_PIX (JFET drains only) and 5V_A (buffers), no switcher</text>
+    <text x="225" y="541">→ LDO 10.5 V: ADG1212 and MUX36S16, jumper for 5 V</text>
     <text x="225" y="559">→ VRST 3.5 V, adjustable and buffered</text>
     <text x="225" y="577">1k series resistor in RST, header for bench instruments</text>
     <text x="225" y="595">(function generator and scope) without the controller</text>
@@ -208,8 +208,8 @@
   <rect x="735" y="545" width="190" height="65" rx="5" fill="#fff8f0" stroke="#c0640f"/>
   <text x="743" y="562" font-weight="bold" font-size="11" fill="#8a4508">Power</text>
   <text x="743" y="577" font-size="10">12 V → buck 3.3 V, 1 A (digital, WiFi)</text>
-  <text x="743" y="590" font-size="10">12 V → LDO 5 V (driver op-amp)</text>
-  <text x="743" y="603" font-size="10">12 V → REF6050</text>
+  <text x="743" y="590" font-size="10">12 V → LDOs 5 V (driver), 5.3 V (REF)</text>
+  <text x="743" y="603" font-size="10">12 V → LDO 10.5 V (top mux)</text>
 
   <!-- ESP32 -->
   <rect x="1020" y="500" width="152" height="105" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="1.6"/>
@@ -304,7 +304,7 @@
     <text x="35" y="845">Budget at 250 pA indoors: ≈ 1.1 V swing per 18.8 ms exposure, shot noise ≈ 180 µV rms at the output, ADC noise ≈ 40 µV rms, full well ≈ 66 million electrons.</text>
     <text x="35" y="863">Line time with the turntable ≈ 45 ms (stop and stare), a 360° panorama is ≈ 128 x 891 px and takes ≈ 40 s.</text>
     <text x="35" y="881">Steps 3 and 5 take 256 conversions per line. With 10 µs settling per sample that is ≈ 2.6 ms, with slow mux settling (220k load, 50 pF) it grows to ≈ 33 ms.</text>
-    <text x="35" y="899">Open choices: first-level and top-level 16:1 mux parts, channel buffer and driver op-amps, follower load (220k or 10 µA current sink), LDO and buck parts.</text>
+    <text x="35" y="899">Parts chosen: MUX36S16 (both levels), OPA4323 buffers, OPA320 driver, TPS7A49 LDOs, TPS62933F buck, TPS7A2033. Power values in docs/power-design.md.</text>
     <text x="35" y="917">The first fab populates channel 1 only, it is measured (leakage, conversion gain, noise) before the other 112 pixels go on.</text>
   </g>
 </svg>
