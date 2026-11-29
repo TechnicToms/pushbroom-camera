@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="#fff"/>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#111">3T pixel as simulated in sim/pixel_3t.cir</text>
+  <text x="20" y="50" fill="#555" font-size="12">Element names match the netlist. Values are estimates until measured on pixel-proto.</text>
+
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <!-- ground rail -->
+    <line x1="120" y1="440" x2="790" y2="440"/>
+    <!-- ground symbol -->
+    <line x1="450" y1="440" x2="450" y2="455"/>
+    <line x1="435" y1="455" x2="465" y2="455"/>
+    <line x1="441" y1="461" x2="459" y2="461"/>
+    <line x1="447" y1="467" x2="453" y2="467"/>
+
+    <!-- VRST source x=120 -->
+    <line x1="120" y1="230" x2="120" y2="315"/>
+    <circle cx="120" cy="335" r="20"/>
+    <line x1="120" y1="355" x2="120" y2="440"/>
+    <!-- wire to switch -->
+    <line x1="120" y1="230" x2="180" y2="230"/>
+
+    <!-- switch S1 between x=180 and x=250 -->
+    <circle cx="184" cy="230" r="3.5" fill="#fff"/>
+    <circle cx="246" cy="230" r="3.5" fill="#fff"/>
+    <line x1="187" y1="229" x2="240" y2="210"/>
+    <line x1="250" y1="230" x2="600" y2="230"/>
+
+    <!-- control: rc node at (220,340) -->
+    <line x1="215" y1="221" x2="215" y2="340" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <line x1="215" y1="340" x2="275" y2="340"/>
+    <!-- VRC pulse source x=215 -->
+    <line x1="215" y1="340" x2="215" y2="365"/>
+    <circle cx="215" cy="385" r="20"/>
+    <path d="M203,392 L208,392 L208,378 L222,378 L222,392 L227,392" stroke-width="1.4"/>
+    <line x1="215" y1="405" x2="215" y2="440"/>
+
+    <!-- CINJ between sn (x=275,y=230) and rc (x=275,y=340), dashed outline = model element -->
+    <line x1="275" y1="230" x2="275" y2="280"/>
+    <line x1="260" y1="280" x2="290" y2="280"/>
+    <line x1="260" y1="290" x2="290" y2="290"/>
+    <line x1="275" y1="290" x2="275" y2="340"/>
+    <rect x="252" y="270" width="46" height="30" stroke="#888" stroke-dasharray="3 3" stroke-width="1"/>
+
+    <!-- DPD photodiode x=340: anode at ground, cathode at sn -->
+    <line x1="340" y1="230" x2="340" y2="318"/>
+    <line x1="325" y1="318" x2="355" y2="318"/>
+    <path d="M325,345 L355,345 L340,318 z" fill="#111"/>
+    <line x1="340" y1="345" x2="340" y2="440"/>
+    <line x1="292" y1="296" x2="318" y2="314" marker-end="url(#a)" stroke-width="1.4"/>
+    <line x1="292" y1="314" x2="318" y2="332" marker-end="url(#a)" stroke-width="1.4"/>
+
+    <!-- IPH current source x=410 -->
+    <line x1="410" y1="230" x2="410" y2="315"/>
+    <circle cx="410" cy="335" r="20"/>
+    <line x1="410" y1="322" x2="410" y2="350" marker-end="url(#a)"/>
+    <line x1="410" y1="355" x2="410" y2="440"/>
+
+    <!-- IDK current source x=480 -->
+    <line x1="480" y1="230" x2="480" y2="315"/>
+    <circle cx="480" cy="335" r="20"/>
+    <line x1="480" y1="322" x2="480" y2="350" marker-end="url(#a)"/>
+    <line x1="480" y1="355" x2="480" y2="440"/>
+
+    <!-- CBRD x=545 -->
+    <line x1="545" y1="230" x2="545" y2="330"/>
+    <line x1="530" y1="330" x2="560" y2="330"/>
+    <line x1="530" y1="340" x2="560" y2="340"/>
+    <line x1="545" y1="340" x2="545" y2="440"/>
+
+    <!-- J1 n-JFET: gate from left at y=230, channel x=625 -->
+    <line x1="600" y1="230" x2="625" y2="230" marker-end="url(#a)"/>
+    <line x1="625" y1="200" x2="625" y2="260" stroke-width="3"/>
+    <line x1="625" y1="208" x2="660" y2="208"/>
+    <line x1="660" y1="208" x2="660" y2="90"/>
+    <line x1="625" y1="252" x2="660" y2="252"/>
+    <line x1="660" y1="252" x2="660" y2="300"/>
+
+    <!-- VDD rail -->
+    <line x1="630" y1="90" x2="690" y2="90" stroke-width="2.5"/>
+
+    <!-- out node -->
+    <line x1="660" y1="300" x2="830" y2="300"/>
+    <circle cx="830" cy="300" r="4" fill="#fff"/>
+
+    <!-- RL x=715 -->
+    <line x1="715" y1="300" x2="715" y2="335"/>
+    <rect x="705" y="335" width="20" height="50"/>
+    <line x1="715" y1="385" x2="715" y2="440"/>
+
+    <!-- CL x=780 -->
+    <line x1="780" y1="300" x2="780" y2="365"/>
+    <line x1="765" y1="365" x2="795" y2="365"/>
+    <line x1="765" y1="375" x2="795" y2="375"/>
+    <line x1="780" y1="375" x2="780" y2="440"/>
+  </g>
+
+  <!-- junction dots -->
+  <g fill="#111">
+    <circle cx="275" cy="230" r="3.5"/><circle cx="340" cy="230" r="3.5"/><circle cx="410" cy="230" r="3.5"/>
+    <circle cx="480" cy="230" r="3.5"/><circle cx="545" cy="230" r="3.5"/><circle cx="215" cy="340" r="3.5"/>
+    <circle cx="660" cy="300" r="3.5"/><circle cx="715" cy="300" r="3.5"/><circle cx="780" cy="300" r="3.5"/>
+    <circle cx="215" cy="440" r="3.5"/><circle cx="340" cy="440" r="3.5"/><circle cx="410" cy="440" r="3.5"/>
+    <circle cx="480" cy="440" r="3.5"/><circle cx="545" cy="440" r="3.5"/><circle cx="715" cy="440" r="3.5"/>
+    <circle cx="450" cy="440" r="3.5"/>
+  </g>
+
+  <!-- labels -->
+  <g fill="#111">
+    <text x="45" y="330" font-weight="bold">VRST</text><text x="45" y="346">3.5 V</text>
+    <text x="126" y="326" font-size="12">+</text>
+    <text x="150" y="200" font-weight="bold">S1</text><text x="172" y="200" font-size="12">reset switch</text>
+    <text x="160" y="425" font-weight="bold">VRC</text>
+    <text x="30" y="480" font-size="12">VRC reset pulse 0/5 V,</text><text x="30" y="495" font-size="12">1 ms every 20 ms</text>
+    <text x="30" y="510" font-size="12">(high closes S1)</text>
+    <text x="226" y="356" font-size="12">rc</text>
+    <text x="300" y="268" font-weight="bold">CINJ</text>
+    <text x="230" y="318" font-size="11" fill="#666">0.2p</text>
+    <text x="185" y="480" font-size="12" fill="#666">CINJ models the charge</text><text x="185" y="495" font-size="12" fill="#666">injection of a real switch</text>
+
+    <text x="350" y="372" font-weight="bold">DPD</text><text x="370" y="480" font-size="12">DPD photodiode TEMD7000X01,</text><text x="370" y="495" font-size="12">Cj0 ≈ 2 pF (estimate)</text>
+    <text x="434" y="330" font-weight="bold">IPH</text><text x="434" y="346" font-size="12">250p</text>
+    <text x="504" y="330" font-weight="bold">IDK</text><text x="504" y="346" font-size="12">2p</text>
+    <text x="555" y="320" font-weight="bold">CBRD</text><text x="555" y="358" font-size="12">1p</text>
+
+    <text x="440" y="215" font-weight="bold" font-size="15">sn</text>
+    <text x="440" y="200" font-size="12">sense node, about 3.2 pF total</text>
+
+    <text x="575" y="185" font-weight="bold">J1</text><text x="545" y="170" font-size="12">SST4117 n-JFET</text>
+    <text x="606" y="225" font-size="11">G</text><text x="664" y="204" font-size="11">D</text><text x="664" y="266" font-size="11">S</text>
+    <text x="695" y="94" font-weight="bold">VDD 5 V</text>
+
+    <text x="838" y="296" font-weight="bold">out</text><text x="838" y="312" font-size="12">to mux</text>
+    <text x="732" y="355" font-weight="bold">RL</text><text x="732" y="371" font-size="12">220k</text>
+    <text x="797" y="360" font-weight="bold">CL</text><text x="797" y="388" font-size="12">10p</text>
+
+    <text x="620" y="480" font-size="12" fill="#333">Reset sets sn to VRST.</text>
+    <text x="620" y="495" font-size="12" fill="#333">IPH and IDK then discharge sn.</text>
+    <text x="620" y="510" font-size="12" fill="#333">J1 buffers sn to out (gain ≈ 0.91).</text>
+    <text x="620" y="525" font-size="12" fill="#333">CDS takes out after reset minus out at end.</text>
+  </g>
+</svg>

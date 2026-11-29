@@ -58,3 +58,4 @@ sim/**/*.log
 
 # OS cruft
 .DS_Store
+sim/out/

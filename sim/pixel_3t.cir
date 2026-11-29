@@ -1,0 +1,85 @@
+* 3T pixel, one TEMD7000X01 photodiode with an SST4117 JFET source follower
+*
+* Run from the repo root with   ngspice -b sim/pixel_3t.cir
+* Waveforms go to sim/out/ (git-ignored).
+*
+* All device values are estimates until they are measured on pixel-proto.
+* SST4117 (Linear Systems, SOT-23) datasheet ranges
+*   IDSS 30 to 90 uA, VGS(off) -0.6 to -1.8 V, Ciss 3 pF max, Crss 1.5 pF max,
+*   IGSS 10 pA max at -10 V (typically far lower at room temperature).
+* TEMD7000X01 junction capacitance is a guess, measure it with an LCR meter.
+
+* ---------------------------------------------------------------- parameters
+.param vdd   = 5
+.param vrst  = 3.5      ; reset level, sets the photodiode reverse bias
+.param iph   = 250p     ; photocurrent, 250 pA = indoor scene at f/5.6
+.param idark = 2p       ; total leakage at the sense node (diode, switch, gate)
+.param cpd0  = 2p       ; photodiode junction capacitance at 0 V
+.param cbrd  = 1p       ; pads, traces, guard ring
+.param cinj  = 0.2p     ; reset switch control to sense node coupling
+.param rload = 220k     ; follower source load, 100k forward-biases the gate
+*                         of a low-IDSS (30 uA) part right after reset
+.param cload = 10p      ; mux input plus trace
+.param tper  = 20m      ; frame period
+.param trst  = 1m       ; reset pulse width
+
+* ---------------------------------------------------------------- supplies
+VDD  vdd  0 {vdd}
+VRST vrst 0 {vrst}
+* reset control, high closes the switch
+VRC  rc   0 PULSE(0 5 0 1u 1u {trst} {tper})
+
+* ---------------------------------------------------------------- reset switch
+* Ideal switch plus a coupling capacitor that models charge injection.
+* Replace with a real part model once the reset device is chosen.
+S1   vrst sn rc 0 SWRST
+.model SWRST SW(VT=2.5 VH=0.1 RON=200 ROFF=1e14)
+CINJ rc sn {cinj}
+
+* ---------------------------------------------------------------- photodiode
+* anode to ground, cathode on the sense node
+DPD  0 sn DTEMD
+.model DTEMD D(IS=1e-18 CJO={cpd0} VJ=0.7 M=0.4 BV=30)
+IPH  sn 0 {iph}
+IDK  sn 0 {idark}
+CBRD sn 0 {cbrd}
+
+* ---------------------------------------------------------------- follower
+J1   vdd sn out JSST4117
+.model JSST4117 NJF(VTO=-1.2 BETA=42u LAMBDA=0.005 CGS=1.5p CGD=1.5p IS=1e-17 RD=50 RS=50)
+RL   out 0 {rload}
+CL   out 0 {cload}
+
+* ---------------------------------------------------------------- analysis
+* Second frame is evaluated, the first one only settles the initial state.
+* Reset sample at 21.1 ms (100 us after reset opens), signal sample at 39.9 ms.
+.control
+set wr_singlescale
+set wr_vecnames
+shell mkdir -p sim/out
+echo
+echo "   iph        dV_sn [V]   dV_out [V]   follower gain   C_eff [pF]   VGS after reset [V]"
+foreach ip 0 50p 250p 500p 1n
+  alterparam iph = $ip
+  reset
+  tran 5u 41m
+  meas tran sn1  FIND v(sn)  AT=21.1m
+  meas tran sn2  FIND v(sn)  AT=39.9m
+  meas tran out1 FIND v(out) AT=21.1m
+  meas tran out2 FIND v(out) AT=39.9m
+  let dsn  = sn1 - sn2
+  let dout = out1 - out2
+  let gain = dout / dsn
+  let ip_val = $ip + 1e-30
+  let ceff = ip_val * 18.8e-3 / dsn * 1e12
+  let vgs  = sn1 - out1
+  echo "  $ip       $&dsn     $&dout     $&gain     $&ceff     $&vgs"
+  wrdata sim/out/pixel_3t_iph_$ip v(sn) v(out) v(rc)
+end
+* VGS must stay below about -0.15 V, otherwise the JFET gate junction leaks.
+* In interactive mode you stay at the prompt with the last run (1 nA) loaded,
+* try   plot v(sn) v(out)   or rerun one case with   alterparam iph = 250p
+* then   reset   then   tran 5u 41m
+.endc
+
+.end
