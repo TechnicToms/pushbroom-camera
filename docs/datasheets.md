@@ -13,3 +13,9 @@ Links only, no PDFs in the repo.
 | REF6050 | 5 V reference with integrated buffer, for the ADS8860 | https://www.ti.com/product/REF6050 |
 | RP2040 | microcontroller, pixel-proto controller | https://www.raspberrypi.com/documentation/microcontrollers/silicon.html |
 | ESP32-C3-MINI-1 | WiFi module, pixel-proto controller | https://www.espressif.com/en/module/esp32-c3-mini-1-en |
+| MUX36S16 | 16:1 mux, both mux levels | https://www.ti.com/lit/pdf/SLASED9 |
+| OPA4323 | quad op-amp, channel buffers | https://www.ti.com/lit/gpn/opa4323 |
+| OPA320 | op-amp, ADC driver | https://www.ti.com/lit/pdf/SBOS513 |
+| TPS7A49 | low-noise LDO, 5 V analog rails | https://www.ti.com/lit/gpn/tps7a49 |
+| TPS62933F | buck 12 V to 3.3 V, controller | https://www.ti.com/lit/gpn/tps62933 |
+| TPS7A20 | low-noise LDO, 3.3 V ADC supply | https://www.ti.com/lit/gpn/tps7a20 |
