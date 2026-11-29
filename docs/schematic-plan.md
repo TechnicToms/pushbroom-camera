@@ -184,4 +184,26 @@ Part of the layout step, listed here so nothing is forgotten. TEMD7000X01 (own, 
 
 ## Controller board
 
-Planned in the next step, with the same level of detail. Sheets ctrl_power (input protection, TPS62933F, three TPS7A49, TPS7A2033), adc (16:1 top mux, OPA320 driver, 150 Ω and 1 nF, ADS8860, REF6050), mcu (RP2040, QSPI flash, 12 MHz crystal, USB-C, SWD header), wifi (ESP32-C3-MINI-1) and the second 2 x 13 connector. Symbols still to make, ADS8860, REF6050, TPS7A2033 and ESP32-C3-MINI-1. RP2040, TPS62933, W25Q128JVS, USB-C and crystal come from the KiCad libraries.
+Drawn in `hardware/line-sensor/` as the sheet "Controller board" with the sub-sheets ctrl_power, adc, mcu and wifi. ERC clean, every net checked against this section, the focal plane board is unchanged by it. References start at 1001 (10xx power, 11xx ADC, 12xx MCU, 13xx WiFi, 14xx board level).
+
+All nets of the controller carry a C_ prefix (C_GND, C_3V3, C_3V3A, C_5VA, C_5V3REF, C_10V5, C_12V_F). Focal plane board and controller are in one project, and power symbols are global, so without the prefix the PCB editor would connect the two boards across the breakaway tabs. The two grounds meet only through the ribbon cable.
+
+ctrl_power. Same input protection as the focal plane board with a 0.5 A PTC. TPS62933F buck for C_3V3 (RT to GND for 1.2 MHz, EN open with its internal pull-up, 33 nF soft start, 100 nF bootstrap, 2.2 µH, 31.6k and 10k for 3.33 V, 2 x 10 µF plus 100 nF in, 2 x 22 µF plus 100 nF out, PWR_FLAG on C_3V3). Three TPS7A49 for C_5VA (324k), C_5V3REF (352k 0.1 %, 5.36 V) and C_10V5 (787k). TPS7A2033 from C_5VA for C_3V3A. Test points on every rail.
+
+adc. Top-level MUX36S16 with S1 to S8 from the ribbon (CH1_IN to CH8_IN), S9 to C_GND, S10 VREF/2 (two 10k 0.1 % from REF_5V, 100 nF), S11 SMA input through 100 Ω, S12 to S16 to a spare header, A0 to A3 from B0 to B3, EN to C_3V3, VDD C_10V5. OPA320 follower on C_5VA, 150 Ω and 1 nF C0G to AINP, AINN to C_GND. ADS8860 with AVDD C_3V3A, DVDD C_3V3, REF from the REF6050 with 47 µF at the REF pin. REF6050 with EN and SS tied to VIN (C_5V3REF), 1 µF at VIN and FILT, OUT_F and OUT_S joined, GND_F and GND_S joined, route the sense pins separately in the layout.
+
+mcu. RP2040 after the minimal design. 100 nF per supply pin, 1 µF at VREG_VIN and VREG_VOUT, DVDD from VREG_VOUT. 12 MHz crystal with 15 pF loads and 1k on XOUT. W25Q128JVS QSPI flash, 10k pull-up and BOOTSEL button (1k) on QSPI_SS, RUN with 10k pull-up and reset button, TESTEN to GND, SWD header. USB-C for data and programming only (27 Ω series, 5.1k CC pull-downs, VBUS to a test point). Status LED on GPIO25.
+
+| GPIO | Function | GPIO | Function |
+| --- | --- | --- | --- |
+| 0 | UART_TX to ESP32 RXD | 11 | CONVST |
+| 1 | UART_RX from ESP32 TXD | 12 | SCLK |
+| 2 | RST (to all 128 reset switches) | 13 | DOUT |
+| 3 to 6 | A0 to A3, first-level mux | 14 | DIN |
+| 7 to 10 | B0 to B3, top-level mux | 15, 16 | ESP_EN, ESP_BOOT |
+| 17, 18, 19 | STEP, DIR, MOT_EN (turntable) | 25 | status LED |
+| 20 to 24, 26 to 29 | spare header | | |
+
+wifi. ESP32-C3-WROOM-02 instead of the MINI-1, because KiCad has a maintained symbol and footprint for it (same chip, 18 x 20 mm). 2 x 22 µF plus 100 nF at 3V3 for the transmit peaks. EN with 10k pull-up, 1 µF delay and control from ESP_EN. IO2 and IO8 pulled up (straps), IO9 pulled up for normal boot and pulled low by ESP_BOOT for download mode. Unused IOs flagged as not connected.
+
+Board level. Ribbon connector with the same pinout as J2 on the focal plane board (CH1_IN to CH8_IN on the odd pins, RST_C on 17, A0_C to A3_C on 19 to 22, rest C_GND), 33 Ω series resistors in RST and A0 to A3, 100k pull-downs on CH1_IN to CH8_IN, turntable header (STEP, DIR, EN, GND).

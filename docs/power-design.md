@@ -1,6 +1,6 @@
 # Power design, first board set
 
-Values for the schematic of the focal plane board and the controller board. Both boards run from the same 12 V lab supply, each through its own input. The ribbon cable between them carries signals and several ground wires but no supply, so the pulsed buck and WiFi currents of the controller never flow through the analog ground of the focal plane board, and both boards still work after snapping them apart.
+Values for the schematic of the focal plane board and the controller board. On the controller all rails carry a C_ prefix in the schematic (C_3V3, C_5VA, C_5V3REF, C_10V5, C_3V3A, C_GND), see `docs/schematic-plan.md`. Both boards run from the same 12 V lab supply, each through its own input. The ribbon cable between them carries signals and several ground wires but no supply, so the pulsed buck and WiFi currents of the controller never flow through the analog ground of the focal plane board, and both boards still work after snapping them apart.
 
 ## Why the pixels need a quiet, stiff rail
 
@@ -31,7 +31,7 @@ After the diode the input is about 11.6 V. Every part on the boards then sees at
 | 3V3_D | controller | TPS62933F buck | 3.33 V | 50 mA typ, 450 mA peak | RP2040, flash, ESP32-C3, ADC DVDD |
 | 5V_A | controller | TPS7A49 | 5.02 V | ≈ 4 mA | OPA320 driver, feeds 3V3_A |
 | 3V3_A | controller | TPS7A2033 (fixed) | 3.3 V | ≈ 2 mA | ADS8860 AVDD |
-| 5V3_REF | controller | TPS7A49 | 5.31 V | ≈ 1 mA | REF6050 input |
+| 5V3_REF | controller | TPS7A49 | 5.36 V | ≈ 1 mA | REF6050 input |
 | 10V5_SW | controller | TPS7A49 | 10.51 V | < 1 mA | top-level MUX36S16 |
 
 Six TPS7A49 in total, one part number for every adjustable linear rail.
@@ -39,7 +39,7 @@ Six TPS7A49 in total, one part number for every adjustable linear rail.
 Notes on the choices.
 
 - 10V5_SW instead of raw 12 V. The ADG1212 allows 5 to 16.5 V (25 V absolute) and the MUX36S16 needs 10 to 36 V. A regulated 10.5 V keeps both within range even if the lab supply is set too high, and it is quieter than a filtered raw input. 10.5 V sits 5 % above the MUX36S16 minimum, the TPS7A49 tolerance (−0.8 % to +2.3 %) keeps it between 10.42 and 10.75 V. The ADG1212 specs are given at 12 V, the off capacitance and leakage at 10.5 V should be similar, to be confirmed on the first channel. Both parts keep VIH = 2.0 V, so the RP2040 drives them directly.
-- 5V3_REF. The REF6050 needs V_OUT + 0.25 V = 5.25 V minimum and 5.5 V maximum (6 V absolute). The TPS7A49 at 5.31 V nominal stays within 5.27 to 5.43 V over its reference tolerance. Use 1 % resistors.
+- 5V3_REF. The REF6050 input window is 5.3 to 5.5 V (6 V absolute, datasheet SBOS708C). R1 = 352k 0.1 % gives 5.36 V nominal and 5.32 to 5.48 V over the TPS7A49 reference tolerance, inside the window at both ends.
 - 5V_A on the controller stays at 5.0 V and not 5.3 V, so the OPA320 output cannot exceed the ADS8860 input limit of VREF + 0.1 V.
 - VRST needs no special supply. Its noise is frozen into the sense node when the switches open and appears in both CDS samples.
 
@@ -50,7 +50,7 @@ V_OUT = V_FB × (1 + R1 / R2), V_FB = 1.185 V, R2 at most 237 kΩ. R2 = 100 kΩ 
 | Output | R1 | R2 | Nominal |
 | --- | --- | --- | --- |
 | 5V_PIX, 5V_A | 324 kΩ | 100 kΩ | 5.024 V |
-| 5V3_REF | 348 kΩ | 100 kΩ | 5.309 V |
+| 5V3_REF | 352 kΩ 0.1 % | 100 kΩ | 5.356 V |
 | 10V5_SW | 787 kΩ | 100 kΩ | 10.51 V |
 
 Per regulator. C_IN 10 µF and C_OUT 10 µF ceramic (X7R, ESR below 200 mΩ, rated so the DC bias derating still leaves at least 2.2 µF). C_NR/SS = 10 nF (lowest noise, soft-start t_SS = 1.4 ms/nF × 10 nF = 14 ms). C_FF = 10 nF from OUT to FB. PowerPAD to the ground plane. Worst-case dissipation is 5V_A on the focal board, (11.6 − 5.0) V × 15 mA ≈ 0.1 W, about 6 °C rise with 63 °C/W.

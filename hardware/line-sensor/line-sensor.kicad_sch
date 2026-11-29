@@ -10,7 +10,7 @@
 		(comment 1 "Generated, then checked with ERC and netlist. Edit freely in KiCad.")
 	)
 	(lib_symbols)
-	(text "Overview of the whole camera: docs/system-architecture.svg. Sheet overview: docs/schematic-hierarchy.svg."
+	(text "Overview: docs/system-architecture.svg. Sheet overview: docs/schematic-hierarchy.svg. Values: docs/schematic-plan.md and docs/power-design.md."
 		(exclude_from_sim no)
 		(at 39.37 105.41 0)
 		(effects
@@ -21,7 +21,7 @@
 		)
 		(uuid "d839e705-b673-5b89-84b8-11bcd3dfd28a")
 	)
-	(text "Controller board (RP2040, ADS8860, WiFi) follows as a second sheet, see docs/schematic-plan.md."
+	(text "Two boards on one panel. The controller snaps off and is connected by a 26-way ribbon cable, its nets carry a C_ prefix."
 		(exclude_from_sim no)
 		(at 39.37 100.33 0)
 		(effects
@@ -78,10 +78,55 @@
 			)
 		)
 	)
+	(sheet
+		(at 129.54 49.53)
+		(size 59.69 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f674352c-5535-5a9f-9422-f0de7827bbe7")
+		(property "Sheetname" "Controller board"
+			(at 129.54 48.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controller.kicad_sch"
+			(at 129.54 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03"
+					(page "13")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

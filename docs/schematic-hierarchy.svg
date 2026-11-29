@@ -140,7 +140,7 @@
 
   <!-- controller -->
   <rect x="920" y="150" width="360" height="590" rx="8" fill="#f6f8fb" stroke="#1f5fa8" stroke-width="1.8" stroke-dasharray="8 5"/>
-  <text x="935" y="174" font-weight="bold" font-size="14" fill="#123e70">controller.kicad_sch  (next step)</text>
+  <text x="935" y="174" font-weight="bold" font-size="14" fill="#123e70">controller.kicad_sch  (drawn, C_ nets)</text>
   <g font-size="11" fill="#333">
     <rect x="940" y="195" width="320" height="70" rx="5" fill="#fff" stroke="#bcd0e8"/>
     <text x="952" y="215" font-weight="bold" fill="#123e70">ctrl_power</text>
@@ -158,12 +158,12 @@
     <text x="952" y="441">PIO timing for RST, A, B, CONVST, SPI</text>
     <rect x="940" y="467" width="320" height="54" rx="5" fill="#fff" stroke="#bcd0e8"/>
     <text x="952" y="487" font-weight="bold" fill="#123e70">wifi</text>
-    <text x="952" y="505">ESP32-C3-MINI-1 on UART</text>
+    <text x="952" y="505">ESP32-C3-WROOM-02 on UART</text>
     <rect x="940" y="531" width="320" height="54" rx="5" fill="#fff" stroke="#bcd0e8"/>
     <text x="952" y="551" font-weight="bold" fill="#123e70">J2 counterpart, 2 x 13 IDC</text>
     <text x="952" y="569">same pinout, separate net names</text>
-    <text x="952" y="610" fill="#555">Symbols still to make: ADS8860, REF6050,</text>
-    <text x="952" y="626" fill="#555">TPS7A2033, ESP32-C3-MINI-1.</text>
+    <text x="952" y="610" fill="#555">All controller nets carry a C_ prefix, the boards</text>
+    <text x="952" y="626" fill="#555">only meet through the ribbon cable.</text>
   </g>
   <path d="M880,500 Q905,520 938,558" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#b)" marker-start="url(#b)"/>
   <text x="884" y="590" font-size="10" fill="#1f5fa8">ribbon cable</text>
