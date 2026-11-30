@@ -5352,7 +5352,7 @@
 		)
 		(uuid "0a7b4c1b-8ad6-5b0b-861f-b0c6ce24145a")
 	)
-	(label "PIX9"
+	(label "PIX2"
 		(at 227.33 240.03 180)
 		(effects
 			(font
@@ -5362,7 +5362,7 @@
 		)
 		(uuid "0f1eb04a-3d0e-58d4-a0b6-23d1abd8c38b")
 	)
-	(label "PIX14"
+	(label "PIX13"
 		(at 227.33 212.09 180)
 		(effects
 			(font
@@ -5372,7 +5372,7 @@
 		)
 		(uuid "0f72b1ac-bd85-5559-bcbd-46c742adfd49")
 	)
-	(label "PIX5"
+	(label "PIX6"
 		(at 227.33 204.47 180)
 		(effects
 			(font
@@ -5382,7 +5382,7 @@
 		)
 		(uuid "1631a19d-15e9-57a0-ac03-1b74af94fa1d")
 	)
-	(label "PIX6"
+	(label "PIX7"
 		(at 227.33 209.55 180)
 		(effects
 			(font
@@ -5392,7 +5392,7 @@
 		)
 		(uuid "1ea5301d-18fa-5490-884b-c6fb7afcabc2")
 	)
-	(label "PIX13"
+	(label "PIX5"
 		(at 227.33 207.01 180)
 		(effects
 			(font
@@ -5402,7 +5402,7 @@
 		)
 		(uuid "209820be-d6b2-5357-a99e-cea33cc55b43")
 	)
-	(label "PIX11"
+	(label "PIX4"
 		(at 227.33 229.87 180)
 		(effects
 			(font
@@ -5412,7 +5412,7 @@
 		)
 		(uuid "226efe8b-f57f-5611-9abb-88780dd6ccd3")
 	)
-	(label "PIX3"
+	(label "PIX10"
 		(at 227.33 232.41 180)
 		(effects
 			(font
@@ -5422,7 +5422,7 @@
 		)
 		(uuid "2b2b3154-1cda-5159-964c-d8b5c9a76e13")
 	)
-	(label "PIX2"
+	(label "PIX9"
 		(at 227.33 237.49 180)
 		(effects
 			(font
@@ -5492,7 +5492,7 @@
 		)
 		(uuid "6f5d2a91-dc08-5845-b0e3-6426d4f1aee1")
 	)
-	(label "PIX15"
+	(label "PIX8"
 		(at 227.33 217.17 180)
 		(effects
 			(font
@@ -5502,7 +5502,7 @@
 		)
 		(uuid "763eeeb4-bc95-5f42-8887-2b91acd486f3")
 	)
-	(label "PIX8"
+	(label "PIX15"
 		(at 227.33 219.71 180)
 		(effects
 			(font
@@ -5542,7 +5542,7 @@
 		)
 		(uuid "b8ea0b8c-bbfd-5858-831f-1f7e6cb07c57")
 	)
-	(label "PIX10"
+	(label "PIX3"
 		(at 227.33 234.95 180)
 		(effects
 			(font
@@ -5632,7 +5632,7 @@
 		)
 		(uuid "e763766a-bcbc-59a2-bf7d-d4068931e893")
 	)
-	(label "PIX4"
+	(label "PIX11"
 		(at 227.33 227.33 180)
 		(effects
 			(font
@@ -5642,7 +5642,7 @@
 		)
 		(uuid "ebfdef36-cc86-560c-9386-1c8cf47c3f1e")
 	)
-	(label "PIX7"
+	(label "PIX14"
 		(at 227.33 214.63 180)
 		(effects
 			(font

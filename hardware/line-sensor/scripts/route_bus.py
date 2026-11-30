@@ -44,7 +44,7 @@ XEND = X0 + 127 * 1.27                          # last pixel column
 LINES = [(11.48, VRST, 0), (12.48, RST, 1), (13.48, VRST, 2)]   # nesting index for the end connector
 W = 0.2
 for v, net, nest in LINES:
-    ends = {}
+    rows = {}
     for row in ('A', 'B'):
         y = YA - v if row == 'A' else YB + v
         # switch centres of this row, west to east
@@ -57,8 +57,10 @@ for v, net, nest in LINES:
             for x in cx:
                 pts += [(x - 1.25, y), (x - 0.73, y - dj), (x + 0.73, y - dj), (x + 1.25, y)]
         pts.append((x_end, y))
-        track(pts, net, W, L2); ends[row] = (x_end, y)
-    track([ends['A'], ends['B']], net, W, L2)   # vertical part of the U, east of the 5V_PIX plane
+        rows[row] = pts
+    # one polyline per bus: row A west to east, down the U east of the 5V_PIX plane, row B east to west,
+    # so the corners of the U get their 45 degree chamfers like every other bend
+    track(rows['A'] + rows['B'][::-1], net, W, L2)
 
 # VDD_SW pour on In2: north strip, south strip, link around the west end of the 5V_PIX plane
 def zone_poly(net, layer, pts, prio, name):

@@ -127,7 +127,7 @@ for c in range(1, 9):
             place_facing(f'C{c}{u:02d}', *cell_xy(row, xg, *CELL['C']), '1', 'W' if row == 'A' else 'E')
     ym = YA - 22.2                # south pads 2.1 mm clear of the switch capacitors for the In2 address bus taps
     place(f'U{c}05', xc + 8.89, ym, 0)
-    place(f'C{c}05', xc + 8.89 + 5.6, ym, 90); place(f'C{c}06', xc + 8.89 + 7.3, ym, 90)
+    place(f'C{c}05', xc + 8.89 + 5.0, ym - 2.8, 0); place(f'C{c}06', xc + 8.89 + 8.2, ym - 2.8, 0)   # above the right fan
 
 # blocks in the gaps of the mux band (between channels), 10.5 x 7.8 mm each
 # north strip, top side: power and buffer blocks left and right of J2 (J2 sits on the bottom in the middle,

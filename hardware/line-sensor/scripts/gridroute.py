@@ -7,7 +7,7 @@ from pcbnew import VECTOR2I_MM as V, FromMM as MM, ToMM
 sys.path.insert(0, os.path.dirname(__file__))
 from geom import *
 OUT = sys.argv[1]
-G, W, CLR = 0.1, 0.15, 0.2
+G, W, CLR = 0.1, 0.15, 0.15                  # 0.15 mm = clearance of every net class that meets on L4
 VD, VDR = 0.45, 0.2                      # via diameter / drill
 VIA_COST, BEND_COST = 6.0, 0.6
 LAY = (pcbnew.B_Cu, pcbnew.F_Cu)         # layer index 0 = B.Cu, 1 = F.Cu
@@ -65,6 +65,7 @@ pi1, pj1 = gi(X0 - 2.0, PIX_Y1); pi2, pj2 = gi(XEND + 2.0, PIX_Y2); pixarea[pi1:
 # the mux band ends where the north strip begins (power blocks, J2): stay out of it with vias
 stripy = np.zeros((NX, NY), dtype=bool); _, sj = gi(0, YA - 25.6); stripy[:, :sj] = True
 
+fanzone = np.zeros((NX, NY), dtype=bool); _, fj = gi(0, YA - 19.6); fanzone[:, :fj] = True
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 COST = [1.0, 1.4142, 1.0, 1.4142, 1.0, 1.4142, 1.0, 1.4142]
 def astar(blk, viaok, starts, goals, window):
@@ -87,7 +88,7 @@ def astar(blk, viaok, starts, goals, window):
             while s is not None: path.append(s); s = par[s]
             return path[::-1]
         n += 1
-        if n > 3_000_000: return None
+        if n > 1_500_000: return None
         nds = range(8) if d == 8 else (d, (d + 1) % 8, (d - 1) % 8)
         B = blk[l]
         for nd in nds:
@@ -123,16 +124,19 @@ def cells_in_rect(prm, layers, shrink=0.05):
             for l in layers: out.add((i, j, l))
     return out
 
+made = {}          # net -> (board items, shape tuples) created by this router, for rip-up
+trash = []
 def emit(path, net):
     """path of states -> tracks per layer, vias at layer changes; returns tree cells"""
     ni = b.FindNet(net); cells = set()
+    items, shp = made.setdefault(net, ([], []))
     runs = []; cur = [path[0]]
     for s in path[1:]:
         if s[2] != cur[-1][2]:
             runs.append(cur); x, y = gx(s[0], s[1])
             v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetWidth(MM(VD)); v.SetDrill(MM(VDR))
             v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetNet(ni); b.Add(v)
-            shapes.append(('circle', net, (x, y, VD / 2), ALL))
+            sh = ('circle', net, (x, y, VD / 2), ALL); shapes.append(sh); items.append(v); shp.append(sh)
             cur = [s]
         else: cur.append(s)
     runs.append(cur)
@@ -148,15 +152,27 @@ def emit(path, net):
         for (x1, y1), (x2, y2) in zip(xy, xy[1:]):
             t = pcbnew.PCB_TRACK(b); t.SetStart(V(x1, y1)); t.SetEnd(V(x2, y2)); t.SetWidth(MM(W))
             t.SetLayer(LAY[l]); t.SetNet(ni); b.Add(t)
-            shapes.append(('seg', net, (x1, y1, x2, y2, W / 2), {LAY[l]}))
+            sh = ('seg', net, (x1, y1, x2, y2, W / 2), {LAY[l]}); shapes.append(sh); items.append(t); shp.append(sh)
     return cells
+
+def ripup(net):
+    global shapes
+    if net not in made: return
+    items, shp = made.pop(net)
+    for it in items: b.Remove(it); trash.append(it)
+    ids = {id(s) for s in shp}
+    shapes = [s for s in shapes if id(s) not in ids]
 
 # jobs: PIX nets, goal = the mux pin, starts = pixel PIX vias
 FPm = {f.GetReference(): f for f in b.GetFootprints()}
+fanvia = {}
+for t_ in b.GetTracks():
+    if t_.GetClass() == 'PCB_VIA' and '/PIX' in t_.GetNetname() and ToMM(t_.GetPosition().y) < YA - 19.0:
+        fanvia[t_.GetNetname()] = (ToMM(t_.GetPosition().x), ToMM(t_.GetPosition().y))
 jobs = []
 vias_by_net = {}
 for t in b.GetTracks():
-    if t.GetClass() == 'PCB_VIA' and '/PIX' in t.GetNetname():
+    if t.GetClass() == 'PCB_VIA' and '/PIX' in t.GetNetname() and ToMM(t.GetPosition().y) > YA - 19.0:
         vias_by_net.setdefault(t.GetNetname(), []).append((ToMM(t.GetPosition().x), ToMM(t.GetPosition().y)))
 for c in range(1, 9):
     U = FPm[f'U{c}05']
@@ -168,12 +184,12 @@ for c in range(1, 9):
         jobs.append((net, (ToMM(bb.GetLeft()), ToMM(bb.GetTop()), ToMM(bb.GetRight()), ToMM(bb.GetBottom())), vias_by_net[net], depth))
 mx_of = lambda net: ToMM(FPm['U' + net.split('/CH')[1][0] + '05'].GetPosition().x)
 # long lines first (row B), within a row the lines farthest from their mux first
-jobs.sort(key=lambda j: j[3])                       # inner lines first, the outer ones go around them
+jobs.sort(key=lambda j: fanvia[j[0]][0])            # west to east by fan via, the order the pin assignment was made in
 jobs = [j[:3] for j in jobs]
 INFL = CLR + W / 2
 VINFL = CLR + VD / 2
 t0 = time.time(); fails = []
-def route_all(jobs, extra):
+def route_all(jobs, extra, twolayer=False):
   global fails
   for net, padrect, pix in jobs:
       ch = int(net.split('/CH')[1][0]); xc = X0 + (ch - 1) * 20.32
@@ -181,7 +197,7 @@ def route_all(jobs, extra):
       i1, _ = gi(wx1, 0); i2, _ = gi(wx2, 0)
       window = (max(i1, 1), 1, min(i2, NX - 2), NY - 2)
       blk = [edge.copy(), edge | pixarea]
-      viaok = ~(edge | pixarea | stripy)
+      viaok = ~(edge | pixarea | stripy | fanzone) if twolayer else np.zeros((NX, NY), dtype=bool)   # layer change only in the band below the fan rows
       vblk = np.zeros((NX, NY), dtype=bool)
       for kind, n, prm, lay in shapes:
           xa = prm[0]; xb = prm[2] if kind != 'circle' else prm[0]
@@ -191,7 +207,7 @@ def route_all(jobs, extra):
                   if L in lay: mark(blk[k], kind, prm, INFL)
           mark(vblk, kind, prm, VINFL if n != net else VD / 2 + 0.15)   # a new via also keeps off own pads
       viaok &= ~vblk
-      goals = cells_in_rect(padrect, (1,))
+      goals = cells_near(fanvia[net][0], fanvia[net][1], 0.15, (0, 1) if twolayer else (0,))
       order = sorted(pix, key=lambda v: -abs(v[1] - padrect[1]))
       ok = True; tree = None
       for k, v in enumerate(order):
@@ -199,13 +215,103 @@ def route_all(jobs, extra):
           path = astar(blk, viaok, starts, goals if tree is None else tree | goals, window)
           if path is None: ok = False; break
           cells = emit(path, net); tree = cells if tree is None else tree | cells
-          for kind, n, prm, lay in shapes[-60:]:
-              pass
-      if not ok: fails.append(net)
+      if not ok: fails.append(net); ripup(net)
       print(f'{len(jobs) - len(fails)}/{jobs.index((net, padrect, pix)) + 1} {net.split("/")[-2]}/{net.split("/")[-1]} {"ok" if ok else "FAIL"} {time.time() - t0:.0f}s', flush=True)
+if os.environ.get('ASSIGN'):
+    # pin swapping: per mux side the lines are routed west to east, each to the next free fan via east of the
+    # previous one, so the result is crossing-free; the chosen pins are written to a JSON file for the schematic
+    import json
+    ch = int(os.environ.get('ASSIGN_CH', '3'))
+    U = FPm[f'U{ch}05']; mx = ToMM(U.GetPosition().x)
+    pin_net = {int(p.GetNumber()): p.GetNetname() for p in U.Pads() if '/PIX' in p.GetNetname()}
+    mapping = {}
+    def try_side(nets, vias):
+        """route the nets of one side in this order; returns (mapping part, failed net or None)"""
+        part = {}; free = list(vias); last_x = -1e9
+        for idx, net in enumerate(nets):
+            pix = vias_by_net[net]
+            cand = [v for v in free if v[0] > last_x]
+            cand = cand[:len(cand) - (len(nets) - idx - 1)]          # leave one via for each line still to come
+            cand_ids = {(v[0], v[1]) for v in cand}
+            xc = X0 + (ch - 1) * 20.32; wx1, wx2 = xc - 3.0, xc + 21.7
+            i1, _ = gi(wx1, 0); i2, _ = gi(wx2, 0); window = (max(i1, 1), 1, min(i2, NX - 2), NY - 2)
+            blk = [edge.copy(), edge | pixarea]; viaok = np.zeros((NX, NY), dtype=bool)
+            for kind, n, prm, lay in shapes:
+                xa = prm[0]; xb = prm[2] if kind != 'circle' else prm[0]
+                if max(xa, xb) < wx1 - 1 or min(xa, xb) > wx2 + 1: continue
+                if kind == 'circle' and (prm[0], prm[1]) in cand_ids: continue        # free fan vias are targets
+                if n != net:
+                    for k_, L in enumerate(LAY):
+                        if L in lay: mark(blk[k_], kind, prm, INFL)
+            goals = set()
+            for v in cand: goals |= cells_near(v[0], v[1], 0.15, (0,))
+            tree = None
+            for v in sorted(pix, key=lambda v: v[1]):
+                path = astar(blk, viaok, cells_near(v[0], v[1], 0.15, (0,)), goals if tree is None else tree, window) if goals else None
+                if path is None:
+                    for n_ in nets[:idx + 1]: ripup(n_)
+                    return part, net
+                cells = emit(path, net)
+                if tree is None:
+                    end = gx(path[-1][0], path[-1][1])
+                    used = min(cand, key=lambda v: (v[0] - end[0]) ** 2 + (v[1] - end[1]) ** 2)
+                    free.remove(used); last_x = used[0]; part[used[2]] = int(net.split('PIX')[1])
+                tree = cells if tree is None else tree | cells
+        return part, None
+    for side, pins in (('left', range(1, 9)), ('right', range(17, 25))):
+        vias = sorted(((fanvia[pin_net[p]][0], fanvia[pin_net[p]][1], p) for p in pins))
+        nets = sorted((pin_net[p] for p in pins), key=lambda n: min(v[0] for v in vias_by_net[n]))
+        tried = set(); queue = [list(nets)]
+        while queue:
+            order = queue.pop(0)
+            if tuple(order) in tried: continue
+            tried.add(tuple(order))
+            part, failed = try_side(order, vias)
+            print(side, 'order', [n.split('PIX')[1] for n in order], 'failed', failed and failed.split('/')[-1], flush=True)
+            if failed is None: mapping.update(part); break
+            if len(tried) > 30: break
+            i = order.index(failed)               # try the failed line at every other position, nearest first
+            for j in sorted(range(len(order)), key=lambda j: abs(j - i)):
+                if j == i: continue
+                o = list(order); o.insert(j, o.pop(i)); queue.append(o)
+    json.dump(mapping, open(os.environ['ASSIGN'], 'w'), indent=1)
+    print('mapping pin -> pixel', dict(sorted(mapping.items())), flush=True)
+    os._exit(0)
 route_all(jobs, 0.0)
-first = list(fails); fails = []
-route_all([j for j in jobs if j[0] in first], 4.0)
-print(f'second pass: {len(first) - len(fails)} of {len(first)}; routed {len(jobs) - len(fails)} of {len(jobs)} PIX nets in {time.time() - t0:.0f} s, failed: {fails}', flush=True)
+print(f'first pass: {len(jobs) - len(fails)} of {len(jobs)}, failed {len(fails)}', flush=True)
+# second pass for the lines that need a crossing (channel borders): one layer change to F.Cu in the mux band
+jobd = {j[0]: j for j in jobs}
+best = None
+for rnd in range(5):
+    first = list(fails)
+    if not first: break
+    still = []
+    for fnet in first:
+        if fnet in made: continue                                  # routed meanwhile as a neighbour
+        fx = [v[0] for v in jobd[fnet][2]]
+        nb = [n for n in made if n != fnet and min(abs(v[0] - x) for v in jobd[n][2] for x in fx) < 3.0]
+        for n in nb: ripup(n)
+        fails = []
+        route_all([jobd[fnet]], 0.0)                               # the enclosed line first, on L4 ...
+        if fails:
+            fails = []; route_all([jobd[fnet]], 0.0, twolayer=True)   # ... or with a layer change if it must cross
+        ok_f = not fails; fails = []
+        route_all(sorted((jobd[n] for n in nb), key=lambda j: fanvia[j[0]][0]), 0.0, twolayer=True)
+        still += ([] if ok_f else [fnet]) + fails
+    fails = sorted(set(n for n in jobd if n not in made))
+    print(f'round {rnd + 1}: {len(fails)} open: {[f.split("/")[-2] + "/" + f.split("/")[-1] for f in fails]}', flush=True)
+
+# rip-up and retry per channel: failed lines first, then the rest inner-first; failures of a try go first next time
+for attempt in range(int(os.environ.get('RETRIES', '0'))):
+    if not fails: break
+    chans = sorted({f.split('/CH')[1][0] for f in fails})
+    pri = list(fails); fails = []
+    for ch in chans:
+        cj = [j for j in jobs if f'/CH{ch}/' in j[0]]
+        for j in cj: ripup(j[0])
+        first_ = [j for j in cj if j[0] in pri]; rest = [j for j in cj if j[0] not in pri]
+        route_all(first_ + rest, 0.0)
+    print(f'retry {attempt + 1}: {len(fails)} still failed: {fails}', flush=True)
+print(f'routed {len(jobs) - len(fails)} of {len(jobs)} PIX nets in {time.time() - t0:.0f} s, failed: {fails}', flush=True)
 pcbnew.SaveBoard(OUT, b)
 os._exit(0)

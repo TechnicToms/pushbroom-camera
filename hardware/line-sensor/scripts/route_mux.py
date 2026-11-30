@@ -49,6 +49,17 @@ mux_x = []
 for c in range(1, 9):
     U = f'U{c}05'
     mx, my = ToMM(FP[U].GetPosition().x), ToMM(FP[U].GetPosition().y); mux_x.append(mx)
+    # PIX fan-out: horizontal from the pin, then 45 degrees down and outward; every pin further out bends
+    # 0.25 mm further out, so the 8 vias of a side end up in one row 0.75 mm apart below the mux side,
+    # in the crossing-free order of the pixels
+    for n in list(range(1, 9)) + list(range(17, 25)):
+        px, py = padxy(U, n if False else str(n)); side = -1 if n <= 8 else 1
+        k_out = (8 - n) if n <= 8 else (n - 17)          # 0 = innermost (bottom) pin, 7 = top pin
+        xk = mx + side * (3.1 + 0.25 * k_out)
+        t_k = 0.5 + 0.5 * k_out
+        vx, vy = xk + side * t_k, py + t_k
+        net = pad(U, str(n)).GetNetname()
+        track([(px, py), (xk, py), (vx, vy)], net, 0.15); via(vx, vy, net)
     # address pins: straight south to a via on their In2 bus line
     for n, y in BUS.items():
         px, py = padxy(U, n); net = pad(U, n).GetNetname(); bus_net[n] = net
