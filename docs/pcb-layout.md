@@ -102,8 +102,10 @@ How the PIX lines became routable, for the record:
 2. With a fixed pixel-to-input assignment the arrival order at the mux was wrong for the two-via pixels. Solved by letting the router pick the inputs (above).
 3. At every channel border the last row-B pixel of one channel (via at +20.0 mm) sits east of the first row-A pixel of the next (+19.37 mm). The router first ran with 0.2 mm clearance. With the real 0.15 mm of the net classes every corridor is 0.1 mm wider, and all 128 lines route in the first pass.
 
+- GND fanout: 185 GND pads with a short stub to their own via (0/45/90 degrees), exposed pads with vias in the pad (except where the footprint brings its own, ESP32), GND pins next to an exposed pad with a straight stub onto it. Open are the RT and GND pins of the buck U1001, which get a hand-placed layout with the hot loop.
+- GND stitching vias every 5 mm along the board edges, 40 on the focal plane board, 38 on the controller.
+
 Open:
 
-1. GND fanout and stitching (`gnd_fanout.py`, `stitch.py`).
-2. Rest of the focal plane board with Freerouting. That covers EN, MUX_OUT to the buffers, CH1..8 to J2, the regulators, the input protection, the ribbon resistors and the address bus taps.
-3. Controller board routing.
+1. Rest of the focal plane board with Freerouting. That covers EN, MUX_OUT to the buffers, CH1..8 to J2, the regulators, the input protection, the ribbon resistors and the address bus taps.
+2. Controller board routing, starting with the buck hot loop by hand.

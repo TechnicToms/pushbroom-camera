@@ -12,4 +12,6 @@ python3 $D/route_pix.py line-sensor.kicad_pcb 1 2 3 4 5 6 7 8 2>&1 | grep -v "sw
 python3 $D/route_bus.py line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
 python3 $D/route_mux.py line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
 python3 $D/gridroute.py line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
+python3 $D/gnd_fanout.py line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
+python3 $D/stitch.py line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
 python3 $D/netclasses.py line-sensor.kicad_pro > /dev/null
