@@ -64,16 +64,22 @@ for c in range(1, 9):
     for n, y in BUS.items():
         px, py = padxy(U, n); net = pad(U, n).GetNetname(); bus_net[n] = net
         track([(px, py), (px, y)], net, 0.15); via(px, y, net); bus_x.setdefault(n, []).append(px)
+    # VDD (31) over the top pin row west to the 100 nF (NC pin 32 is the only pin it passes)
+    vx, vy = padxy(U, '31'); cx_, cy_ = padxy(f'C{c}05', '1')
+    track([(vx, vy), (vx, my - 3.3), (cx_ + 0.5, my - 3.3), (cx_, cy_)], '10V5_SW', 0.2)
+    # EN (16): straight down past the A0 tap, along the bottom of the right fan row, up into the corridor to the
+    # next channel and a via there (the In2 address bus leaves no room for a via below the mux)
+    ex_, ey_ = padxy(U, '16')
+    track([(ex_, ey_), (ex_, my + 3.0), (mx + 9.1, my + 3.0), (mx + 9.6, my + 2.5), (mx + 9.6, my + 0.5)], '5V_A', 0.2)
+    via(mx + 9.6, my + 0.5, '5V_A')
     # GND (9) and VSS (25) to the exposed pad, exposed pad via
     ex, ey = padxy(U, '33'); via(ex, ey, 'GND', 0.6, 0.3)
     for n in ('9', '25'):          # corner pins: straight inward, then 45 degrees onto the exposed pad corner
         px, py = padxy(U, n); sx = 1 if px > ex else -1; sy = 1 if py > ey else -1
         track([(px, py), (px, ey + sy * 1.77), (ex + sx * 1.69, ey + sy * 1.71)], 'GND', 0.15)
-# In2 bus lines from the first to the last mux, tap vias at the east end for the ribbon resistors
-x2 = XEND + 1.0
-for k, (n, y) in enumerate(sorted(BUS.items(), key=lambda kv: kv[1])):
-    tx = x2 + k * 0.7
-    track([(min(bus_x[n]), y), (tx, y)], bus_net[n], 0.2, pcbnew.In2_Cu); via(tx, y, bus_net[n])
+# In2 bus lines from the first to the last mux tap (the ribbon resistors join at a tap, routed later)
+for n, y in BUS.items():
+    track([(min(bus_x[n]), y), (max(bus_x[n]), y)], bus_net[n], 0.2, pcbnew.In2_Cu)
 pcbnew.SaveBoard(OUT, b)
 print('mux fanout and address bus done', flush=True)
 os._exit(0)

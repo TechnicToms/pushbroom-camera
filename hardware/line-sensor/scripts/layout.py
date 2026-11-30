@@ -127,7 +127,8 @@ for c in range(1, 9):
             place_facing(f'C{c}{u:02d}', *cell_xy(row, xg, *CELL['C']), '1', 'W' if row == 'A' else 'E')
     ym = YA - 22.2                # south pads 2.1 mm clear of the switch capacitors for the In2 address bus taps
     place(f'U{c}05', xc + 8.89, ym, 0)
-    place(f'C{c}05', xc + 8.89 + 5.0, ym - 2.8, 0); place(f'C{c}06', xc + 8.89 + 8.2, ym - 2.8, 0)   # above the right fan
+    place(f'C{c}05', xc + 8.89 - 5.0, ym - 2.8, 180)   # 100 nF above the left fan, 10V5_SW pad towards the mux
+    place(f'C{c}06', xc + 8.89 + 5.0, ym - 2.8, 0)     # 1 uF above the right fan
 
 # blocks in the gaps of the mux band (between channels), 10.5 x 7.8 mm each
 # north strip, top side: power and buffer blocks left and right of J2 (J2 sits on the bottom in the middle,
@@ -143,18 +144,19 @@ left = [('C1 block', [('C1', 0), ('TP1', 0), ('TP6', 0)], 11.0),
         ('U901 buffers 1-4', [('U901', 0), ('R901', 90), ('R902', 90), ('R903', 90), ('R904', 90), ('C911', 90), ('C912', 90)], 11.0)]
 right = [('U902 buffers 5-8', [('U902', 0), ('R905', 90), ('R906', 90), ('R907', 90), ('R908', 90), ('C921', 90), ('C922', 90)], 11.0),
          ('U2 5V_A', LDO('U2', 'C14', 'C16', 'C15', 'C17', 'R18', 'R19', 'TP3'), 11.0),
-         ('JP1 ribbon R', [('JP1', 0)] + [(f'R{n}', 90) for n in range(6, 16)], 16.0)]
+         ('ribbon R', [(f'R{n}', 90) for n in range(6, 16)], 16.0)]
 x = J2_X1 - 0.5
 for name, items, w in reversed(left):
-    pack(items, x - w, STRIP_Y1, x, STRIP_Y2, name=name); x -= w + 0.5
+    pack(items, x - w, STRIP_Y1, x, STRIP_Y2, name=name); x -= w + 1.2      # 1.2 mm between blocks for the routes
 x = J2_X2 + 0.5
 for name, items, w in right:
-    pack(items, x, STRIP_Y1, x + w, STRIP_Y2, name=name); x += w + 0.5
+    pack(items, x, STRIP_Y1, x + w, STRIP_Y2, name=name); x += w + 1.2
 # end strips: input protection left, ribbon resistors right
 pack([('D1', 90), ('F1', 90), ('D2', 90)], FX + 1.0, FY + 9.0, X0 - 2.2, FY + FH - 9.0, name='left strip')
 pack([('TP7', 0)], X0 + 127 * 1.27 + 2.2, FY + 9.0, FX + FW - 1.0, FY + FH - 9.0, name='right strip')
 # bottom side: 12 V terminal and ribbon header, cable leaves to the back of the camera
 place('J1', FX + 4.6, FY + FH / 2, 90, bottom=True)
+place('JP1', X0 - 3.6, YB + 4.0, 90)          # next to the west link of the VDD_SW plane (In2)
 place('J2', FX + FW / 2, (STRIP_Y1 + STRIP_Y2) / 2, 90, bottom=True)
 
 # ---------------------------------------------------------------- controller board

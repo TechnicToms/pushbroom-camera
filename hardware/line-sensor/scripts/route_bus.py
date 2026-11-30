@@ -69,10 +69,10 @@ def zone_poly(net, layer, pts, prio, name):
     for x, y in pts: ol.Append(MM(x), MM(y))
     z.SetLocalClearance(MM(0.25)); z.SetMinThickness(MM(0.2)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     z.SetZoneName(name); b.Add(z)
-xw = X0 - 3.4; xe = XEND + 2.2
-yn1, yn2 = YA - 16.9, YA - 15.9                 # north strip (v 15.9..16.9), the address bus runs north of it
-ys1, ys2 = YB + 15.9, YB + 16.9
-zone_poly('VDD_SW', L2, [(xw, yn1), (xe, yn1), (xe, yn2), (xw + 1.0, yn2), (xw + 1.0, ys1), (xe, ys1), (xe, ys2), (xw, ys2)], 3, 'VDD_SW switches')
+xw = X0 - 4.4; xe = XEND + 2.2                 # west link 2 mm wide (x0 - 4.4 .. x0 - 2.4)
+yn1, yn2 = YA - 17.05, YA - 14.8               # north strip (v 14.8..17.05): between the load GND vias and the address bus,
+ys1, ys2 = YB + 14.8, YB + 17.05               # wide enough to flow around the capacitor GND vias at v 16.4
+zone_poly('VDD_SW', L2, [(xw, yn1), (xe, yn1), (xe, yn2), (xw + 2.0, yn2), (xw + 2.0, ys1), (xe, ys1), (xe, ys2), (xw, ys2)], 3, 'VDD_SW switches')
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard(OUT, b)
 print('buses and VDD_SW pour done', flush=True)
