@@ -59,3 +59,8 @@ sim/**/*.log
 # OS cruft
 .DS_Store
 sim/out/
+
+# Hugo docs site (site/)
+site/public/
+site/resources/
+.hugo_build.lock

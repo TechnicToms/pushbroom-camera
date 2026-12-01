@@ -1,0 +1,12 @@
+{{/* Turns the repo's markdown files (mounted under assets/repo) into pages.
+     The title comes from the first "# " line, which is dropped from the body. */}}
+{{ range resources.Match "repo/**.md" }}
+  {{ $lines := split .Content "\n" }}
+  {{ $title := strings.TrimPrefix "# " (index $lines 0) }}
+  {{ $body := delimit (after 1 $lines) "\n" }}
+  {{ $path := .Name | strings.TrimPrefix "/" | strings.TrimPrefix "repo/" | strings.TrimSuffix ".md" }}
+  {{ $path = cond (eq $path "README") "" $path }}
+  {{ $path = cond (eq $path "sim/README") "docs/simulations" $path }}
+  {{ $kind := cond (eq $path "") "home" "page" }}
+  {{ $.AddPage (dict "kind" $kind "path" $path "title" $title "content" (dict "mediaType" "text/markdown" "value" $body)) }}
+{{ end }}
