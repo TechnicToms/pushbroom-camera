@@ -28,4 +28,5 @@ $PY "$D/gnd_fanout.py" line-sensor.kicad_pcb C_GND 2>&1 | grep -v "swig/python" 
 $PY "$D/route_ctrl.py" line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | grep -E "routed|FAIL" | tail -2
 $PY "$D/stitch.py" line-sensor.kicad_pcb 5.0 controller 2>&1 | grep -v "swig/python" | tail -1
 $PY "$D/cleanup_vias.py" line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
+$PY "$D/silk.py" line-sensor.kicad_pcb 2>&1 | grep -v "swig/python" | tail -1
 $PY "$D/netclasses.py" line-sensor.kicad_pro > /dev/null
