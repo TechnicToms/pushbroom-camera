@@ -1,0 +1,27 @@
+title: Pushbroom Camera
+baseURL: https://technictoms.github.io/pushbroom-camera/
+# Keeps relative image links in docs/*.md working as on GitHub
+# (docs/footprints.md -> /docs/footprints.html, footprints/x.svg -> /docs/footprints/x.svg).
+uglyURLs: true
+disableKinds: [taxonomy, term]
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+  mounts:
+    - { source: content, target: content }
+    - { source: ../README.md, target: assets/repo/README.md }
+    - { source: ../docs, target: assets/repo/docs, files: ["**.md"] }
+    - { source: ../sim/README.md, target: assets/repo/sim/README.md }
+    - { source: ../docs, target: static/docs, files: ["! **.md"] }
+    - { source: ../sim, target: static/sim, files: ["**.svg"] }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+menu:
+  main:
+    - { name: Docs, pageRef: /docs }
+    - { name: GitHub, url: https://github.com/TechnicToms/pushbroom-camera }
