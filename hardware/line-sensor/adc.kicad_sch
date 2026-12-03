@@ -3564,7 +3564,7 @@
 		)
 		(uuid "f981f4fc-617b-52fe-ab9a-1d8a8087f2b4")
 	)
-	(hierarchical_label "CH8_IN"
+	(hierarchical_label "CH1_IN"
 		(shape input)
 		(at 67.31 116.84 180)
 		(effects
@@ -3575,7 +3575,7 @@
 		)
 		(uuid "04e62917-2914-5d4b-b4fc-aedc50a2785c")
 	)
-	(hierarchical_label "CH3_IN"
+	(hierarchical_label "CH6_IN"
 		(shape input)
 		(at 67.31 104.14 180)
 		(effects
@@ -3586,7 +3586,7 @@
 		)
 		(uuid "136959d0-b134-59b2-9801-88b1490ad592")
 	)
-	(hierarchical_label "CH6_IN"
+	(hierarchical_label "CH3_IN"
 		(shape input)
 		(at 67.31 111.76 180)
 		(effects
@@ -3597,7 +3597,7 @@
 		)
 		(uuid "2763a12e-589e-5c95-a5cd-3aee1fc875b3")
 	)
-	(hierarchical_label "CH4_IN"
+	(hierarchical_label "CH5_IN"
 		(shape input)
 		(at 67.31 106.68 180)
 		(effects
@@ -3619,7 +3619,7 @@
 		)
 		(uuid "40efbe05-5666-5611-92df-f5f18ed6a4d2")
 	)
-	(hierarchical_label "CH1_IN"
+	(hierarchical_label "CH8_IN"
 		(shape input)
 		(at 67.31 99.06 180)
 		(effects
@@ -3630,7 +3630,7 @@
 		)
 		(uuid "46f6eea1-c4be-5ec1-bb20-6bca781fb47a")
 	)
-	(hierarchical_label "CH5_IN"
+	(hierarchical_label "CH4_IN"
 		(shape input)
 		(at 67.31 109.22 180)
 		(effects
@@ -3652,7 +3652,7 @@
 		)
 		(uuid "5a93133f-d63d-5168-96c8-bd197c95a83f")
 	)
-	(hierarchical_label "CH7_IN"
+	(hierarchical_label "CH2_IN"
 		(shape input)
 		(at 67.31 114.3 180)
 		(effects
@@ -3674,7 +3674,7 @@
 		)
 		(uuid "80feb653-3936-5eec-ad60-c6339a24c78a")
 	)
-	(hierarchical_label "CH2_IN"
+	(hierarchical_label "CH7_IN"
 		(shape input)
 		(at 67.31 101.6 180)
 		(effects

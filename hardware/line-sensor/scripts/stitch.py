@@ -4,6 +4,7 @@ from pcbnew import VECTOR2I_MM as V, FromMM as MM, ToMM
 sys.path.insert(0, os.path.dirname(__file__))
 from geom import *
 OUT = sys.argv[1]; PITCH = float(sys.argv[2]) if len(sys.argv) > 2 else 5.0
+WHICH = sys.argv[3] if len(sys.argv) > 3 else 'both'      # focal, controller or both
 b = pcbnew.LoadBoard(OUT)
 obst = []      # (x1, y1, x2, y2) bounding boxes in mm of all copper items and holes
 for f in b.GetFootprints():
@@ -33,8 +34,8 @@ def ring(x1, y1, x2, y2, net, inset=1.0):
             v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetNet(b.FindNet(net)); b.Add(v)
             obst.append((x - 0.225, y - 0.225, x + 0.225, y + 0.225)); placed += 1
     return placed
-n1 = ring(FX, FY, FX + FW, FY + FH, 'GND')
-n2 = ring(CX, CY, CX + CW, CY + CHt, 'C_GND')
+n1 = ring(FX, FY, FX + FW, FY + FH, 'GND') if WHICH in ('focal', 'both') else 0
+n2 = ring(CX, CY, CX + CW, CY + CHt, 'C_GND') if WHICH in ('controller', 'both') else 0
 print('stitching vias', n1, n2, flush=True)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard(OUT, b)

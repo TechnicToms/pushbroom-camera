@@ -5,6 +5,9 @@
 import pcbnew, sys, os
 from pcbnew import VECTOR2I_MM as V, FromMM as MM, ToMM
 OUT = sys.argv[1]
+ONLY_CTRL = len(sys.argv) > 2 and sys.argv[2] == 'controller'      # only the controller regulators
+sys.path.insert(0, os.path.dirname(__file__))
+from geom import CY
 b = pcbnew.LoadBoard(OUT)
 def track(pts, net, w, layer):
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
@@ -15,6 +18,7 @@ def via(x, y, net):
 n = 0
 for f in b.GetFootprints():
     if f.GetValue() != 'TPS7A49': continue
+    if ONLY_CTRL and ToMM(f.GetPosition().y) < CY: continue
     P = {p.GetNumber(): p for p in f.Pads()}
     p5, p8 = P['5'], P['8']
     x5, y5 = ToMM(p5.GetPosition().x), ToMM(p5.GetPosition().y); x8, y8 = ToMM(p8.GetPosition().x), ToMM(p8.GetPosition().y)

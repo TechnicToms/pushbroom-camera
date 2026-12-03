@@ -160,54 +160,12 @@ place('JP1', X0 - 3.6, YB + 4.0, 90)          # next to the west link of the VDD
 place('J2', FX + FW / 2, (STRIP_Y1 + STRIP_Y2) / 2, 90, bottom=True)
 
 # ---------------------------------------------------------------- controller board
-# zones: analog left (ribbon input, mux, driver, ADC, reference, analog LDOs), digital middle (RP2040),
-# WiFi and power entry with the buck at the right, as far from the analog input as possible
-CX, CY, CW, CHt = FX + 10.0, FY + FH + 3.0, 100.0, 62.0
-place('J1401', CX + 8.0, CY + 30.0, 0)
-# SMA edge mount: connector body over the bottom edge, pads 0.9 mm inside it
-best = None
-for rot in (0, 90, 180, 270):
-    place('J1101', 0, 0, rot); cb = crt(FP['J1101'])
-    if best is None or cb.GetCenter().y > best[0]: best = (cb.GetCenter().y, rot)
-place('J1101', CX + 8.0, CY + CHt - 0.9, best[1])
-pack([(f'R{n}', 90) for n in range(1406, 1414)], CX + 16.0, CY + 1.0, CX + 31.0, CY + 4.5, name='pulldowns')
-place('J1102', CX + 40.0, CY + 4.5, 90)
-pack([('U1101', 0), ('C1101', 90), ('C1102', 90), ('U1102', 0), ('C1104', 90), ('R1101', 0), ('C1103', 90),
-      ('R1102', 90), ('R1103', 90), ('C1110', 90), ('R1104', 0)], CX + 16.0, CY + 9.0, CX + 44.0, CY + 30.0, name='analog')
-pack([('U1103', 0), ('C1105', 90), ('C1106', 90), ('U1104', 0), ('C1107', 90), ('C1108', 90), ('C1109', 90)],
-     CX + 44.5, CY + 9.0, CX + 55.0, CY + 30.0, name='adc+ref')
-pack([('U1002', 0), ('C1010', 90), ('C1012', 90), ('C1011', 90), ('C1013', 90), ('R1003', 90), ('R1004', 90),
-      ('U1003', 0), ('C1014', 90), ('C1016', 90), ('C1015', 90), ('C1017', 90), ('R1005', 90), ('R1006', 90),
-      ('U1004', 0), ('C1018', 90), ('C1020', 90), ('C1019', 90), ('C1021', 90), ('R1007', 90), ('R1008', 90),
-      ('U1005', 0), ('C1022', 90), ('C1023', 90), ('T1002', 0), ('T1003', 0), ('T1004', 0), ('T1005', 0)],
-     CX + 16.0, CY + 31.0, CX + 55.0, CY + CHt - 1.0, name='analog LDOs')
-pack([('U1201', 0), ('Y1201', 0), ('C1214', 90), ('C1215', 90), ('R1204', 90),
-      ('C1201', 90), ('C1202', 90), ('C1203', 90), ('C1204', 90), ('C1205', 90), ('C1206', 90),
-      ('C1207', 90), ('C1208', 90), ('C1209', 90), ('C1210', 90), ('C1211', 90), ('C1212', 90),
-      ('U1202', 0), ('C1213', 90), ('R1201', 90), ('R1205', 90), ('R1206', 90), ('S1201', 0), ('S1202', 0),
-      ('R1202', 90), ('R1203', 90), ('R1207', 90), ('R1208', 90), ('R1209', 90), ('D1201', 90),
-      ('R1401', 90), ('R1402', 90), ('R1403', 90), ('R1404', 90), ('R1405', 90)],
-     CX + 56.0, CY + 1.0, CX + 74.0, CY + 30.0, name='mcu')
-w, h = place_box('J1203', 0, CX + 55.5, CY + 30.5)
-w2, h2 = place_box('J1201', 0, CX + 55.5 + w + 0.3, CY + 30.5)
-place_box('J1402', 0, CX + 55.5 + w + 0.3, CY + 30.5 + h2 + 0.3)
-place('J1202', CX + 62.0, CY + CHt - 4.6, 0)
-place('T1201', CX + 70.5, CY + CHt - 3.0, 0)
-# antenna (top end of the footprint) pointing east, module body edge flush with the board edge
-best = None
-for rot in (0, 90, 180, 270):
-    place('U1301', 0, 0, rot); cb = crt(FP['U1301'])
-    if best is None or cb.GetCenter().x > best[0]: best = (cb.GetCenter().x, rot)
-place('U1301', 0, 0, best[1])
-fab = [g.GetBoundingBox() for g in FP['U1301'].GraphicalItems() if g.GetLayer() == pcbnew.F_Fab]
-fab_r = max(ToMM(g.GetRight()) for g in fab); fab_t = min(ToMM(g.GetTop()) for g in fab)
-place('U1301', CX + CW - fab_r, CY + 1.5 - fab_t, best[1])
-pack([('C1301', 90), ('C1302', 90), ('C1303', 90), ('C1304', 90), ('R1301', 90), ('R1302', 90), ('R1303', 90), ('R1304', 90)],
-     CX + 75.0, CY + 30.0, CX + CW - 1.0, CY + 35.5, name='wifi passives')
-pack([('J1001', 0), ('C1001', 0), ('D1001', 0), ('F1001', 0), ('D1002', 0), ('U1001', 0), ('L1001', 0),
-      ('C1002', 90), ('C1003', 90), ('C1004', 90), ('C1005', 90), ('C1006', 90), ('C1007', 90), ('C1008', 90),
-      ('C1009', 90), ('R1001', 90), ('R1002', 90), ('T1001', 0), ('T1006', 0), ('T1007', 0)],
-     CX + 75.0, CY + 36.0, CX + CW - 1.0, CY + CHt - 1.0, name='power')
+# connection-aware placement in ctrl_place.py (analog west, digital middle, power and WiFi east)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ctrl_place
+CX, CY = FX + 10.0, FY + FH + 3.0
+CW, CHt = ctrl_place.place_controller(b, FP, CX, CY)
+placed |= ctrl_place.PLACED
 
 # no silkscreen references in the pixel channels: 600 labels on the sensor face, and white ink next
 # to the photodiodes scatters light. References stay on the fab layer.

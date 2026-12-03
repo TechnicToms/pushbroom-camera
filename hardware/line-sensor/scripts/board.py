@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from geom import *
 OUT = sys.argv[1]
 b = pcbnew.LoadBoard(OUT)
-LIBK = '/usr/share/kicad/footprints/MountingHole.pretty'
+LIBK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib', 'pushbroom.pretty')
 
 def seg(x1, y1, x2, y2, layer=pcbnew.Edge_Cuts, w=0.1):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT)
@@ -18,7 +18,9 @@ def poly(pts, layer=pcbnew.Edge_Cuts):
 FB = FY + FH            # focal bottom edge
 CT = CY                 # controller top edge
 TABW = 5.0
-tabs = [CX + 12.0, CX + 42.0, CX + 68.0]           # tab centres
+# tab centres where no MLCC and no connector sits at the controller's north edge: over the ribbon header,
+# over the mounting hole H5 and over the 12 V terminal J1001 (between its mounting pads)
+tabs = [CX + 7.0, CX + 17.4, CX + 83.4]
 L = [(t - TABW / 2, t + TABW / 2) for t in tabs]
 outer = [(FX, FY), (FX + FW, FY), (FX + FW, FB), (L[2][1], FB), (L[2][1], CT), (CX + CW, CT), (CX + CW, CY + CHt),
          (CX, CY + CHt), (CX, CT), (L[0][0], CT), (L[0][0], FB), (FX, FB)]
@@ -43,7 +45,7 @@ for i, (a, c) in enumerate(L):
 
 # mounting holes M3, isolated (chassis bonding to be decided)
 holes = [(FX + 4, FY + 4), (FX + FW - 4, FY + 4), (FX + 4, FB - 4), (FX + FW - 4, FB - 4),
-         (CX + 4, CY + 4.3), (CX + CW - 4, CY + CHt - 4)]
+         (CX + 17.4, CY + 4.0), (CX + 72.15, CY + 42.5)]      # controller: beside the LDO bank, beside the ESP32
 for i, (x, y) in enumerate(holes):
     fp = pcbnew.FootprintLoad(LIBK, 'MountingHole_3.2mm_M3')
     fp.SetReference(f'H{i + 1}'); fp.SetBoardOnly(True); fp.SetExcludedFromBOM(True); fp.SetExcludedFromPosFiles(True)
@@ -58,7 +60,7 @@ def zone(net, layer, rect, prio=0, name=''):
     for x, y in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)): ol.Append(MM(x), MM(y))
     z.SetLocalClearance(MM(0.25)); z.SetMinThickness(MM(0.2))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetThermalReliefGap(MM(0.25)); z.SetThermalReliefSpokeWidth(MM(0.3))
-    z.SetIsFilled(False)
+    z.SetIsFilled(False); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)     # no floating slivers
     if name: z.SetZoneName(name)
     b.Add(z); return z
 F = (FX, FY, FX + FW, FB); C = (CX, CY, CX + CW, CY + CHt)

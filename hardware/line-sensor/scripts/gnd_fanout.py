@@ -1,9 +1,10 @@
 # GND fanout: every GND / C_GND SMD pad without a track gets a short straight stub to its own via.
+# Usage: gnd_fanout.py board [net ...]   (default both grounds)
 import pcbnew, sys, os, math
 from pcbnew import VECTOR2I_MM as V, FromMM as MM, ToMM
 OUT = sys.argv[1]
 b = pcbnew.LoadBoard(OUT)
-NETS = ('GND', 'C_GND')
+NETS = tuple(sys.argv[2:]) or ('GND', 'C_GND')        # optional: only these ground nets
 VR, CLR = 0.225, 0.2
 # obstacles: (kind, net, prm, layers) kind circle/rect/seg in mm; layers: set of layer ids or 'all'
 obs = []
@@ -33,6 +34,9 @@ def via_ok(x, y, net):
     if not outline.Contains(pcbnew.VECTOR2I(MM(x), MM(y))): return False
     if outline.COutline(0).PointCount() and False: pass
     for kind, n, prm, lay in obs:
+        if n == net and kind == 'circle':                # same-net via: keep the drill holes apart
+            if dist(kind, prm, x, y) < VR + 0.05: return False
+            continue
         if n == net and kind != 'rect': continue
         if dist(kind, prm, x, y) < VR + (CLR if n != net else -10): return False
     for z in rules:
@@ -67,7 +71,10 @@ for f in b.GetFootprints():
         if p.GetNetname() not in NETS or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD: continue
         px, py = ToMM(p.GetPosition().x), ToMM(p.GetPosition().y)
         bb = p.GetBoundingBox(); hw, hh = ToMM(bb.GetWidth()) / 2, ToMM(bb.GetHeight()) / 2
-        if any(p.HitTest(pcbnew.VECTOR2I(x, y)) for (x, y) in has_track): continue
+        big_ep = p in eps and hw * hh * 4 > 4.0             # a QFN exposed pad: a pin stub ending in it does not
+        if big_ep:                                          # count as served, only vias in it do
+            if any(t.GetClass() == 'PCB_VIA' and p.HitTest(t.GetPosition()) for t in b.GetTracks()): continue
+        elif any(p.HitTest(pcbnew.VECTOR2I(x, y)) for (x, y) in has_track): continue
         if any(abs(px - sx) < 0.05 and abs(py - sy) < 0.05 for sx, sy in served): continue      # stacked pads (USB-C)
         layer = pcbnew.F_Cu if p.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
         if p in eps and own_vias: served.append((px, py)); continue     # the footprint brings its own thermal vias
