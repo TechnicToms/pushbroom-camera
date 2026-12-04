@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img src="docs/logo/logo.svg" alt="pushbroom-camera logo, a push broom sweeping a row of pixels" width="160">
+  </picture>
+</p>
+
 # Pushbroom Camera
 
 A line-scan camera built from scratch out of discrete parts. One row of SMD photodiodes on a PCB forms the focal plane, and the second image dimension comes from motion, either a stepper turntable for panoramas or a linear stage moving the target. Every step of the mechanics gives one line of the image. The same principle as the orbital pushbroom imagers like LROC NAC, just a few orders of magnitude slower and on my desk.
