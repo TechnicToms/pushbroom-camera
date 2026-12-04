@@ -39,14 +39,16 @@ def place_controller(b, FP, CX, CY):
     two('R1101', 33.6, 34.0, 'W')
     two('C1103', 35.9, 34.78, 'N')
     place('U1103', 38.7, 34.0, 0)                                      # AINP (pin 3) on the RC line
-    place('C1107', 39.4, 30.4, 0)                                      # 47 uF, pad 1 just above REFIN
+    place('C1107', 39.4, 30.55, 0)                                     # 47 uF, pad 1 just above REFIN
     two('C1106', 42.6, 31.9, 'S')                                      # DVDD (pin 10)
-    place('U1104', 40.0, 25.4, 180)                                    # REF6050, OUT pins straight above C1107 pad 1
-    two('C1109', 44.05, 23.4, 'S')                                     # FILT
-    two('C1108', 44.05, 26.9, 'N')                                     # VIN
+    # REF6050 rotated so its south row (OUT_S, OUT_F, GND_F, GND_S) ends 0.2 mm above C1107: OUT pins over pad 1,
+    # GND pins next to pad 2. VIN and FILT on the north row towards the 5V3_REF LDO.
+    place('U1104', 38.6, 25.6, 270)
+    two('C1109', 36.0, 24.0, 'N')                                      # FILT (pin 4, north west), west of the REF
+    two('C1108', 41.95, 23.8, 'W')                                     # VIN (pins 1 to 3)
     two('R1102', 32.6, 24.2, 'N'); two('R1103', 34.2, 24.2, 'S'); two('C1110', 34.2, 21.0, 'S')
     # 3.3 V analog LDO below the ADC
-    two('C1105', 36.3, 37.9, 'N')                                      # ADC VA (pin 2)
+    two('C1105', 35.8, 31.7, 'S')                                      # ADC AVDD (pin 2), 1.7 mm of track
     place('U1005', 39.6, 38.6, 180)
     two('C1023', 34.6, 39.6, 'N')
     two('C1022', 42.6, 38.6, 'N')
@@ -76,7 +78,7 @@ def place_controller(b, FP, CX, CY):
     place('S1201', 47.2, 43.6, 0)
     place('S1202', 37.4, 12.6, 0)
     for k, r in enumerate(['R1401', 'R1402', 'R1403', 'R1404', 'R1405']):
-        two(r, 40.6, 15.8 + 1.6 * k, 'E')              # pad 1 (RP2040 side) east, ribbon side west
+        two(r, 40.6, 15.3 + 1.55 * k, 'E')              # pad 1 (RP2040 side) east, ribbon side west
     # decoupling at the pins
     two('C1202', 45.8, 22.2, 'S')        # pin 1
     two('C1209', 45.6, 31.6, 'N')        # pin 10

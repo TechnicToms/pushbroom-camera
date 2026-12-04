@@ -180,6 +180,31 @@ track([s1, (xs + 0.2, s1[1]), (xs, s1[1] - 0.2), (xs, r6s[1] + 0.65), (xs - 0.65
 # mux test inputs (pins 1 to 6, east side): short straight exits for the same reason
 for num in range(1, 7):
     q = xy('U1101', num); track([q, (q[0] + 0.9, q[1])], 'U1101', num, 0.2)
+# REF6050 output with Kelvin sense: OUT_F (0.4 mm) and OUT_S (0.25 mm) run separately straight down into C1107 pad 1
+# (route_ctrl keeps every other connection off OUT_S), GND_F 45 degrees into C1107 pad 2 with GND_S joining it, which reaches the ground plane through
+# two vias of its own. REFIN of the ADS8860 straight down from the bottom of pad 1.
+os_, of_, gf, gs = (xy('U1104', k) for k in (5, 6, 7, 8))
+c7a, c7b = xy('C1107', 1), xy('C1107', 2)
+yt = c7a[1] - 0.6
+track([os_, (os_[0], yt)], 'U1104', 5, 0.25)
+track([of_, (of_[0], yt)], 'U1104', 6, 0.4)
+y1 = gf[1] + 0.6; d = c7b[0] - 0.3 - gf[0]
+track([gf, (gf[0], y1), (gf[0] + d, y1 + d)], 'U1104', 7, 0.4)       # GND_F 45 degrees into pad 2
+yj = y1 + (gs[0] - gf[0])
+track([gs, (gs[0], yj)], 'U1104', 8, 0.4)                           # GND_S straight down onto that diagonal
+for dy in (-0.6, 0.6): via(c7b[0], c7b[1] + dy, 'C1107', 2, big=False)
+r1 = xy('U1103', 1)
+track([(r1[0] + 0.2, c7a[1] + 0.9), (r1[0] + 0.2, r1[1])], 'U1103', 1, 0.3)
+# REF6050 FILT (pin 4, north west corner) straight west into C1109
+f4, c9 = xy('U1104', 4), xy('C1109', 1)
+track([(f4[0], c9[1]), c9], 'U1104', 4, 0.25)                    # horizontal, starts inside the long pin 4 pad
+# ADC DVDD (pin 10, north east) east to its capacitor C1106, before DIN and the REF capacitor box the pin in
+d10, c6 = xy('U1103', 10), xy('C1106', 1)
+track([d10, (d10[0] + 0.5, d10[1]), (d10[0] + 0.5 + (d10[1] - c6[1]), c6[1]), c6], 'U1103', 10, 0.25)
+# ADC AVDD (pin 2) from C1105 just west of the ADC, under the REFIN pin
+a2, c5 = xy('U1103', 2), xy('C1105', 1)
+xk = a2[0] - 0.38
+track([c5, (xk - (a2[1] - c5[1]), c5[1]), (xk, a2[1]), a2], 'U1103', 2, 0.25)
 pcbnew.SaveBoard(OUT, b)
 print(f'power stage copper: {n} segments', flush=True)
 os._exit(0)

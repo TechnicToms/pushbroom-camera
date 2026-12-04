@@ -119,12 +119,13 @@ How the PIX lines became routable, for the record:
 
 ## Controller board
 
-**The controller is completely routed (2026-12-03).** The full panel rebuild is DRC clean, with 0 unconnected items and schematic parity 0. What DRC still reports is silkscreen and 6 starved thermals on the focal plane board (see above). All 95 controller nets are routed, every track runs at 0, 45 or 90 degrees, and the only sharper joints sit on a pad or via centre.
+**The controller is completely routed (2026-12-03, reference block reworked 2026-12-04).** The full panel rebuild is DRC clean, with 0 unconnected items and schematic parity 0. What DRC still reports is silkscreen and 7 starved thermals on the focal plane board (see above). All 95 controller nets are routed, every track runs at 0, 45 or 90 degrees, and the only sharper joints sit on a pad or via centre.
 
 **Placement (`ctrl_place.py`).** The board shrank from 100 x 62 mm to 90 x 46 mm (33 % less area). Zones from west to east are the ribbon header J1401 with its pulldowns, then the analog chain, then the RP2040 with flash, crystal, USB-C and headers, then the buck and the ESP32-C3. The antenna overhangs the east edge with its keep-out. The three TPS7A49 sit along the north edge, their test points below them. Details that came out of routing:
 
 - **Flash U1202** is turned so SS, SD1 and SD2 face the RP2040 (pins 1 to 3 south). SD0, SCLK and SD3 run around its east end to pins 5 to 7. With the old orientation the two groups had to cross. The flash 100 nF C1213 and the SS resistors R1205 and R1206 moved to its north west corner.
 - **Series resistors face their source.** R1401 to R1405 (RST, A0 to A3) have the RP2040 pad east and the ribbon pad west. They were mounted the other way round, which made every line cross its own ribbon line. R1104, R1301, R1303 and R1304 are turned for the same reason.
+- **Reference and ADC.** The REF6050 is turned so its south row (OUT_S, OUT_F, GND_F, GND_S) ends 0.7 mm above the 47 µF C1107. Before, its GND pins sat between OUT and the capacitor, and the output went 8.3 mm around them (found by the post-layout analysis). C1107 sits directly above REFIN of the ADS8860. VIN and FILT are on the north row, C1108 east and C1109 west of it. The AVDD capacitor C1105 moved from beside the 3.3 V analog LDO to just west of the ADC, 1.7 mm of track from pin 2 instead of 5.8 mm. R1401 to R1405 sit at 1.55 mm pitch to make room above the reference.
 - **Decoupling.** The 3V3 decaps of pins 48 and 49 (C1204, C1205) and the DVDD decap C1211 sit a few mm east of the north pins, so the QSPI lines can pass. Their pins reach the planes through vias under the chip (see below), so the decaps connect through the plane or a short track. C1212 (DVDD, pin 23) is fed over In2.
 
 **Mux channel order.** The schematic labels at the top level mux were reversed so the ribbon channels fan in without crossings. **The firmware reads mux input Sk and gets this ribbon channel:**
@@ -147,6 +148,7 @@ How the PIX lines became routable, for the record:
   - The exposed pad has two thermal vias.
 - **Escape vias near the pins.** RST and A0 to A3 get a staggered via row, so the five lines leave on parallel B.Cu diagonals towards their resistors. SWCLK and SWDIO get two staggered vias below their pins, and DIR, MOT_EN and SP20 a 45 degree via staircase. The other east side pins and the mux test inputs get short straight exit stubs, so no other net's via sits in front of them.
 - **USB-C.** D+ (A6, B6) is joined on B.Cu under the pads, D- (A7, B7) on L1 just below them. The VBUS pads are joined on B.Cu below the resistor row and run to the test point T1201.
+- **Reference.** OUT_F (0.4 mm) and OUT_S (0.25 mm) run separately straight into C1107 pad 1, so the reference senses its output at the capacitor. GND_F goes 45 degrees into pad 2, GND_S joins it, and pad 2 has two vias into In1. REFIN drops straight from pad 1 to pin 1. The router treats OUT_S as foreign copper, so the VREF/2 divider and every other REF_5V connection join the force side. FILT, AVDD (C1105 to pin 2) and DVDD (pin 10 to C1106) are fixed as well, DVDD because the router otherwise boxed the pin in with DIN.
 - **Short fixed runs.** Mux VDD runs to C1101 and C1102, QSPI_SS runs along the west side of the flash to R1206 and R1205, and the flash VCC, C1213 and R1206 share one via into the 3V3 pour.
 
 **Router (`route_ctrl.py`).** It works on a 0.1 mm grid with 8 directions on L1 and L4, 45 degree bends only, and no via in an SMD pad.
@@ -157,15 +159,16 @@ How the PIX lines became routable, for the record:
 - Digital nets pay a small extra cost (0.3 per grid cell) inside the analog zone and analog nets inside the digital zone, so lines only cross the border where they must.
 - After convergence every net is ripped up and rerouted once more against all the others, longest first, and kept if it gets shorter (two rounds).
 - Right angles where a route meets fixed copper are cut to 45 degrees.
+- The nets are taken in a fixed shuffled order (seed 2). Small placement changes can leave one net unrouted with a given order, then trying a few seeds finds a complete one. After the reference rework seeds 1, 3 and 4 left one to three nets open, seed 2 routed all.
 - A full run takes about 10 minutes.
 
 How good the result is. An overnight search compared 16 router variants (zone penalty, via and bend cost, net order, polish rounds). Every variant that routed all 95 nets ended within 0.5 % of the others, and the chosen settings beat the first routing only slightly:
 
-| Measure | First routing | Now |
-| --- | --- | --- |
-| Track length (signals) | 1398 mm | 1394 mm |
-| Signal vias | 188 | 186 |
-| Digital copper in the analog zone, analog copper in the digital zone | 196 mm | 182 mm |
+| Measure | First routing | Polished | With the reference rework |
+| --- | --- | --- | --- |
+| Track length (signals) | 1398 mm | 1394 mm | 1397 mm |
+| Signal vias | 188 | 186 | 185 |
+| Digital copper in the analog zone, analog copper in the digital zone | 196 mm | 182 mm | 184 mm |
 
 The routing is close to what this placement allows. Almost every net is within 10 % of the shortest possible octilinear tree between its pads. The outliers are C_VBUS (1.66, the fixed bridge around the resistor row), SPARE1 (1.38, four vias past the mux test inputs) and the slow-start nets of the TPS7A49 (1.3, short anyway).
 
@@ -175,7 +178,7 @@ The routing is close to what this placement allows. Almost every net is within 1
 - A few long B.Cu runs across the analog zone (rail feeds, B0 to B3). They are electrically fine but could be tidied by hand.
 - The vias under the RP2040 need tented vias (the default at JLCPCB).
 
-**Silkscreen (`silk.py`).** Every visible reference is 0.8 mm high with a 0.15 mm line, the board minimum. Each sits in a spot around its part that is not on a pad, not over a part body or other silkscreen, at least 0.3 mm inside the board edge and outside the pixel array. Horizontal text comes first, vertical where nothing else fits. Where a part's surroundings are full, its reference may sit on the part's own body, visible while placing the parts by hand. The references block each other, so the script tries several hundred processing orders, then pulls each hidden reference to the front of the order, and keeps the order that hides the fewest (ICs and connectors count three times). 185 references are placed. 8 small passives in the LDO and buck blocks found no free spot and are hidden. They stay on the fab layer: C1006, C1008, C1009, C1010, C1014, C1018, C1107, R1201. Mounting holes, mouse bites and the pixel channels have no references. The part outlines of the diodes, JFETs and loads are still printed. Removing them would need silk-free footprint variants in the channel sheet, otherwise KiCad flags every changed footprint as differing from the library.
+**Silkscreen (`silk.py`).** Every visible reference is 0.8 mm high with a 0.15 mm line, the board minimum. Each sits in a spot around its part that is not on a pad, not over a part body or other silkscreen, at least 0.3 mm inside the board edge and outside the pixel array. Horizontal text comes first, vertical where nothing else fits. Where a part's surroundings are full, its reference may sit on the part's own body, visible while placing the parts by hand. The references block each other, so the script tries several hundred processing orders, then pulls each hidden reference to the front of the order, and keeps the order that hides the fewest (ICs and connectors count three times). 188 references are placed. 5 small passives found no free spot and are hidden. They stay on the fab layer: C1008, C1009, C1303, R1104, R1201. Mounting holes, mouse bites and the pixel channels have no references. The part outlines of the diodes, JFETs and loads are still printed. Removing them would need silk-free footprint variants in the channel sheet, otherwise KiCad flags every changed footprint as differing from the library.
 
 Open:
 

@@ -19,6 +19,8 @@ Parasitic capacitances of the routed focal plane board and controller, taken fro
 
 The layout is better than assumed on the sense node and slightly worse on the PIX lines. Both stay well inside the timing and noise budgets.
 
+The main simulations now use these values, sim/pixel_3t.cir the mean board capacitance (0.67 pF) and sim/readout_first_level.cir the largest PIX node (9.1 pF), so their plots and the numbers in CLAUDE.md are post-layout.
+
 ## Method
 
 **Field solver.** A 2D finite-volume electrostatic solver (`analysis/postlayout/fd2d.py`) computes the capacitance per unit length of a cross-section through all four copper layers of the JLC04161H-7628 stackup.
@@ -137,13 +139,13 @@ Track lengths from pad to pad along the copper (`analysis/postlayout/adc_paths.p
 | OPA320 output to R1101 | 4.3 mm, 2 vias | 0.5 pF | driven by the op-amp, in series with 150 Ω |
 | R1101 to AINP | 3.0 mm | 0.3 pF | 1 nF C0G kickback capacitor |
 | C1103 (1 nF) to AINP | 1.4 mm | 0.6 nH | the 59 pF sampling capacitor charges from C1103 |
-| REF6050 output to C1107 (47 µF) | 8.3 mm | 3.6 nH, 20 mΩ | output capacitor of the reference |
-| C1107 to ADS8860 REFIN | 2.8 mm | 1.2 nH, 7 mΩ | reference charge per conversion |
-| C1105 (3V3A decoupling) to AVDD | 5.8 mm | 2.5 nH | |
+| REF6050 output to C1107 (47 µF) | 8.3 mm, now 0.7 mm between the pads | 3.6 nH, 20 mΩ before | output capacitor of the reference |
+| C1107 to ADS8860 REFIN | 2.8 mm, now 1.1 mm between the pads | 1.2 nH, 7 mΩ before | reference charge per conversion |
+| C1105 (3V3A decoupling) to AVDD | 5.8 mm, now 1.9 mm | 2.5 nH before | |
 
 The signal path parasitics are two to three orders below the parts they sit next to, so sim/readout_adc.cir stays as it is and the 3 µs ADC slot keeps its margin.
 
-Two things are worth a look in the KiCad review, neither is a known problem:
+Two things were worth a look, neither a known problem. Both are fixed since (2026-12-04, see docs/pcb-layout.md, Reference and ADC):
 
 - **REF6050 output capacitor.** C1107 sits 8.3 mm of track from the REF6050 output. The reference datasheet asks for the output capacitor close to the OUT pins. 3.6 nH and 20 mΩ are small next to the 47 µF, so it should not matter, but a shorter and wider connection is cheap.
 - **ADC supply decoupling.** The AVDD decoupling capacitor is 5.8 mm of track from the pin. The ADS8860 draws its current in short bursts, a closer capacitor keeps that loop small.

@@ -17,7 +17,7 @@ BEND_COST, VIA_COST = 0.6, 8.0          # vias cost about 8 grid steps: lines hu
 # tuning knobs for experiments (environment), the defaults are the chosen values
 BEND_COST = float(os.environ.get('RC_BEND', BEND_COST)); VIA_COST = float(os.environ.get('RC_VIA', VIA_COST))
 ZONE_PEN = float(os.environ.get('RC_ZONE', 0.3))     # extra cost per cell for a digital net in the analog zone and back
-SEED = int(os.environ.get('RC_SEED', 0))              # 0 = plain order by extent, else a shuffled variant
+SEED = int(os.environ.get('RC_SEED', 2))              # 0 = plain order by extent, else a shuffled variant
 POLISH = int(os.environ.get('RC_POLISH', 2))          # rounds of rip-up and shorter reroute after convergence
 LAY = (pcbnew.B_Cu, pcbnew.F_Cu)
 ALL = {pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu}
@@ -46,12 +46,19 @@ FIRST = ['Net-(D1001-A)', 'Net-(D1001-K)', 'Net-(U1001-SW)', 'Net-(U1001-BST)', 
 # ---------------------------------------------------------------- shapes of all copper on the controller
 PADOF = {}
 shapes = []; items = []
+# Kelvin sense pins: their fixed sense track already joins the force side at the capacitor, nothing else may connect
+# to them, so the pin and its track count as foreign copper for the router
+SENSE = {('U1104', '5')}
+sense_pads = [p for f in b.GetFootprints() for p in f.Pads() if (f.GetReference(), p.GetNumber()) in SENSE]
+def on_sense(t):
+    return any(sp.GetNetname() == t.GetNetname() and (sp.HitTest(t.GetStart()) or sp.HitTest(t.GetEnd())) for sp in sense_pads)
 for f in b.GetFootprints():
     for p in f.Pads():
         bb = p.GetBoundingBox()
         prm = (ToMM(bb.GetLeft()), ToMM(bb.GetTop()), ToMM(bb.GetRight()), ToMM(bb.GetBottom()))
         if not (on_ctrl(prm[0], prm[1]) or on_ctrl(prm[2], prm[3])): continue
         lay = ALL if p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) else {l for l in ALL if p.IsOnLayer(l)}
+        if (f.GetReference(), p.GetNumber()) in SENSE: shapes.append(('rect', '#sense', prm, lay)); continue
         shapes.append(('rect', p.GetNetname(), prm, lay))
         if p.GetNetname(): items.append((p.GetNetname(), 'rect', prm, lay)); PADOF[(p.GetNetname(), prm)] = p
 for t in b.GetTracks():
@@ -61,6 +68,7 @@ for t in b.GetTracks():
         shapes.append(('circle', t.GetNetname(), prm, ALL)); items.append((t.GetNetname(), 'circle', prm, ALL))
     else:
         prm = (ToMM(t.GetStart().x), ToMM(t.GetStart().y), ToMM(t.GetEnd().x), ToMM(t.GetEnd().y), ToMM(t.GetWidth()) / 2)
+        if on_sense(t): shapes.append(('seg', '#sense', prm, {t.GetLayer()})); continue
         shapes.append(('seg', t.GetNetname(), prm, {t.GetLayer()})); items.append((t.GetNetname(), 'seg', prm, {t.GetLayer()}))
 zones = {}
 for z in b.Zones():
