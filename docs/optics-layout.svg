@@ -13,9 +13,9 @@
   <!-- ===================== PANEL A: SIDE VIEW ===================== -->
   <text x="20" y="30" font-size="17" font-weight="bold" fill="#111">A  Side view along the line (cross-scan plane), scale 2 px per mm</text>
 
-  <!-- wedge body -->
-  <polygon points="215,195 560,60 670,60 670,460 560,460 215,325" fill="#f3f3f3" stroke="#222" stroke-width="3"/>
-  <text x="440" y="482" text-anchor="middle" fill="#222">light-tight wedge body on a rail, about 220 deep x 200 tall at the back x 55 mm wide, matte black inside</text>
+  <!-- box body, lens plate in the front wall (docs/mechanics.md) -->
+  <rect x="254" y="66" width="480" height="388" fill="#f3f3f3" stroke="#222" stroke-width="3"/>
+  <text x="254" y="476" fill="#222">light-tight box body, 240 x 194 x 112.5 mm, matte black inside</text>
 
   <!-- ray bundles: axis (gray), to top of line (orange), to bottom of line (blue) -->
   <polygon points="40,227.9 40,292.1 230,292.1 230,227.9" fill="#888" fill-opacity="0.18"/>
@@ -76,8 +76,7 @@
   <!-- focus rail -->
   <line x1="565" y1="448" x2="665" y2="448" stroke="#555" stroke-width="4"/>
   <line x1="575" y1="438" x2="655" y2="438" stroke="#333" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <text x="680" y="446" fill="#333" font-size="12">focus rail,</text>
-  <text x="680" y="460" fill="#333" font-size="12">about 40 mm travel</text>
+  <text x="600" y="492" fill="#333" font-size="12">carriage on a rail, 33 to 207 mm behind the wall</text>
 
   <!-- scan direction out of page -->
   <circle cx="565" cy="200" r="9" fill="#fff" stroke="#111" stroke-width="1.5"/>
@@ -95,8 +94,8 @@
   <line x1="700" y1="97.4" x2="700" y2="422.6" stroke="#333" stroke-width="1" marker-start="url(#arr)" marker-end="url(#arr)"/>
   <line x1="596" y1="97.4" x2="708" y2="97.4" stroke="#333" stroke-width="0.6" stroke-dasharray="3 3"/>
   <line x1="596" y1="422.6" x2="708" y2="422.6" stroke="#333" stroke-width="0.6" stroke-dasharray="3 3"/>
-  <text x="712" y="256" fill="#111">line 162.6 mm</text>
-  <text x="712" y="272" fill="#111">= 128 x 1.27</text>
+  <text x="694" y="122" text-anchor="end" fill="#111">line 162.6 mm</text>
+  <text x="694" y="138" text-anchor="end" fill="#111">= 128 x 1.27</text>
 
   <!-- key numbers -->
   <rect x="820" y="70" width="360" height="390" fill="#fafafa" stroke="#bbb"/>

@@ -1,9 +1,10 @@
-// Lens plate 1: M42 x 1 screw mount for an M42 focusing helicoid (or an M42 lens directly), first light lens.
-// The helicoid's rear M42 x 1 male thread screws into the collar on the front. The collar is slotted, an M3 pinch
-// screw clamps it, which holds the helicoid at any rotation and takes up slack of the printed thread.
+// Lens plate 1: M42 x 1 screw mount for the first light lens. The lens screws directly into the collar on the front
+// and focuses with its own ring, the carriage puts the board at the 45.46 mm flange distance (z = -33.5 in body
+// coordinates). The collar is slotted, an M3 pinch screw clamps it, which holds the lens with its scales on top and
+// takes up slack of the printed thread.
 // Build: mechanical/build.sh, plate standard in lens_plate_std.scad, description in docs/mechanics.md.
 
-PLATE_PART = 1;       // keeps the standard's own preview out of this model
+PART = "plate1";      // keeps the standard's own preview out of this model
 include <lens_plate_std.scad>
 
 M42_D     = 42;       // M42 x 1

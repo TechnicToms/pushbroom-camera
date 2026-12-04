@@ -17,7 +17,7 @@ Design phase. The single pixel and the readout chain are simulated, every part i
 1. Simulate the pixel and the readout chain (done, see `sim/`).
 2. Draw and lay out the focal plane board with all 128 pixels and the snap-off controller board on one panel.
 3. Populate one channel of 16 pixels first, measure leakage, conversion gain and noise, then the other 112.
-4. Lens, wedge-shaped body and turntable.
+4. Lens, camera body and turntable.
 5. Calibration with dark frames and flat fields.
 
 Ideas for later include multispectral rows under filter strips, time delay integration and InGaAs diodes for SWIR. That is far away.

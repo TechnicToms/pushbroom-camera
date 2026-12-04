@@ -57,9 +57,9 @@ module iso_thread(d, p, h, clr = 0, n = 120) {
     linear_extrude(height = h, twist = -360 * h / p, slices = ceil(h / p * 72), convexity = 10) polygon(pts);
 }
 
-// Opened on its own, the file shows the blank plate with the largest opening. A plate file sets PLATE_PART before
+// Opened on its own, the file shows the blank plate with the largest opening. A part file sets PART before
 // including this one, so the preview stays out of its model.
-if (is_undef(PLATE_PART))
+if (is_undef(PART))
     difference() {
         plate_blank();
         translate([0, 0, -TRAP_H - 1]) cylinder(d = MAX_BORE, h = PLATE_T + TRAP_H + 2);

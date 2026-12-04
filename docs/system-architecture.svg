@@ -31,7 +31,7 @@
     <rect x="35" y="375" width="125" height="110" rx="5" fill="#fff" stroke="#7b3fa0"/>
     <text x="97" y="396" font-weight="bold">Image of one line</text><text x="97" y="412">162.6 mm long</text><text x="97" y="428">IFOV 7.06 mrad</text><text x="97" y="444">≈ 250 pA per pixel</text><text x="97" y="460">indoors at f/5.6</text>
     <rect x="35" y="515" width="125" height="90" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="536" font-weight="bold">Body</text><text x="97" y="552">wedge on a rail,</text><text x="97" y="568">focus travel 40 mm,</text><text x="97" y="584">baffles, matte black</text>
+    <text x="97" y="536" font-weight="bold">Body</text><text x="97" y="552">box, lens plates,</text><text x="97" y="568">carriage on a rail,</text><text x="97" y="584">matte black inside</text>
   </g>
   <g stroke="#7b3fa0" stroke-width="2" fill="none">
     <line x1="97" y1="165" x2="97" y2="193" marker-end="url(#ao)"/>
