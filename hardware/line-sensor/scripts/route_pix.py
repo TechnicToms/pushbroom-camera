@@ -66,8 +66,10 @@ SW_PIN = {0: '12', 1: '1', 2: '4', 3: '9'}       # S2, S1, S4, S3
 # where the guard patch of each role connects to its PIX via (template coordinates: point on the route, via)
 GUARD_LINK = {0: ((0, 5.75), (-0.95, 6.35)), 1: ((2.54, 7.4), (1.59, 7.4)), 2: ((5.08, 5.75), (4.13, 6.35)), 3: ((7.62, 7.4), (6.67, 7.4))}
 
-def guard(pts, link, net):
-    """In1 patch under the sense node route, driven by the pixel's own follower output (bootstrapped guard)"""
+GUARD_PAD = 0.3                        # the patch covers the whole cathode pad plus this margin on every side
+def guard(pts, link, net, cathode):
+    """In1 patch under the sense node route and the photodiode cathode pad, driven by the pixel's own follower
+    output (bootstrapped guard). Neighbouring patches stay 0.49 mm apart, the anode pad is not covered."""
     import math
     hw = 0.075 + 0.3                     # half width of the patch: trace half width plus 0.3 mm
     ps = pcbnew.SHAPE_POLY_SET()
@@ -81,6 +83,9 @@ def guard(pts, link, net):
         outline([(x1 + nx, y1 + ny), (x2 + nx, y2 + ny), (x2 - nx, y2 - ny), (x1 - nx, y1 - ny)])
     for (x, y) in pts + [link[1]]:
         outline([(x + hw * math.cos(a * math.pi / 4 + math.pi / 8), y + hw * math.sin(a * math.pi / 4 + math.pi / 8)) for a in range(8)])
+    cb = cathode.GetBoundingBox(); m = GUARD_PAD
+    l, t, r, bt = ToMM(cb.GetLeft()) - m, ToMM(cb.GetTop()) - m, ToMM(cb.GetRight()) + m, ToMM(cb.GetBottom()) + m
+    outline([(l, t), (r, t), (r, bt), (l, bt)])
     ps.Simplify()
     z = pcbnew.ZONE(b); z.SetLayer(pcbnew.In1_Cu); z.SetNet(b.FindNet(net)); z.SetAssignedPriority(2)
     zo = z.Outline()
@@ -120,7 +125,7 @@ for c in CHANNELS:
                 pts[0] = padxy(D, '1'); pts[-1] = padxy(U, SW_PIN[role])
                 gx, gy = padxy(Q, '3')
                 track(pts, sn, 0.15)
-                guard(pts, (P(*GUARD_LINK[role][0]), P(*GUARD_LINK[role][1])), pix)
+                guard(pts, (P(*GUARD_LINK[role][0]), P(*GUARD_LINK[role][1])), pix, pad(D, '1'))
                 # drain to the 5V_PIX plane (In2), source to the load and to a via for the mux line
                 dx, dy = padxy(Q, '1'); sx, sy = padxy(Q, '2')
                 if role in (0, 2):
