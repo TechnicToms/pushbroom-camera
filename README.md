@@ -15,16 +15,23 @@ The point of the project is to design the analog chain myself. No finished camer
 
 Mostly because I want to understand what actually limits an image sensor. Dark current, kTC noise, mux settling, fixed pattern noise. On an integrated sensor all of that is hidden. With a pixel made of parts I can pick I get to probe every node, break things on purpose and measure the consequences. The resolution will be terrible and that is fine.
 
-The line has 128 pixels at 1.27 mm effective pitch, so it is 162.6 mm long and sits behind a 180 mm enlarger lens made for 5x7 film. A 360° panorama on the turntable comes out at about 128 x 891 pixels.
+The line has 128 pixels at 1.27 mm effective pitch, so it is 162.6 mm long and sits behind a 180 mm large format lens, which covers the whole line with room to spare. A 360° panorama on the turntable comes out at about 128 x 891 pixels. First light happens with a cheap M42 standard lens on the two channels in the middle of the line.
 
 ## Status
 
-Design phase. The single pixel and the readout chain are simulated, every part is chosen and the power supply is worked out. Next is the KiCad schematic of the 128-pixel line. The plan is
+The electronics are designed and laid out, the camera body is drawn, nothing is built yet.
 
-1. Simulate the pixel and the readout chain (done, see `sim/`).
-2. Draw and lay out the focal plane board with all 128 pixels and the snap-off controller board on one panel.
-3. Populate one channel of 16 pixels first, measure leakage, conversion gain and noise, then the other 112.
-4. Lens, camera body and turntable.
+- The single pixel and the readout chain are simulated in ngspice, with the capacitances extracted from the routed layout fed back into the simulations.
+- Schematics of the focal plane board (128 pixels in 8 channels) and the controller (RP2040, 16-bit ADC, ESP32 for WiFi) are complete and ERC clean.
+- Both boards are placed and routed on one panel, DRC clean with no open connections. The sense nodes are guarded by a bootstrapped copper patch under trace and photodiode pad. A parts list for the order is in `hardware/line-sensor/order.csv`.
+- The camera body is a box with a swappable lens plate in the front wall and the focal plane on a carriage that moves on a linear guide for focus. Walls, carriage, slit mask and focus knob are OpenSCAD parts for printing, the panels are cut by hand from templates.
+
+The plan from here
+
+1. Fab outputs (Gerbers, drill files, stencil) and the order of boards, parts and printed parts.
+2. Populate one channel of 16 pixels in the middle of the line first, measure leakage, conversion gain and noise, then the other 112.
+3. Firmware for the RP2040 (reset and mux timing in PIO, correlated double sampling, USB and WiFi).
+4. First light with the M42 lens, then the turntable base and the 180 mm lens.
 5. Calibration with dark frames and flat fields.
 
 Ideas for later include multispectral rows under filter strips, time delay integration and InGaAs diodes for SWIR. That is far away.
@@ -36,7 +43,10 @@ Everything is meant to be readable without running any tools.
 - `docs/system-architecture.svg` shows the whole camera and the readout sequence of one line.
 - `docs/optics-layout.svg` shows lens, body, scanning and the staggered photodiode rows.
 - `docs/power-design.md` has every supply rail with its values and the reasons behind them.
-- `docs/schematic-plan.md` and `docs/schematic-hierarchy.svg` describe the schematic sheet by sheet.
+- `docs/schematic-plan.md` and `docs/schematic-hierarchy.svg` describe the schematic sheet by sheet, `docs/schematics/` has the exported sheets.
+- `docs/pcb-layout.md` explains the board layout, `docs/post-layout-analysis.md` the capacitances extracted from it.
+- `docs/ordering.md` and `hardware/line-sensor/order.csv` list the parts to order.
+- `docs/mechanics.md` describes the camera body, focus and lens plates with renders of every part.
 - `sim/README.md` explains the simulations, `sim/plots/` has their results.
 - `CLAUDE.md` keeps the current design decisions in one place.
 
@@ -44,15 +54,16 @@ Everything is meant to be readable without running any tools.
 
 ```
 hardware/pixel-proto/   KiCad project, single reference pixel, simulated in KiCad
-hardware/line-sensor/   focal plane board and controller (in progress)
+hardware/line-sensor/   focal plane board and controller on one panel, routed by scripts
 hardware/lib/           own symbols, footprints, 3D models
+mechanical/             OpenSCAD parts of the camera body, build.sh writes STL, templates and renders
 sim/                    SPICE netlists, models, circuit drawings and result plots
 firmware/               PlatformIO project
 analysis/               Python characterization and reconstruction
 docs/                   design notes, drawings, datasheet links
 ```
 
-Schematics and boards are done in KiCad, simulation in ngspice. All symbols, footprints and 3D models live in `hardware/lib/` and are referenced through `${KIPRJMOD}`, so the projects open cleanly on any machine without touching global libraries. The analysis code uses Python with uv, the firmware is a PlatformIO project.
+Schematics and boards are done in KiCad, simulation in ngspice, mechanics in OpenSCAD. All symbols, footprints and 3D models live in `hardware/lib/` and are referenced through `${KIPRJMOD}`, so the projects open cleanly on any machine without touching global libraries. The analysis code uses Python with uv, the firmware is a PlatformIO project.
 
 ## License
 
