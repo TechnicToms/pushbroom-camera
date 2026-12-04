@@ -61,3 +61,4 @@ sim/**/*.log
 sim/out/
 # post-layout extraction working files
 analysis/postlayout/out/
+!hardware/line-sensor/order.csv

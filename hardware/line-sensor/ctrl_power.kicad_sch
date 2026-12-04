@@ -9036,7 +9036,7 @@
 				)
 			)
 		)
-		(property "Description" "100k 1 %"
+		(property "Description" "100k 0.1 %, with R1005 sets 5.36 V for the REF6050"
 			(at 360.68 64.77 0)
 			(hide yes)
 			(show_name no)
