@@ -62,6 +62,8 @@ sim/out/
 # post-layout extraction working files
 analysis/postlayout/out/
 !hardware/line-sensor/order.csv
+!hardware/line-sensor/order_digikey.csv
+!hardware/line-sensor/order_lcsc.csv
 
 # Generated print files of the mechanics (mechanical/build.sh)
 mechanical/print/

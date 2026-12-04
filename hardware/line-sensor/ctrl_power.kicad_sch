@@ -6047,7 +6047,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "352k"
+		(property "Value" "35.2k"
 			(at 362.966 52.832 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6079,7 +6079,7 @@
 				)
 			)
 		)
-		(property "Description" "352k 0.1 %, sets 5.36 V for the REF6050"
+		(property "Description" "35.2k 0.1 %, with R1006 sets 5.36 V for the REF6050"
 			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9004,7 +9004,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 362.966 66.802 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9036,7 +9036,7 @@
 				)
 			)
 		)
-		(property "Description" "100k 0.1 %, with R1005 sets 5.36 V for the REF6050"
+		(property "Description" "10k 0.1 %, with R1005 sets 5.36 V for the REF6050"
 			(at 360.68 64.77 0)
 			(hide yes)
 			(show_name no)

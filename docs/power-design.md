@@ -39,18 +39,18 @@ Six TPS7A49 in total, one part number for every adjustable linear rail.
 Notes on the choices.
 
 - 10V5_SW instead of raw 12 V. The ADG1212 allows 5 to 16.5 V (25 V absolute) and the MUX36S16 needs 10 to 36 V. A regulated 10.5 V keeps both within range even if the lab supply is set too high, and it is quieter than a filtered raw input. 10.5 V sits 5 % above the MUX36S16 minimum, the TPS7A49 tolerance (−0.8 % to +2.3 %) keeps it between 10.42 and 10.75 V. The ADG1212 specs are given at 12 V, the off capacitance and leakage at 10.5 V should be similar, to be confirmed on the first channel. Both parts keep VIH = 2.0 V, so the RP2040 drives them directly.
-- 5V3_REF. The REF6050 input window is 5.3 to 5.5 V (6 V absolute, datasheet SBOS708C). R1 = 352k and R2 = 100k, both 0.1 %, give 5.36 V nominal and 5.32 to 5.48 V over the TPS7A49 reference tolerance, inside the window at both ends. With a 1 % R2 the rail could leave the window, so R2 must be 0.1 % as well.
+- 5V3_REF. The REF6050 input window is 5.3 to 5.5 V (6 V absolute, datasheet SBOS708C). R1 = 35.2k and R2 = 10k, both 0.1 %, give 5.36 V nominal and 5.32 to 5.48 V over the TPS7A49 reference tolerance, inside the window at both ends. With a 1 % R2 the rail could leave the window, so R2 must be 0.1 % as well. The divider was 352k and 100k first, with the same ratio. A 352k 0.1 % part was not stocked anywhere (December 2026), 35.2k is, and the 10k is the same part as R1102 and R1103. The divider current rises from 12 µA to 118 µA, which the regulator does not mind. C_FF stays 10 nF, its zero moves from 45 Hz to 450 Hz, so the feed-forward lowers the reference noise only above that. That does not matter here, the REF6050 rejects its input noise.
 - 5V_A on the controller stays at 5.0 V and not 5.3 V, so the OPA320 output cannot exceed the ADS8860 input limit of VREF + 0.1 V.
 - VRST needs no special supply. Its noise is frozen into the sense node when the switches open and appears in both CDS samples.
 
 ## TPS7A49 values
 
-V_OUT = V_FB × (1 + R1 / R2), V_FB = 1.185 V, R2 at most 237 kΩ. R2 = 100 kΩ gives 11.8 µA divider current.
+V_OUT = V_FB × (1 + R1 / R2), V_FB = 1.185 V, R2 at most 237 kΩ. R2 = 100 kΩ gives 11.8 µA divider current, the 10 kΩ of 5V3_REF 118 µA.
 
 | Output | R1 | R2 | Nominal |
 | --- | --- | --- | --- |
 | 5V_PIX, 5V_A | 324 kΩ | 100 kΩ | 5.024 V |
-| 5V3_REF | 352 kΩ 0.1 % | 100 kΩ 0.1 % | 5.356 V |
+| 5V3_REF | 35.2 kΩ 0.1 % | 10 kΩ 0.1 % | 5.356 V |
 | 10V5_SW | 787 kΩ | 100 kΩ | 10.51 V |
 
 Per regulator. C_IN 10 µF and C_OUT 10 µF ceramic (X7R, ESR below 200 mΩ, rated so the DC bias derating still leaves at least 2.2 µF). C_NR/SS = 10 nF (lowest noise, soft-start t_SS = 1.4 ms/nF × 10 nF = 14 ms). C_FF = 10 nF from OUT to FB. PowerPAD to the ground plane. Worst-case dissipation is 5V_A on the focal board, (11.6 − 5.0) V × 15 mA ≈ 0.1 W, about 6 °C rise with 63 °C/W.
