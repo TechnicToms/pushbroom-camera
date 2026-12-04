@@ -1,7 +1,7 @@
 # Silkscreen references: 0.8 mm text (0.15 mm line), each placed in the nearest free spot around its part.
 # Free means not on a pad, not over a part body (fab outline) or other silkscreen, at least 0.3 mm inside the board
 # edge and outside the pixel array (no white ink near the photodiodes). Horizontal text first, vertical if needed.
-# Mounting holes get no reference. A reference without any free spot is hidden and listed; it stays on the fab layer.
+# Mounting holes and mouse bites get no reference. A reference without any free spot is hidden and listed; it stays on the fab layer.
 import pcbnew, sys, os, math
 from pcbnew import FromMM as MM, ToMM
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +12,7 @@ H, TH, PAD_CLR, SILK_CLR, EDGE = 0.8, 0.15, 0.1, 0.1, 0.3
 
 boards = [(FX, FY, FX + FW, FY + FH), (CX, CY, CX + CW, CY + CHt)]
 # pixel array: the photodiode rows plus the 16.4 mm deep cells on either side, across the whole line
-diodes = [f for f in b.GetFootprints() if f.GetReference().startswith('D') and not f.Reference().IsVisible()
+diodes = [f for f in b.GetFootprints() if f.GetReference().startswith('D') and ('/CH' in f.GetSheetname() or f.GetSheetname().startswith('CH'))
           and FY < ToMM(f.GetPosition().y) < FY + FH]
 xs = [ToMM(f.GetPosition().x) for f in diodes]
 EXCL = (min(xs) - 2.0, YA - 17.5, max(xs) + 2.0, YB + 17.5) if xs else None
@@ -61,17 +61,14 @@ def in_excl(r):
     return EXCL is not None and r[0] < EXCL[2] and EXCL[0] < r[2] and r[1] < EXCL[3] and EXCL[1] < r[3]
 
 todo = []
-for f in b.GetFootprints():
-    ref = f.Reference()
-    if f.GetReference().startswith('H'): ref.SetVisible(False); continue
-    if not ref.IsVisible(): continue
-    todo.append(f)
-# small parts first: they have the least room around them
+for f in b.GetFootprints():                                    # same rule as layout.py: pixel channel parts hidden
+    ref = f.Reference(); ch = '/CH' in f.GetSheetname() or f.GetSheetname().startswith('CH')
+    if ch or f.GetReference().startswith('H') or f.IsBoardOnly(): ref.SetVisible(False); continue      # holes, mouse bites
+    ref.SetVisible(True); todo.append(f)
 def crt(f):
     side = pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd
     try: return rect(f.GetCourtyard(side).BBox())
     except Exception: return rect(f.GetBoundingBox(False, False))
-todo.sort(key=lambda f: (lambda c: (c[2] - c[0]) * (c[3] - c[1]))(crt(f)))
 
 hidden = []; vertical = 0; onbody = []
 def bodyrect(f):
@@ -93,6 +90,8 @@ def own_silk_hit(f, rr):
             if ins[0] <= rr[0] and rr[2] <= ins[2] and ins[1] <= rr[1] and rr[3] <= ins[3]: continue
         if o[0] < rr[2] and rr[0] < o[2] and o[1] < rr[3] and rr[1] < o[3]: return True
     return False
+# every free spot of every reference against the fixed obstacles, best first
+cand = {}; tsize = {}
 for f in todo:
     ref = f.Reference(); silk = pcbnew.B_SilkS if f.IsFlipped() else pcbnew.F_SilkS
     ref.SetLayer(silk); ref.SetTextSize(pcbnew.VECTOR2I(MM(H), MM(H))); ref.SetTextThickness(MM(TH))
@@ -101,47 +100,81 @@ for f in todo:
     tw = ToMM(ref.GetBoundingBox().GetWidth()) - 0.1          # glyph width; the height is the cap height plus line
     th = H + TH
     l, t, r, bt = crt(f); cx, cy = (l + r) / 2, (t + bt) / 2
-    best = None
+    cs = {}
     for ang in (0, 90):
         w, h = (tw, th) if ang == 0 else (th, tw)
         for k in range(22):
             gap = -0.3 + 0.15 * k
-            if best and gap > best[0]: break
             for m in range(9):
                 sx = (m - 4) * 0.3
-                cands = [(cx + sx * w, t - gap - h / 2), (cx + sx * w, bt + gap + h / 2),
-                         (l - gap - w / 2, cy + sx * h), (r + gap + w / 2, cy + sx * h)]
+                pts = [(cx + sx * w, t - gap - h / 2), (cx + sx * w, bt + gap + h / 2),
+                       (l - gap - w / 2, cy + sx * h), (r + gap + w / 2, cy + sx * h)]
                 if m == 4:                                     # the four corners, once per gap
-                    cands += [(l - gap - w / 2, t - gap - h / 2), (r + gap + w / 2, t - gap - h / 2),
-                              (l - gap - w / 2, bt + gap + h / 2), (r + gap + w / 2, bt + gap + h / 2)]
-                for px, py in cands:
+                    pts += [(l - gap - w / 2, t - gap - h / 2), (r + gap + w / 2, t - gap - h / 2),
+                            (l - gap - w / 2, bt + gap + h / 2), (r + gap + w / 2, bt + gap + h / 2)]
+                for px, py in pts:
                     rr = (px - w / 2, py - h / 2, px + w / 2, py + h / 2)
-                    if not inside_board(rr) or in_excl(rr) or hits(silk, rr): continue
-                    d = max(gap, 0.0) + 0.25 * abs(sx) + (0.5 if ang else 0.0)
-                    if best is None or d < best[0]: best = (d, ang, px, py, rr)
-    if best is None:                                           # last resort: on the part's own body
-        br = bodyrect(f)                                       # (visible while placing the parts by hand)
-        if br:
-            bx, by = (br[0] + br[2]) / 2, (br[1] + br[3]) / 2
-            for ang in (0, 90):
-                w, h = (tw, th) if ang == 0 else (th, tw)
-                nx, ny = int((br[2] - br[0] - w) / 0.1), int((br[3] - br[1] - h) / 0.1)
-                for i in range(max(nx, -1) + 1):
-                    for j in range(max(ny, -1) + 1):
-                        px, py = br[0] + w / 2 + 0.1 * i, br[1] + h / 2 + 0.1 * j
-                        rr = (px - w / 2, py - h / 2, px + w / 2, py + h / 2)
-                        d = math.hypot(px - bx, py - by) + (0.5 if ang else 0.0)
-                        if best and d >= best[0]: continue
-                        if pads_hit(f, rr) or not inside_board(rr) or own_silk_hit(f, rr): continue
-                        best = (d, ang, px, py, rr)
-            if best: onbody.append(f.GetReference())
-    if best is None:
-        ref.SetVisible(False); hidden.append(f.GetReference()); continue
-    _, ang, px, py, rr = best
+                    key = (ang, round(px, 2), round(py, 2))
+                    if key in cs or not inside_board(rr) or in_excl(rr) or hits(silk, rr): continue
+                    cs[key] = (max(gap, 0.0) + 0.25 * abs(sx) + (0.5 if ang else 0.0), ang, px, py, rr, False)
+    lst = sorted(cs.values(), key=lambda c: c[0])
+    br = bodyrect(f)                                           # last resort: on the part's own body
+    if br:                                                     # (visible while placing the parts by hand)
+        bx, by = (br[0] + br[2]) / 2, (br[1] + br[3]) / 2; body = []
+        for ang in (0, 90):
+            w, h = (tw, th) if ang == 0 else (th, tw)
+            nx, ny = int((br[2] - br[0] - w) / 0.1), int((br[3] - br[1] - h) / 0.1)
+            for i in range(max(nx, -1) + 1):
+                for j in range(max(ny, -1) + 1):
+                    px, py = br[0] + w / 2 + 0.1 * i, br[1] + h / 2 + 0.1 * j
+                    rr = (px - w / 2, py - h / 2, px + w / 2, py + h / 2)
+                    if pads_hit(f, rr) or not inside_board(rr) or own_silk_hit(f, rr): continue
+                    body.append((100 + math.hypot(px - bx, py - by) + (0.5 if ang else 0.0), ang, px, py, rr, True))
+        lst += sorted(body, key=lambda c: c[0])[:40]
+    cand[f.GetReference()] = (silk, lst[:400])
+
+# the references block each other, so the order matters: many orders are tried and the one that hides the fewest
+# (ICs, connectors and other big parts count three times) wins, then the shorter total distance
+import random
+FP = {f.GetReference(): f for f in todo}
+IMPORTANT = ('U', 'J', 'Y', 'S', 'L', 'F', 'D', 'T')
+def trial(order):
+    placed = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}; pick = {}; cost = 0.0
+    for r in order:
+        silk, lst = cand[r]; g = 0.15
+        for c in lst:
+            rr = c[4]
+            if any(o[0] < rr[2] + g and rr[0] - g < o[2] and o[1] < rr[3] + g and rr[1] - g < o[3] for o in placed[silk]): continue
+            placed[silk].append(rr); pick[r] = c; cost += c[0]; break
+        else:
+            cost += 1000 * (3 if r[0] in IMPORTANT else 1)
+    return cost, pick
+base = sorted(FP, key=lambda r: ((lambda c: (c[2] - c[0]) * (c[3] - c[1]))(crt(FP[r])), r))
+best = trial(base) + (base,); rnd = random.Random(1)
+for _ in range(int(os.environ.get('SILK_TRIALS', 300))):
+    o = sorted(base, key=lambda r: base.index(r) * rnd.uniform(0.3, 1.7) + (0 if cand[r][1] else 1e9) + len(cand[r][1]) * rnd.uniform(0, 0.5))
+    t = trial(o)
+    if t[0] < best[0]: best = t + (o,)
+# then local improvement: a hidden reference moves to the front of the order (it gets its spot first); the change
+# is kept if the total gets better, until no hidden reference can be brought back this way
+order = best[2] if len(best) > 2 else base
+improved = True
+while improved:
+    improved = False
+    for r in [r for r in order if r not in best[1]]:
+        o = [r] + [x for x in order if x != r]
+        t = trial(o)
+        if t[0] < best[0]: best = (t[0], t[1], o); order = o; improved = True
+pick = best[1]
+for r in base:
+    ref = FP[r].Reference()
+    if r not in pick: ref.SetVisible(False); hidden.append(r); continue
+    _, ang, px, py, rr, onb = pick[r]
     ref.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
     ref.SetPosition(pcbnew.VECTOR2I(MM(px), MM(py)))
     if ang: vertical += 1
-    g = 0.15; add(silk, (rr[0] - g, rr[1] - g, rr[2] + g, rr[3] + g))
+    if onb: onbody.append(r)
+hidden.sort(); onbody.sort()
 pcbnew.SaveBoard(OUT, b)
 print(f'silkscreen: {len(todo) - len(hidden)} references placed ({vertical} vertical, on the part body: {onbody}), hidden for lack of room: {hidden}', flush=True)
 os._exit(0)

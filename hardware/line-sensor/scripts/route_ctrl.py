@@ -14,6 +14,11 @@ OUT = sys.argv[1]
 ONLY = set(sys.argv[2:])                     # optional: route only these nets (debugging)
 G, CLR = 0.1, 0.15
 BEND_COST, VIA_COST = 0.6, 8.0          # vias cost about 8 grid steps: lines hug each other instead of hopping
+# tuning knobs for experiments (environment), the defaults are the chosen values
+BEND_COST = float(os.environ.get('RC_BEND', BEND_COST)); VIA_COST = float(os.environ.get('RC_VIA', VIA_COST))
+ZONE_PEN = float(os.environ.get('RC_ZONE', 0.3))     # extra cost per cell for a digital net in the analog zone and back
+SEED = int(os.environ.get('RC_SEED', 0))              # 0 = plain order by extent, else a shuffled variant
+POLISH = int(os.environ.get('RC_POLISH', 2))          # rounds of rip-up and shorter reroute after convergence
 LAY = (pcbnew.B_Cu, pcbnew.F_Cu)
 ALL = {pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu}
 b = pcbnew.LoadBoard(OUT)
@@ -562,9 +567,17 @@ def win_of(groups, m):
     return max(i1, 1), max(j1, 1), min(i2, NX - 2), min(j2, NY - 2)
 FULL = (1, 1, NX - 2, NY - 2)
 routes = {}
-def pf_route(net, pf):
+AX = gi(CX + 44.6, CY)[0]                  # analog zone: west of the C_3V3 pour edge
+zone_of = {}
+for net in PHASE_B:
+    xs_ = [((it[2][0] + it[2][2]) / 2 if it[1] == 'rect' else it[2][0]) for g in isl0[net] for it in g if it[1] in ('rect',)]
+    zone_of[net] = 'A' if xs_ and sum(1 for x in xs_ if x < CX + 44.6) * 2 > len(xs_) else 'D'
+zpen = {'A': np.zeros((NX, NY), np.float32), 'D': np.zeros((NX, NY), np.float32)}
+zpen['A'][AX:, :] = ZONE_PEN; zpen['D'][:AX, :] = ZONE_PEN
+def pf_route(net, pf, use_hist=True):
     hT, hV = hard_for(net)
-    eT = [histT[l] + pf * occT[l] for l in (0, 1)]; eV = histV + pf * occV
+    zp = zpen[zone_of.get(net, 'D')]
+    eT = [(histT[l] if use_hist else 0.0) + pf * occT[l] + zp for l in (0, 1)]; eV = (histV if use_hist else 0.0) + pf * occV
     isl = isl0[net]; out = []
     if net in ZONE_NETS:
         zg = zmask[net] & ~hV
@@ -610,6 +623,9 @@ def unmark(net):
 def remark(net):
     for path, ev_ in routes.get(net, []): stamp(*path_geom(path, ev_, net), +1)
 PB = sorted(PHASE_B, key=lambda n: extent(isl0[n]) if isl0[n] else 0)
+if SEED:
+    import random; rnd = random.Random(SEED)
+    PB = sorted(PB, key=lambda n: (extent(isl0[n]) if isl0[n] else 0) * rnd.uniform(0.6, 1.4))
 hard_fail = set(); need = set(PB); pf = 0.6
 for it in range(40):
     for net in PB:
@@ -634,6 +650,23 @@ for it in range(40):
             else: histT[l][i, j] += 0.6
     need = set(conf) | hard_fail
     pf = min(pf * 1.35, 200.0)
+# polish: with every net settled, each one in turn (longest first) is ripped up and rerouted against the others
+# without history costs; the new route is kept only if it is collision free and shorter
+def plen(r): return sum(len(p) + VIA_COST * sum(1 for a, c in zip(p, p[1:]) if a[2] != c[2]) for p, _ in r)
+if not conf and not hard_fail:
+    for rnd_ in range(POLISH):
+        better = 0
+        for net in sorted(PB, key=lambda n: -plen(routes.get(n, []))):
+            old = routes.get(net, [])
+            if not old: continue
+            unmark(net); r = pf_route(net, 1e5, use_hist=False)
+            if r is not None and plen(r) < plen(old) - 0.5:
+                routes[net] = r; remark(net)
+                if conflicts(net): unmark(net); routes[net] = old; remark(net)
+                else: better += 1
+            else: remark(net)
+        print(f'polish round {rnd_ + 1}: {better} nets shorter', flush=True)
+        if not better: break
 # whatever still collides is dropped, worst first, and reported
 while True:
     conf = {n: len(c) for n in PB if (c := conflicts(n))}
