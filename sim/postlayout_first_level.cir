@@ -4,8 +4,8 @@
 * Plots with                     uv run analysis/postlayout/plots.py
 * Circuit drawing                sim/readout_chain.svg (left half, same circuit as sim/readout_first_level.cir)
 *
-* sim/readout_first_level.cir gives every follower output (PIX node) only the
-* mux input capacitance, 2.4 pF. On the board each PIX node also carries its
+* Before layout sim/readout_first_level.cir gave every follower output (PIX node)
+* only the mux input capacitance, 2.4 pF, it now adds the largest extracted value. On the board each PIX node also carries its
 * line to the mux (L1 for row A, L4 for row B), the guard patch under its sense
 * trace on In1 and the pads. docs/post-layout-analysis.md extracts that per
 * pixel. The sense node is an ideal source here, as in the original netlist, so

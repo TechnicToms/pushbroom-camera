@@ -286,7 +286,7 @@ def plot_readout_first_level():
     ax2.set_xlabel("time after the mux switches (µs)")
     ax2.set_ylabel("distance from final value (V)")
     ax2.set_title("Settling to 1/2 LSB", fontsize=10, color=INK, loc="left")
-    ax2.text(0.97, 0.03, "falling is slower, the JFET nearly turns off\nand the 220k load discharges about 17 pF",
+    ax2.text(0.97, 0.03, "falling is slower, the JFET nearly turns off\nand the 220k load discharges about 26 pF",
              transform=ax2.transAxes, fontsize=8.5, color=INK2, ha="right")
     save(fig, "readout_first_level.svg")
 
@@ -385,7 +385,7 @@ def plot_readout_timing():
     ax.set_xlabel("time (µs)")
     fig.text(0.06, 0.03, f"One address step {per_k * 1e6:.0f} µs, one scan of 128 pixels {scan * 1e3:.2f} ms, "
             f"reset plus signal scan {2 * scan * 1e3:.2f} ms per line.\nThe line time with the turntable is about 45 ms, "
-            "so the readout uses under 4 % of it. The 220k load can stay, the current sink is not needed for speed.",
+            f"so the readout uses {2 * scan / 45e-3 * 100:.1f} % of it. The 220k load can stay, the current sink is not needed for speed.",
              fontsize=9, color=INK)
     save(fig, "readout_timing.svg")
 

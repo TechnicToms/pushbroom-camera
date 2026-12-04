@@ -4,7 +4,7 @@ Values for the schematic of the focal plane board and the controller board. On t
 
 ## Why the pixels need a quiet, stiff rail
 
-The SST4117 drain sits on the supply, and its gate-drain capacitance (about 1.5 pF) couples that supply onto the 4.3 pF sense node by 1.5 / 4.3 ≈ 35 %, about 32 % at the output. CDS only removes what stays constant between the two samples 18.8 ms apart. It passes 50 Hz at about 38 % and 100 Hz at about 75 %.
+The SST4117 drain sits on the supply, and its gate-drain capacitance (about 1.5 pF) couples that supply onto the 3.9 pF sense node by 1.5 / 3.9 ≈ 38 %, about 35 % at the output. CDS only removes what stays constant between the two samples 18.8 ms apart. It passes 50 Hz at about 38 % and 100 Hz at about 75 %.
 
 - Noise. A lab supply with about 1 mV rms would give about 320 µV at the output, more than the pixel shot noise (180 µV). The TPS7A49 at 5 V has 21 µV rms (10 Hz to 100 kHz, C_NR = C_FF = 10 nF) and 72 dB PSRR at 120 Hz, which gives about 7 µV at the output.
 - Stiffness. Each JFET drain current follows its pixel signal (I_D = V_out / 220k). Under uniform light all 128 pixels together change by about 0.6 mA during an exposure. Any series resistance in the drain rail turns that into a scene-dependent offset on every pixel. A 10 Ω filter resistor would give 6 mV on the rail and 2 mV at the outputs, so the 5V_PIX rail gets no series resistor or ferrite, and it runs as a plane or wide pour along the whole line. A 0.2 mm trace over 175 mm would already add about 0.4 Ω (about 40 µV at the outputs). The 10 µA current-sink load would remove this effect entirely, since the drain current would no longer depend on the signal.

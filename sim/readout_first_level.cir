@@ -18,15 +18,17 @@
 .param tbbm  = 50n      ; break-before-make gap of the MUX36S16 (30 to 54 ns)
 .param ccab  = 30p      ; ribbon cable plus traces per channel
 .param rser  = 75       ; series resistor at the channel buffer output
+.param cpix  = 9.09p    ; PIX line, guard patch and pads of the routed layout, largest of the 128
+*                         (4.6 to 9.1 pF, docs/post-layout-analysis.md), 0 before layout
 
 V5  vdd5 0 5
 
-* 16 pixels: sense node source, SST4117 follower, 220k load, mux input cap
+* 16 pixels: sense node source, SST4117 follower, 220k load, mux input cap plus layout
 .subckt PIXEL out vdd params: vsn=3.47
 Vsn sn 0 {vsn}
 J1 vdd sn out JSST4117
 RL out 0 220k
-Cs out 0 2.4p
+Cs out 0 {2.4p + cpix}
 .ends
 X01 p01 vdd5 PIXEL vsn=3.47
 X02 p02 vdd5 PIXEL vsn=-0.45

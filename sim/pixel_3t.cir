@@ -13,14 +13,15 @@
 .param vrst  = 3.5      ; reset level, sets the photodiode reverse bias
 .param iph   = 250p     ; photocurrent, 250 pA = indoor scene at f/5.6
 .param idark = 2p       ; photodiode plus JFET gate leakage
-.param cbrd  = 1p       ; pads, traces, guard ring
+.param cbrd  = 0.67p    ; pads, traces, guard ring, effective value of the routed layout (0.58 to 0.75 pF,
+*                         docs/post-layout-analysis.md), 1 pF was the estimate before layout
 * reset switch ADG1212, one channel (see reset_compare.cir for the sources)
 .param qinj  = 0.3p     ; charge injected into the sense node when it opens
 .param coff  = 1.2p     ; off capacitance of the switch pin on the sense node
 .param ileak = 20p      ; off leakage, typ at 25 C (max 100 pA)
 .param rload = 220k     ; follower source load, 100k forward-biases the gate
 *                         of a low-IDSS (30 uA) part right after reset
-.param cload = 10p      ; mux input plus trace
+.param cload = 10p      ; mux input 2.4 pF plus PIX line 4.6 to 9.1 pF of the routed layout
 .param tper  = 20m      ; frame period
 .param trst  = 1m       ; reset pulse width
 

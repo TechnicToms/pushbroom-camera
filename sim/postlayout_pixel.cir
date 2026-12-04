@@ -4,8 +4,8 @@
 * Plots with                     python3 sim/plot_sim.py postlayout_pixel
 * Circuit drawing                sim/pixel_3t.svg (same circuit as sim/pixel_3t.cir)
 *
-* sim/pixel_3t.cir assumes 1 pF of board capacitance (pads, traces, guard) on
-* the sense node. docs/post-layout-analysis.md extracts it for all 128 pixels
+* Before layout sim/pixel_3t.cir assumed 1 pF of board capacitance (pads, traces,
+* guard) on the sense node, it now uses the mean of 0.67 pF. docs/post-layout-analysis.md extracts it for all 128 pixels
 * from the routed copper. The guard follows the sense node with the follower
 * gain (0.92), so only C_total - 0.92 x C_guard acts on the sense node. That
 * effective value is between 0.581 pF (short sense traces, 10.5 mm) and

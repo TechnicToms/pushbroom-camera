@@ -64,7 +64,7 @@ ngspice -b sim/readout_first_level.cir
 ngspice -b sim/readout_adc.cir
 ```
 
-Part A (`readout_first_level.cir`) steps a MUX36S16 through 16 pixels whose follower outputs alternate between 4.0 V and 0.5 V and records the OPA4323 channel buffer output. Part B (`readout_adc.cir`) switches the top-level MUX36S16 between 0.45 V and 4.0 V into the OPA320 driver, the 150 Ω and 1 nF kickback filter and the ADS8860 sampling capacitor, and measures the held sample for slot lengths from 1.5 to 8 µs. The op-amps are behavioural models in `models/readout.lib` (gain-bandwidth, slew rate, input capacitance, second pole, rails), not vendor models. Results, first level 3.1 µs rising and 13.0 µs falling to 1/2 LSB, ADC slot 3 µs, 1.78 ms readout per line with 1.5x margin.
+Part A (`readout_first_level.cir`) steps a MUX36S16 through 16 pixels whose follower outputs alternate between 4.0 V and 0.5 V and records the OPA4323 channel buffer output. Part B (`readout_adc.cir`) switches the top-level MUX36S16 between 0.45 V and 4.0 V into the OPA320 driver, the 150 Ω and 1 nF kickback filter and the ADS8860 sampling capacitor, and measures the held sample for slot lengths from 1.5 to 8 µs. The op-amps are behavioural models in `models/readout.lib` (gain-bandwidth, slew rate, input capacitance, second pole, rails), not vendor models. Results with the largest PIX node capacitance of the routed layout, first level 4.6 µs rising and 17.5 µs falling to 1/2 LSB, ADC slot 3 µs, 1.99 ms readout per line with 1.5x margin (3.1 µs, 13.0 µs and 1.78 ms before layout).
 
 ## Result plots
 
@@ -89,7 +89,7 @@ uv run sim/plot_sim.py --run           same with uv, it installs matplotlib and 
 
 ## Simulating in KiCad
 
-The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms, matching `pixel_3t.cir`.
+The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms. The schematic keeps the 1 pF board estimate from before layout, `pixel_3t.cir` now uses the 0.67 pF of the routed board and gives 1.19 V.
 
 Sources (VDD5, VDD12, VRST1, VRC1, I1, I2) and CBRD only exist for the simulation and are excluded from the board.
 
@@ -130,7 +130,7 @@ Before each run, predict the result by hand with dV = I t / C, then compare.
 
 ## Post-layout runs
 
-Two netlists repeat earlier simulations with capacitances extracted from the routed board, see `docs/post-layout-analysis.md`.
+`pixel_3t.cir` and `readout_first_level.cir` use the capacitances extracted from the routed board (`docs/post-layout-analysis.md`). Two more netlists sweep them against the values assumed before layout.
 
 ```
 ngspice -b sim/postlayout_pixel.cir          # pixel with the board capacitance of the layout, conversion gain table
