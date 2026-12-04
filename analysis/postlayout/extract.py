@@ -5,7 +5,7 @@
 # Per-pixel capacitance extraction from cross-sections sampled along the copper (see fd2d.py for the solver).
 #   python extract.py sense   -> sense.json   (sense node: C to own guard, ground, other sense nodes, PIX, signals)
 #   python extract.py pix     -> pix.json     (PIX node: L1/L4 line, guard zone, pads; sense node at 0.92 V)
-import sys, json, math, time, collections
+import os, sys, json, math, time, collections
 import numpy as np
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
@@ -140,6 +140,8 @@ results = {}
 t0 = time.time()
 targets = sense if MODE == 'sense' else [pix_of[s] for s in sense]
 if len(sys.argv) > 2: targets = targets[:int(sys.argv[2])]
+if os.environ.get('ONLY'):                     # ONLY=CH6/PIX1,CH1/PIX2 extracts just these nets
+    targets = [t for t in targets if any(t.endswith(o) for o in os.environ['ONLY'].split(','))]
 for ti, tnet in enumerate(targets):
     own_sense = tnet if MODE == 'sense' else [s for s in sense if pix_of[s] == tnet][0]
     own_pix = pix_of[own_sense]

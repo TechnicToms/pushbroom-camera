@@ -37,12 +37,12 @@ def plot_sense_nodes():
     fig.subplots_adjust(left=0.06, right=0.97, top=0.8, bottom=0.12, wspace=0.25)
     ps.title(fig, "Sense node board capacitance from the routed layout",
              "128 pixels, cross-section field solver along every sense trace and pad. Effective value C_total - 0.92 x C_guard "
-             "(the guard follows the node).")
+             "(the guard follows the node). Guard under the trace and the whole cathode pad.")
     long_ = ln > 14
     for m, col, lab in ((long_, ps.CATEGORICAL[1], "17.2 mm sense trace"), (~long_, ps.CATEGORICAL[0], "10.5 or 11.8 mm sense trace")):
         ax1.scatter(x[m] - x.min(), ceff[m], s=14, color=col, label=lab, zorder=3)
     ax1.axhline(1.0, color=ps.INK2, lw=0.9, ls="--")
-    ax1.text(0.5, 1.01, "assumed in sim/pixel_3t.cir, 1.0 pF", fontsize=8.5, color=ps.INK2, va="bottom")
+    ax1.text(0.5, 1.01, "assumed before layout, 1.0 pF", fontsize=8.5, color=ps.INK2, va="bottom")
     ax1.set_ylim(0, 1.1)
     ax1.set_xlabel("position along the line (mm)")
     ax1.set_ylabel("effective board capacitance (pF)")
@@ -56,7 +56,7 @@ def plot_sense_nodes():
         ax2.plot([c], [g], "o", color=col, zorder=3)
         ax2.annotate(f"{lab}\n{c:.2f} pF, {g:.1f} nV/e-", xy=(c, g), xytext=(8, -18) if lab == "min" else (6, 4),
                      textcoords="offset points", fontsize=8.5)
-    ax2.set_xlim(0.5, 1.15); ax2.set_ylim(34, 38.6)
+    ax2.set_xlim(0.3, 1.15); ax2.set_ylim(34, 41)
     ax2.set_xlabel("effective board capacitance (pF)")
     ax2.set_ylabel("conversion gain at the follower output (nV/e-)")
     ax2.set_title("sim/postlayout_pixel.cir, 250 pA", fontsize=10, color=ps.INK, loc="left")

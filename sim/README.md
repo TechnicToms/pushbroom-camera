@@ -89,7 +89,7 @@ uv run sim/plot_sim.py --run           same with uv, it installs matplotlib and 
 
 ## Simulating in KiCad
 
-The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms. The schematic keeps the 1 pF board estimate from before layout, `pixel_3t.cir` now uses the 0.67 pF of the routed board and gives 1.19 V.
+The same pixel is drawn in `hardware/pixel-proto/pixel-proto.kicad_sch` and simulated with KiCad's built-in ngspice. The simulator setup (transient 5u / 41m, traces of `/sn`, `/out` and the reset pulse) is stored in `pixel-proto.wbk`. Open the schematic, then Inspect, Simulator, and press Run. At 250 pA the output should drop by about 1.10 V between 21.1 ms and 39.9 ms. The schematic keeps the 1 pF board estimate from before layout, `pixel_3t.cir` now uses the 0.45 pF of the routed board and gives 1.26 V.
 
 Sources (VDD5, VDD12, VRST1, VRC1, I1, I2) and CBRD only exist for the simulation and are excluded from the board.
 

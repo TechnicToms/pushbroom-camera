@@ -1,17 +1,17 @@
 # Post-layout analysis
 
-Parasitic capacitances of the routed focal plane board and controller, taken from the committed layout (commit 491af43), and the simulations re-run with them. The extraction tools are in `analysis/postlayout/`, the per-pixel tables in `docs/post-layout/`.
+Parasitic capacitances of the routed focal plane board and controller, taken from the committed layout (commit 491af43), and the simulations re-run with them. Updated 2026-12-04 after the guard was extended under the whole photodiode cathode pad: sense nodes extracted again for all 128 pixels, PIX lines checked on four nets. The extraction tools are in `analysis/postlayout/`, the per-pixel tables in `docs/post-layout/`.
 
 ## Summary
 
 | Quantity | Before layout (simulation assumption) | From the layout |
 | --- | --- | --- |
-| Board capacitance on the sense node, effective | 1.0 pF | 0.58 to 0.75 pF, mean 0.67 pF |
-| Sense node capacitance in total (C_eff in the pixel sim) | 4.27 pF | 3.86 to 4.02 pF |
-| Conversion gain at the follower output | 34.4 nV/e- | 36.5 to 38.1 nV/e-, mean 37.2 nV/e- |
-| Output swing at 250 pA in 18.8 ms | 1.01 V | 1.07 to 1.12 V |
-| Pixel to pixel gain spread from the layout | none | 4.2 % peak to peak, two classes |
-| Crosstalk between neighbouring sense nodes | not modelled | at most 0.9 fF, 0.02 % of the node |
+| Board capacitance on the sense node, effective | 1.0 pF | 0.36 to 0.53 pF, mean 0.45 pF (0.58 to 0.75 pF before the full cathode guard) |
+| Sense node capacitance in total (C_eff in the pixel sim) | 4.27 pF | 3.64 to 3.81 pF |
+| Conversion gain at the follower output | 34.4 nV/e- | 38.5 to 40.3 nV/e-, mean 39.4 nV/e- |
+| Output swing at 250 pA in 18.8 ms | 1.01 V | 1.13 to 1.18 V |
+| Pixel to pixel gain spread from the layout | none | 4.5 % peak to peak, two classes |
+| Crosstalk between neighbouring sense nodes | not modelled | at most 1.1 fF, 0.03 % of the node |
 | PIX node capacitance on the board | 0 (only the 2.4 pF mux input) | 4.6 to 9.1 pF, mean 6.6 pF, plus the mux input |
 | First mux level settling to 1/2 LSB, falling / rising | 13.0 µs / 3.1 µs | 17.5 µs / 4.6 µs for the largest PIX node |
 | Readout time per line (reset plus signal scan, 1.5x margin) | 1.78 ms | 1.99 ms, 4.4 % of the 45 ms line time |
@@ -19,7 +19,7 @@ Parasitic capacitances of the routed focal plane board and controller, taken fro
 
 The layout is better than assumed on the sense node and slightly worse on the PIX lines. Both stay well inside the timing and noise budgets.
 
-The main simulations now use these values, sim/pixel_3t.cir the mean board capacitance (0.67 pF) and sim/readout_first_level.cir the largest PIX node (9.1 pF), so their plots and the numbers in CLAUDE.md are post-layout.
+The main simulations now use these values, sim/pixel_3t.cir the mean board capacitance (0.45 pF) and sim/readout_first_level.cir the largest PIX node (9.1 pF), so their plots and the numbers in CLAUDE.md are post-layout.
 
 ## Method
 
@@ -45,26 +45,27 @@ The grid is 10 µm across and 5 µm vertically near the copper. For a 0.15 mm tr
 
 ## Sense nodes
 
-Each sense node is the photodiode cathode pad, the JFET gate pad, the ADG1212 switch pin and a 0.15 mm L1 trace between them. The guard patch on In1 is 0.75 mm wide and runs under the trace.
+Each sense node is the photodiode cathode pad, the JFET gate pad, the ADG1212 switch pin and a 0.15 mm L1 trace between them. The guard patch on In1 is 0.75 mm wide and runs under the trace. Since 2026-12-04 it also covers the whole cathode pad plus 0.3 mm on every side. The tables below are for that layout unless they say otherwise.
 
 | | min | mean | max |
 | --- | --- | --- | --- |
 | trace length | 10.5 mm | 14.2 mm | 17.2 mm |
-| C_total (all copper of the node to everything) | 1.60 pF | 1.93 pF | 2.20 pF |
-| C to the own guard | 1.08 pF | 1.37 pF | 1.60 pF |
-| C to ground and supplies | 0.51 pF | 0.57 pF | 0.62 pF |
-| C to other PIX lines | 4 fF | 14 fF | 27 fF |
+| C_total (all copper of the node to everything) | 1.58 pF | 1.91 pF | 2.19 pF |
+| C to the own guard | 1.30 pF | 1.59 pF | 1.82 pF |
+| C to ground and supplies | 0.27 pF | 0.33 pF | 0.39 pF |
+| C to other PIX lines | 7 fF | 17 fF | 28 fF |
 | C to signal lines (RST) | 0 | 6 fF | 18 fF |
 | C to other sense nodes | 0 | 1 fF | 1 fF |
-| **effective board capacitance** | **0.58 pF** | **0.67 pF** | **0.75 pF** |
+| **effective board capacitance** | **0.36 pF** | **0.45 pF** | **0.53 pF** |
+| effective, guard under the trace only (first routing) | 0.58 pF | 0.67 pF | 0.75 pF |
 
 ![sense nodes](../sim/plots/postlayout_sense_nodes.svg)
 
-**Compared with the estimate in pcb-layout.md.** pcb-layout.md expected 0.06 to 0.1 pF to remain with the guard. That estimate counted only the trace and only its parallel plate part over the guard. The pads and the fringe field past the 0.75 mm guard, which are not bootstrapped, make up the 0.58 to 0.75 pF found here.
+**Compared with the estimate in pcb-layout.md.** pcb-layout.md expected 0.06 to 0.1 pF to remain with the guard. That estimate counted only the trace and only its parallel plate part over the guard. The pads and the fringe field past the 0.75 mm guard, which are not bootstrapped, made up the 0.58 to 0.75 pF found on the first routing.
 
-**Two classes.** The cell routing gives two trace lengths. Pixel positions 1, 4, 5, 8, 9, 12, 13 and 16 have 17.2 mm traces and 0.73 to 0.75 pF. Positions 2, 3, 6, 7, 10, 11, 14 and 15 have 10.5 or 11.8 mm and 0.58 to 0.61 pF. Inside a class the 8 channels agree to ±0.01 pF, because every channel is routed the same way.
+**Two classes.** The cell routing gives two trace lengths. Pixel positions 1, 4, 5, 8, 9, 12, 13 and 16 have 17.2 mm traces and 0.51 to 0.53 pF. Positions 2, 3, 6, 7, 10, 11, 14 and 15 have 10.5 or 11.8 mm and 0.36 to 0.39 pF. Inside a class the 8 channels agree to ±0.01 pF, because every channel is routed the same way.
 
-**Where the remaining capacitance sits.** For a long pixel (D101) and a short one (D102):
+**Where the remaining capacitance sat on the first routing.** For a long pixel (D101) and a short one (D102), guard under the trace only:
 
 | Part of the node | to the guard | to ground | the ground part costs |
 | --- | --- | --- | --- |
@@ -73,28 +74,31 @@ Each sense node is the photodiode cathode pad, the JFET gate pad, the ADG1212 sw
 | JFET gate pad | 0.25 / 0.27 pF | 0.07 / 0.04 pF | |
 | ADG1212 switch pin | 0.08 / 0.09 pF | 0.04 / 0.04 pF | |
 
-The cathode pad is the largest single part of what is left, 0.29 pF in every pixel. A guard patch that covers the whole cathode pad would remove most of it (0.29 pF x 0.92) and lift the gain by about 7 %. Widening the guard under the trace from 0.75 to about 1.0 mm would take part of the trace fringe and shrink the difference between the two classes. Neither is necessary, see below.
+The cathode pad was the largest single part, 0.29 pF to ground in every pixel. The guard now covers the whole pad, and the effective board capacitance fell by 0.22 pF in every pixel (0.215 to 0.228 pF), a little less than the 0.27 pF estimated, because part of the pad field now ends on the guard edge. What is left is mostly the trace fringe, so the two classes remain. Widening the guard under the trace from 0.75 to about 1.0 mm would take part of that fringe and shrink the difference between the classes. It is not necessary, see below.
 
 **Effect on the pixel (sim/postlayout_pixel.cir).** The netlist is the pixel of sim/pixel_3t.cir with the board capacitance swept, 250 pA, CDS samples at 21.1 ms and 39.9 ms.
 
 | Board capacitance | C_eff | dV_out | follower gain | conversion gain |
 | --- | --- | --- | --- | --- |
 | 1.0 pF (old assumption) | 4.27 pF | 1.008 V | 0.917 | 34.4 nV/e- |
-| 0.581 pF (shortest trace) | 3.86 pF | 1.117 V | 0.916 | 38.1 nV/e- |
-| 0.667 pF (mean) | 3.94 pF | 1.092 V | 0.916 | 37.2 nV/e- |
-| 0.750 pF (longest trace) | 4.02 pF | 1.070 V | 0.916 | 36.5 nV/e- |
+| 0.364 pF (shortest trace) | 3.64 pF | 1.182 V | 0.915 | 40.3 nV/e- |
+| 0.450 pF (mean) | 3.73 pF | 1.155 V | 0.916 | 39.4 nV/e- |
+| 0.533 pF (longest trace) | 3.81 pF | 1.130 V | 0.916 | 38.5 nV/e- |
+| 0.667 pF (mean, first routing) | 3.94 pF | 1.092 V | 0.916 | 37.2 nV/e- |
 
-The signal is 8 % larger than planned on average. Full well in volts is unchanged (the photodiode clamps at the same voltage), so full well in electrons drops by the same 8 %. The two classes differ by 4.2 % in gain. That is a fixed pattern with a period of 4 pixels, removed by the per-pixel flat field calibration that the plan already has. The smaller fixed capacitance dilutes the junction nonlinearity a little less. Scaled from the comparison in CLAUDE.md (2 % sensitivity change from 50 to 500 pA with the 1.2 pF switch capacitance, 8 % without it), the 0.33 pF less raises it from about 2 % to about 2.5 %, also removed by the calibration.
+The signal is 15 % larger than planned on average (6 % more than with the first routing). Full well in volts is unchanged (the photodiode clamps at the same voltage), so full well in electrons drops by the same 15 %, to about 77 000 e- for 3.3 V at the sense node. The two classes differ by 4.5 % in gain. That is a fixed pattern with a period of 4 pixels, removed by the per-pixel flat field calibration that the plan already has. The smaller fixed capacitance dilutes the junction nonlinearity a little less. sim/pixel_3t.cir with 0.45 pF gives 2.8 % sensitivity change from 50 to 500 pA (1.8 % with the old 1 pF), also removed by the calibration.
 
 **Crosstalk and feedthrough.**
 
-- The largest coupling between two sense nodes is 0.9 fF (D807 and D808). Against about 4 pF that is 0.02 % of the neighbour's signal, about 0.7 mV for a full 3 V swing. Optical crosstalk through the lens is far larger.
+- The largest coupling between two sense nodes is 1.1 fF (D807 and D808). Against about 3.7 pF that is 0.03 % of the neighbour's signal, about 0.9 mV for a full 3 V swing. Optical crosstalk through the lens is far larger.
 - The reset line RST couples at most 5 fF into a sense node. When the switches open, RST falls by its logic swing and pulls the node down by 5 fF x 3.3 V / 4 pF, about 4 mV. That adds to the switch charge injection (0.3 pC, about 75 mV) as a per-pixel offset that CDS removes.
 - One unconnected pin of an ADG1212 (U601 pin 10, NC) sits 12.6 fF from the D604 sense node. It floats and carries no signal, so it only adds a little capacitance.
 
 ## PIX lines
 
 Each PIX node is the JFET source, the 220k load, a short L1 stub in the cell, a via, the line on L4 to the mux input in the mux band, and the guard patch on In1 under the pixel's own sense trace. Row A and row B lines both run on L4 for most of their length.
+
+The table and plots below are from the first routing. After the guard was extended under the cathode pad, four PIX nets were extracted again (CH1 PIX1 and PIX2, CH6 PIX1, CH8 PIX1). They changed by -0.07 to +0.13 pF, inside the accuracy of the method. The largest stays at 9.04 pF, so the 9.1 pF case in sim/readout_first_level.cir and the settling numbers still hold.
 
 | | min | mean | max |
 | --- | --- | --- | --- |

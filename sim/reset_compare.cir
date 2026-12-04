@@ -28,7 +28,7 @@
 .param vrst  = 3.5
 .param iph   = 250p
 .param idark = 2p       ; photodiode plus JFET gate
-.param cbrd  = 0.67p    ; board capacitance of the routed layout, effective
+.param cbrd  = 0.45p    ; board capacitance of the routed layout, effective
 .param rload = 220k
 .param cload = 10p
 .param tper  = 20m
