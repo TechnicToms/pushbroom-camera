@@ -11,7 +11,7 @@ mkdir -p print $R
 # view <png name> <camera> <file> [options]. The options go before -o, --render takes an optional argument
 view() { $O --backend=manifold "${@:4}" -o $R/$1.png --imgsize=1400,1100 --camera=$2 --viewall --autocenter \
              --colorscheme=Tomorrow $3 > /dev/null 2>&1; }
-for f in plate*.scad front_wall.scad; do
+for f in plate*.scad front_wall.scad carriage.scad slit_mask.scad; do
     n=${f%.scad}
     $O --backend=manifold --export-format binstl -o print/$n.stl $f 2>&1 | grep -E "Status|ERROR|WARNING" || true
     view ${n}_front 0,0,0,55,0,25,0 $f --render
@@ -22,4 +22,14 @@ done
 view assembly_back 0,0,0,70,0,140,0 assembly.scad
 view assembly_front 0,0,0,70,0,-35,0 assembly.scad -D PANELS=false
 view assembly_far 0,0,0,70,0,140,0 assembly.scad -D FOCUS_Z=-186
-echo "assembly: $R/assembly_back.png, assembly_front.png, assembly_far.png"
+view assembly_carriage 0,0,0,65,0,30,0 assembly.scad -D FRONT=false -D PANELS=false
+echo "assembly: $R/assembly_back.png, assembly_front.png, assembly_far.png, assembly_carriage.png"
+# collision check of the moving carriage group against the fixed parts: focus stop, M42 at infinity,
+# 180 mm lens at 2 m, end of the guide (FOCUS_RANGE[1])
+for F in -30 -33.5 -186 -196.3; do
+    if $O --backend=manifold -D F=$F -o print/check.stl check.scad 2>&1 | grep -q "empty"; then
+        echo "check F=$F: no collision"
+    else
+        echo "check F=$F: COLLISION, see print/check.stl"
+    fi
+done

@@ -17,7 +17,7 @@ RAIL_CB    = [9.5, 5.5];  // counterbore of the M5 rail screw in the front face 
 
 BASE_X     = [-16, 16];   // base block in the bottom, two M4 inserts for the turntable base
 BASE_H     = 14;
-BASE_Z     = 24;          // depth behind the front face, stays clear of the board (z = -33.5 at the closest)
+BASE_Z     = 20;          // depth behind the front face, stays clear of the slit mask vanes at M42 infinity
 
 SKIRT_O    = PANEL_T + PANEL_CLR;           // inset of the skirt outer face
 Z_SKIRT    = -FW_T - SKIRT_L / 2;           // height of the panel screws
