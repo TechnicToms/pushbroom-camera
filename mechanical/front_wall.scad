@@ -15,22 +15,8 @@ RAIL_PAD   = 5;       // wall thickened under the rail end, the extrusion end fa
 RAIL_SEAT  = 3;       // U-shaped seat around the extrusion end, stops it from turning
 RAIL_CB    = [9.5, 5.5];  // counterbore of the M5 rail screw in the front face (under the plate edge)
 
-BASE_X     = [-16, 16];   // base block in the bottom, two M4 inserts for the turntable base
-BASE_H     = 14;
-BASE_Z     = 20;          // depth behind the front face, stays clear of the slit mask vanes at M42 infinity
+BASE_Z     = 20;          // base block depth behind the front face, stays clear of the slit mask vanes at M42 infinity
 
-SKIRT_O    = PANEL_T + PANEL_CLR;           // inset of the skirt outer face
-Z_SKIRT    = -FW_T - SKIRT_L / 2;           // height of the panel screws
-// panel screw positions, [edge, position along the edge]. Edges: 0 top, 1 bottom, 2 right (+x), 3 left (-x)
-PANEL_SCREWS = [[0, -30], [0, 25], [1, -30], [1, 25], [2, -60], [2, 0], [2, 60], [3, -55], [3, 55]];
-
-// local frame on the skirt outer face of an edge, local +z points into the body
-module on_edge(e, s, z) {
-    if (e == 0) translate([s, BODY_Y[1] - SKIRT_O, z]) rotate([90, 0, 0]) children();
-    if (e == 1) translate([s, BODY_Y[0] + SKIRT_O, z]) rotate([-90, 0, 0]) children();
-    if (e == 2) translate([BODY_X[1] - SKIRT_O, s, z]) rotate([0, -90, 0]) children();
-    if (e == 3) translate([BODY_X[0] + SKIRT_O, s, z]) rotate([0, 90, 0]) children();
-}
 
 module trap_ring(c, w) {
     difference() {
@@ -45,9 +31,7 @@ module front_wall() {
     difference() {
         union() {
             translate([0, 0, -FW_T]) linear_extrude(FW_T) body_outline();
-            translate([0, 0, -FW_T - SKIRT_L]) linear_extrude(SKIRT_L + 0.01)
-                difference() { body_outline(SKIRT_O); body_outline(SKIRT_O + SKIRT_W); }
-            for (p = PANEL_SCREWS) on_edge(p[0], p[1], Z_SKIRT) cylinder(d = 9, h = INS_M3[1] + 0.5);
+            skirt(-FW_T - SKIRT_L, -FW_T);
             for (sx = [-1, 1], sy = [-1, 1])
                 translate([sx * HOLE_PITCH / 2, sy * HOLE_PITCH / 2, -FW_T - PLATE_BOSS[1]])
                     cylinder(d = PLATE_BOSS[0], h = PLATE_BOSS[1] + 0.01);
@@ -73,7 +57,7 @@ module front_wall() {
         translate([RAIL_C[0], RAIL_C[1], z_rail - 1]) cylinder(d = 5.5, h = FW_T + RAIL_PAD + 2);
         translate([RAIL_C[0], RAIL_C[1], -RAIL_CB[1]]) cylinder(d = RAIL_CB[0], h = RAIL_CB[1] + 1);
         // panel inserts, radial from the outside
-        for (p = PANEL_SCREWS) on_edge(p[0], p[1], Z_SKIRT) translate([0, 0, -1]) cylinder(d = INS_M3[0], h = INS_M3[1] + 1);
+        skirt_holes(-FW_T - SKIRT_L, -FW_T);
         // base inserts, from the bottom
         for (x = [BASE_X[0] + 6, BASE_X[1] - 6])
             translate([x, BODY_Y[0] + SKIRT_O - 1, -(FW_T + BASE_Z) / 2]) rotate([-90, 0, 0])

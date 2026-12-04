@@ -76,7 +76,7 @@
   <!-- focus rail -->
   <line x1="565" y1="448" x2="665" y2="448" stroke="#555" stroke-width="4"/>
   <line x1="575" y1="438" x2="655" y2="438" stroke="#333" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <text x="600" y="492" fill="#333" font-size="12">carriage on a rail, 30 to 196 mm behind the wall</text>
+  <text x="600" y="492" fill="#333" font-size="12">carriage on a rail, 30 to 192 mm behind the wall</text>
 
   <!-- scan direction out of page -->
   <circle cx="565" cy="200" r="9" fill="#fff" stroke="#111" stroke-width="1.5"/>

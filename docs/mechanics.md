@@ -4,9 +4,11 @@ Camera body, lens plates and focus. The parts are parametric OpenSCAD files in `
 
 ![assembly from behind](mechanics/assembly_back.png)
 
-The assembly view (`mechanical/assembly.scad`, render only) shows the front wall, plate 1 with a dummy Helios, rail, guide, lead screw, carriage, slit mask and the focal plane board at infinity focus of the M42 lens. The bottom and left panels are drawn as a ghost. The board carries boxes for its tall parts (J1 with wires and J2 with the ribbon plug on the back, C1 on the front).
+![assembly from the rear](mechanics/assembly_rear.png)
 
-`mechanical/check.scad` intersects the fixed parts (front wall, extrusion, guide, lead screw, panels, a stand-in for the back wall) with the moving group (carriage, mask, board, block, nut). `build.sh` runs it at the focus stop (z = -30), at M42 infinity (-33.5), at the 180 mm lens focused to 2 m (-186) and at the end of the guide (-196.3), and reports a collision with its location in `mechanical/print/check.stl`. All four are clear. Past the stop it finds the board hitting the wall skirt (-12) and the mask vanes hitting the base block (-25), so it does see collisions.
+The assembly view (`mechanical/assembly.scad`, render only) shows every part drawn so far with the stock parts and a dummy Helios, the focal plane board at infinity focus of the M42 lens. The bottom and left panels are drawn as a ghost. The board carries boxes for its tall parts (J1 with wires and J2 with the ribbon plug on the back, C1 on the front), the controller a box for its ribbon plug.
+
+`mechanical/check.scad` intersects the fixed parts (front and back wall, extrusion, guide, lead screw with bearing, washer, collars and knob, panels) with the moving group (carriage, mask, board, block, nut). `build.sh` runs it 0.05 mm short of the front stop (z = -30), at M42 infinity (-33.5), at the 180 mm lens focused to 2 m (-186) and 0.05 mm short of the rear stop (-192), and reports a collision with its location in `mechanical/print/check.stl`. All four are clear. At the stops themselves the nut touches the collars, and 0.5 mm past either stop the check reports the overlap, so it does see collisions.
 
 ## Focus concept
 
@@ -26,7 +28,7 @@ The carriage has to cover both lenses.
 | 180 mm Copal 1, infinity | about 168 mm | flange focal distance about 172 mm (check the data sheet of the lens bought), plate 4 mm |
 | 180 mm Copal 1, 2 m | about 186 mm | extension f² / (u - f) = 17.8 mm |
 
-So the focal plane travels from z = -33.5 to about -186 mm, 152.5 mm in total. The guide allows -11.7 to -196.3 mm, a front stop of the focus drive at -30 keeps the board behind the skirt of the front wall.
+So the focal plane travels from z = -33.5 to about -186 mm, 152.5 mm in total. Two collars on the lead screw stop the carriage at -30 (the board stays behind the skirt of the front wall) and -192 (the block stays 4 mm short of the end of the guide, running off it would spill its balls). The guide alone would allow -11.7 to -196.3 mm.
 
 ## Body
 
@@ -40,7 +42,8 @@ Coordinates, used in every part file. The origin lies on the optical axis in the
 | Board position | pixel line on the optical axis, channel 1 at the top, board x from -19.9 to +41.8 (the pixel line sits 10.9 mm off the board centre), y from -91 to +91 |
 | Rail | 2020 aluminium extrusion along z on the -x side at mid height (centre x = -48), fixed with one M5 screw into its tapped end in front and back wall |
 | Guide | MGN12 linear guide, 230 mm, on the +x face of the extrusion from z = -12 to -242, MGN12H block 23 mm behind the focal plane |
-| Focus drive | Tr8x2 lead screw (2 mm per turn) parallel to the guide at x = -32, y = -28, flange nut on the carriage, knob on the back wall |
+| Focus drive | Tr8x2 lead screw (2 mm per turn) parallel to the guide at x = -32, y = -28, flange nut on the carriage, 608 bearing and knob in the back wall, stops at z = -30 and -192 |
+| Controller | outside on the back wall, ribbon and 12 V wires through a hooded slot |
 | Shell | flat panels, 3 mm, sliding over a 12 mm skirt on the front and back wall, M3 screws into heat-set inserts |
 
 Why the rail sits where it does.
@@ -93,7 +96,7 @@ The M42 lens covers only the centre of the line. Its image circle of about 43 mm
 - Plate seat on the outer face, 58 mm opening with a 0.6 mm chamfer, light trap groove 2.0 x 2.5 mm, four M3 heat-set inserts on the 72 mm square in bosses that give 7 mm of hole depth.
 - Rail seat on the back face at x = -48. The extrusion end sits on a pad (end face at z = -11) between two side walls that stop it from turning, held by one M5 x 20 cap screw from the front in a counterbore (head below the surface, beside the plate).
 - Skirt behind the wall, inset by the panel thickness, with nine radial M3 heat-set inserts for the panels (two top, two bottom, three on the right, two on the left beside the rail).
-- Base block in the bottom with two M4 heat-set inserts (20 mm apart, 13 mm behind the face), 20 mm deep so the slit mask vanes clear it at M42 infinity for the turntable base. The entrance pupil lies in front of the wall (roughly z = +15 for the Copal lens and +35 for the Helios, to be measured), so the base reaches forward under the lens and needs a hard point close to the front.
+- Base block in the bottom with two M4 heat-set inserts (20 mm apart, 13 mm behind the face) for the turntable base, only 20 mm deep so the slit mask vanes clear it at M42 infinity. The entrance pupil lies in front of the wall (roughly z = +15 for the Copal lens and +35 for the Helios, to be measured), so the base reaches forward under the lens and needs a hard point close to the front.
 - TOP engraved on the outer face.
 
 ## Carriage
@@ -106,7 +109,7 @@ The M42 lens covers only the centre of the line. Its image circle of about 43 mm
 - Plate behind the board, 3 mm thick, 3 mm behind the board back (the only back-side parts are J1 and J2). Four standoff bosses on the board holes with M3 heat-set inserts, the board is screwed on from the front.
 - Windows open to the board edge for J1 (the 12 V wires leave backwards) and J2 (ribbon plug).
 - Ribs behind the plate, a spine along the narrow edge, a second rib along y at x = +21 and cross ribs at y = ±26 and ±70. The ribs stop 15 mm either side of the centre, so a hex key reaches the front block screws from the +x side.
-- Flange on the block face (6 mm, four M3 x 6 screws with the heads sunk 3.2 mm into the flange, 3.2 mm of thread in the block, whose threads are only about 3.5 mm deep), two gussets to the plate.
+- Flange on the block face (6 mm, four M3 x 6 screws with the heads sunk 3.2 mm into the flange, 3.2 mm of thread in the block, whose threads are only about 3.5 mm deep), two gussets to the plate. Below the block the flange only reaches down to the nut tab over the tab's own depth, so the front stop collar passes beside it.
 - Tab for the Tr8 flange nut (10.5 mm body hole, four M3 inserts on the 16 mm circle, nut flange on the back face).
 
 At mid height the flange holds the board at its centre. A board end 70 mm from the flange deflects about 0.07 mm under its own weight when the camera points up or down, so the line stays flat to well within the depth of focus.
@@ -125,6 +128,32 @@ The lens throws a full 2D image onto the focal plane, the board uses only one li
 
 Fixed baffles between wall and board would block the carriage at the M42 position, so stray light control rides on the carriage. A black solder mask on the focal plane board would help further.
 
+## Back wall
+
+![back wall inside](mechanics/back_wall_front.png)
+![back wall outside](mechanics/back_wall_back.png)
+
+`mechanical/back_wall.scad`, 112.5 x 194 mm, 6 mm thick plus a 12 mm skirt towards the front, black PA12 (MJF).
+
+- Skirt with nine M3 inserts for the panels, the same pattern as the front wall.
+- Rail seat on the inner face, the extrusion end sits on the wall between two side walls and is held by an M5 x 12 cap screw from the outside (head on the outer face).
+- Bearing pocket for the 608 from the outside (22.1 mm press fit, 7 mm deep), a 2 mm boss inside and a 17 mm lip, so the washer behind it touches only the inner ring.
+- Base block with two M4 inserts at the bottom, a second hard point for the turntable base or a rear foot.
+- Controller on two standoffs with M3 inserts at its holes H5 and H6, two pegs under the other corners, 5 mm off the wall. The ribbon header is at the top, the ESP32 antenna edge flush with the +x side of the body, so the antenna sees no metal (the extrusion and the lead screw are on the other side). The SMA connector sticks out 10 mm past the side.
+- Slot of 38 x 4 mm above the controller for the ribbon and the 12 V wires of J1, which sits right in front of it on the board back. A hood on the outside, open at the bottom, makes outside light turn a corner on black walls before it reaches the slot. If dark frames show a leak, line the hood with flock or foam. Inside the cables hang in a service loop behind the carriage, which moves rarely (once per lens and focus).
+- Focus dial around the knob, 50 ticks of 0.04 mm, long ticks every 0.2 mm, labels every quarter turn, readings growing clockwise seen from behind. Engraved "2 mm / turn" and "PUSHBROOM 128 px".
+
+## Focus drive
+
+![knob](mechanics/knob_back.png)
+
+The Tr8x2 lead screw turns in the 608 bearing in the back wall and drives the brass flange nut on the carriage. It is held axially by the knob outside (hub ring on the inner ring of the bearing, M3 grub screw in a nut trap) and by a washer and a shaft collar inside. That collar is also the rear stop, the nut runs into it at z = -192. A second collar in front of the nut is the front stop. To set it, move the carriage until the focal plane sits 30 mm behind the wall face (the board front 30.85 mm), then clamp the collar against the front end of the nut, at z = -56.5. The single start thread with 2 mm lead is self-locking, so the carriage stays where it is set.
+
+- Seen from behind, turning the knob clockwise moves the carriage back, away from the lens (focus closer, or a longer lens).
+- One tick is 0.04 mm. The depth of focus is ±2.8 mm with the 180 mm lens at f/5.6 and about ±1 mm with the Helios at f/2, so a quarter turn is already fine enough for focusing.
+- From stop to stop is 81 turns. Count turns from the front stop and note them per lens, for example the Helios at infinity is 1.75 turns (3.5 mm) from the stop.
+- `knob.scad`, 40 mm, knurled, with a pointer on the rim that reads the dial on the wall and an arrow on its face.
+
 ## Parts to buy (mechanics so far)
 
 | Part | Qty | Note |
@@ -132,22 +161,25 @@ Fixed baffles between wall and board would block the carriage at the M42 positio
 | M42 lens, Helios 44-2 or similar | 1 | M42 x 1, check the aperture blades are dry, A/M switch to M |
 | 2020 aluminium extrusion | 1 | 233 mm (z = -11 to -244), both ends tapped M5 (most shops cut and tap) |
 | MGN12 linear guide, 230 mm, with one MGN12H block | 1 | rail cut to length, keep the block on the rail or the balls fall out |
-| Tr8x2 lead screw (single start, 2 mm lead) with brass flange nut | 1 | 250 mm, cut to length with the back wall |
+| Tr8x2 lead screw (single start, 2 mm lead) with brass flange nut | 1 | 250 mm, cut to 221 mm (z = -45 to -266) |
+| 608ZZ ball bearing (8 x 22 x 7) | 1 | lead screw in the back wall |
+| 8 mm shaft collar with set screw (16 mm outer diameter, 8 mm long) | 2 | front and rear stop |
+| M8 washer, 16 mm outer diameter, 1.5 mm | 1 | between rear collar and bearing inner ring |
+| M3 x 6 grub screw and M3 nut | 1 | knob |
 | M3 T-nuts for 2020, M3 x 8 screws | 9 | guide on the extrusion, 25 mm hole pitch, count the holes of the rail bought |
-| M5 x 20 cap screw | 2 | rail into front and back wall |
-| M3 heat-set inserts, 5.7 mm long, for a 4.0 mm hole | 21 | front wall: plate (4) and panels (9), carriage: board (4) and nut (4), more for the back wall |
-| M4 heat-set inserts, for a 5.6 mm hole | 2 | base block |
-| M3 x 10 screws | 15 | plate (4), panels (9), mask through the board (2) |
+| M5 x 20 cap screw | 1 | rail into the front wall |
+| M5 x 12 cap screw | 1 | rail into the back wall |
+| M3 heat-set inserts, 5.7 mm long, for a 4.0 mm hole | 32 | front wall: plate (4) and panels (9), carriage: board (4) and nut (4), back wall: panels (9) and controller (2) |
+| M4 heat-set inserts, for a 5.6 mm hole | 4 | base blocks of both walls |
+| M3 x 10 screws | 24 | plate (4), panels (18), mask through the board (2) |
 | M3 x 6 screws | 4 | block, longer ones hit the bottom of its threads |
-| M3 x 8 screws | 6 | board wide-side holes (2), lead screw nut (4) |
+| M3 x 8 screws | 8 | board wide-side holes (2), lead screw nut (4), controller (2) |
 | M3 x 12 screw and M3 nut | 1 | plate 1 pinch screw |
 
 Some MJF services also press in heat-set inserts on order.
 
 ## Next parts
 
-1. Focus drive. Bearing and knob for the lead screw in the back wall, a front stop at z = -30, a scale or a dial on the knob (2 mm per turn).
-2. Back wall with the rail seat, the lead screw bearing and cable pass-throughs with a light trap (ribbon, 12 V).
-3. Panels, cut from 3 mm black sheet (PVC foam, ABS or aluminium) or printed.
-4. Turntable base on the M4 inserts, pivot under the entrance pupil.
-5. Plate 2 for the final lens (Copal 1 hole of 41.6 mm for a large format lens, or a thread adapter for an enlarger lens).
+1. Panels, cut from 3 mm black sheet (PVC foam, ABS or aluminium) or printed. Four flat pieces with the screw holes of both skirts, the corners where they meet taped or covered by a printed angle.
+2. Turntable base on the M4 inserts of both walls, pivot under the entrance pupil.
+3. Plate 2 for the final lens (Copal 1 hole of 41.6 mm for a large format lens, or a thread adapter for an enlarger lens).

@@ -13,6 +13,8 @@ RIB     = [2.5, 9];   // ribs behind the plate, width and height
 BOSS_D  = 7;
 FL_T    = 6;          // flange on the block face
 FL_Y    = [-40, 20];
+FL_LOW  = -19;        // full height flange above this y
+FL_LOW_Z = -28;       // below it, flange only up to this z (front collar reaches z = -26.5 at the front stop)
 GAP_Y   = 15;         // ribs stop at |y| < GAP_Y, hex key path to the front block screws
 WIN_J1  = [[3, 19], [79.5, 95]];      // window x and y ranges, open to the board edge
 WIN_J2  = [[25, 45], [-23.5, 23.5]];
@@ -23,7 +25,7 @@ Z_PF    = Z_BB - SO;                   // plate front
 Z_PB    = Z_PF - PL_T;                 // plate back
 X_FL    = RAIL_C[0] + RAIL / 2 + MGN_BLOCK[2];   // block face, -25
 Z_BLK   = -BLOCK_DZ;                   // block centre
-Z_FL    = [Z_BLK - MGN_HOLES[1] / 2 - 5, Z_PF]; // flange z range
+Z_FL    = [-TAB_DZ, Z_PF];                      // flange z range
 Z_TAB   = [Z_FL[0], Z_FL[0] + NUT[2]];
 PX      = [BOARD_X[0] + 0.3, BOARD_X[1] - 0.3];
 PY      = [BOARD_Y[0] + 0.3, BOARD_Y[1] - 0.3];
@@ -47,8 +49,10 @@ module carriage() {
             }
             // cross ribs
             for (y = [-70, -26, 26, 70]) translate([PX[0], y - RIB[0] / 2, Z_PB - RIB[1]]) cube([PX[1] - PX[0], RIB[0], RIB[1] + 0.01]);
-            // flange on the block face
-            translate([X_FL, FL_Y[0], Z_FL[0]]) cube([FL_T, FL_Y[1] - FL_Y[0], Z_FL[1] - Z_FL[0]]);
+            // flange on the block face. Below the block it only reaches down to the nut tab over the tab's own depth,
+            // so the front stop collar on the lead screw passes beside it.
+            translate([X_FL, FL_LOW, Z_FL[0]]) cube([FL_T, FL_Y[1] - FL_LOW, Z_FL[1] - Z_FL[0]]);
+            translate([X_FL, FL_Y[0], Z_FL[0]]) cube([FL_T, FL_LOW - FL_Y[0] + 0.01, FL_LOW_Z - Z_FL[0]]);
             // gussets from the flange to the plate
             for (y = [-19, 16]) translate([0, y, 0]) rotate([90, 0, 0]) translate([0, 0, -3])
                 linear_extrude(3) polygon([[X_FL + FL_T - 0.01, Z_PB + 0.01], [X_FL + FL_T + 14, Z_PB + 0.01], [X_FL + FL_T - 0.01, Z_FL[0] + 4]]);

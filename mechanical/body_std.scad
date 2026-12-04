@@ -18,8 +18,14 @@ PANEL_T   = 3;             // flat shell panels (sides, top, bottom), they overl
 PANEL_CLR = 0.2;
 
 FW_T      = 6;             // front wall thickness
-SKIRT_L   = 12;            // skirt behind the wall, the panels slide over it
+BW_T      = 6;             // back wall thickness
+SKIRT_L   = 12;            // skirt on the inner side of front and back wall, the panels slide over it
 SKIRT_W   = 4;
+SKIRT_O   = PANEL_T + PANEL_CLR;   // inset of the skirt outer face
+// panel screw positions, [edge, position along the edge]. Edges: 0 top, 1 bottom, 2 right (+x), 3 left (-x)
+PANEL_SCREWS = [[0, -30], [0, 25], [1, -30], [1, 25], [2, -60], [2, 0], [2, 60], [3, -55], [3, 55]];
+BASE_X    = [-16, 16];     // base blocks in the bottom of both walls, two M4 inserts each
+BASE_H    = 14;
 
 // heat-set inserts (hole diameter, hole depth)
 INS_M3    = [4.0, 7];
@@ -39,8 +45,17 @@ MGN_BLOCK = [27, 45.4, 13];// MGN12H block width, length, height above the rail 
 MGN_HOLES = [20, 20];      // MGN12H M3 holes, across (y) and along (z)
 BLOCK_DZ  = 23;            // block centre behind the focal plane, puts the front block screws below the carriage plate
 FOCUS_RANGE = [MGN_Z[0] - MGN_BLOCK[1] / 2 + BLOCK_DZ, MGN_Z[1] + MGN_BLOCK[1] / 2 + BLOCK_DZ];  // focal plane z
-FOCUS_STOP  = -30;         // front stop of the focus drive, keeps the board behind the front wall skirt (z = -18)
 FOCUS_ROD   = [-32, -28];  // Tr8x2 lead screw axis (x, y), parallel to the guide, nut on the carriage
+// focus drive. The Tr8 flange nut sits on the back face of the carriage tab, TAB_DZ behind the focal plane. The lead
+// screw turns in a 608 bearing in the back wall, held axially by the knob outside and a washer and shaft collar
+// inside. That collar is the rear stop, a second collar on the rod is the front stop.
+TAB_DZ      = BLOCK_DZ + MGN_HOLES[1] / 2 + 5;   // 38
+NUT_DIM     = [22, 3.5, 10.2, 15];   // flange diameter, flange thickness, body diameter, length
+BRG         = [22, 8, 7];            // 608 bearing
+COLLAR      = [16, 8];               // 8 mm shaft collar, outer diameter and length
+WASHER_T    = 1.5;
+ROD_Z       = [-45, -266];
+FOCUS_STOPS = [-30, -BODY_L + BRG[2] + WASHER_T + COLLAR[1] + TAB_DZ + NUT_DIM[1]];   // focal plane z, [-30, -192]
 
 // focal plane board (hardware/line-sensor). KiCad (u, v) maps to body (x, y) = (81.825 - v, 131.0 - u), the
 // pixel line (centre between rows A and B) lies on the optical axis, channel 1 at the top, the board front faces +z.
@@ -58,6 +73,23 @@ module body_outline(inset = 0) {
     translate([BODY_X[0] + inset, BODY_Y[0] + inset])
         offset(r = r) offset(delta = -r)
             square([BODY_X[1] - BODY_X[0] - 2 * inset, BODY_Y[1] - BODY_Y[0] - 2 * inset]);
+}
+
+// local frame on the skirt outer face of an edge, local +z points into the body
+module on_edge(e, s, z) {
+    if (e == 0) translate([s, BODY_Y[1] - SKIRT_O, z]) rotate([90, 0, 0]) children();
+    if (e == 1) translate([s, BODY_Y[0] + SKIRT_O, z]) rotate([-90, 0, 0]) children();
+    if (e == 2) translate([BODY_X[1] - SKIRT_O, s, z]) rotate([0, -90, 0]) children();
+    if (e == 3) translate([BODY_X[0] + SKIRT_O, s, z]) rotate([0, 90, 0]) children();
+}
+
+// skirt from z0 to z1 with the bosses of the panel inserts, and the matching insert holes
+module skirt(z0, z1) {
+    translate([0, 0, z0 - 0.01]) linear_extrude(z1 - z0 + 0.02) difference() { body_outline(SKIRT_O); body_outline(SKIRT_O + SKIRT_W); }
+    for (p = PANEL_SCREWS) on_edge(p[0], p[1], (z0 + z1) / 2) cylinder(d = 9, h = INS_M3[1] + 0.5);
+}
+module skirt_holes(z0, z1) {
+    for (p = PANEL_SCREWS) on_edge(p[0], p[1], (z0 + z1) / 2) translate([0, 0, -1]) cylinder(d = INS_M3[0], h = INS_M3[1] + 1);
 }
 
 // Opened on its own, the file shows what its numbers describe: the body envelope (outer outline at the front, panel
