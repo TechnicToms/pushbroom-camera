@@ -127,3 +127,16 @@ Before each run, predict the result by hand with dV = I t / C, then compare.
 3. Reset switch. Set `qinj = 25p` and `coff = 5p`, roughly a 2N7002 used as the reset switch, and look at the reset level with `plot v(sn)` and at the swing. Compare with the ADG1212 values (0.3p and 1.2p).
 4. Linearity fix. Add a fixed 2.2 pF capacitor from `sn` to ground and see how C_eff varies across the sweep, and what it costs in swing.
 5. Leakage. Set `ileak = 100p` (ADG1212 maximum at 25 °C) and see how much of the indoor signal it eats. Leakage roughly doubles every 8 to 10 °C.
+
+## Post-layout runs
+
+Two netlists repeat earlier simulations with capacitances extracted from the routed board, see `docs/post-layout-analysis.md`.
+
+```
+ngspice -b sim/postlayout_pixel.cir          # pixel with the board capacitance of the layout, conversion gain table
+ngspice -b sim/postlayout_first_level.cir    # first mux level with the PIX node capacitance of the layout
+uv run analysis/postlayout/plots.py          # sim/plots/postlayout_*.svg
+```
+
+The circuits are the same as in `pixel_3t.cir` and `readout_first_level.cir` (drawings `pixel_3t.svg`, `readout_chain.svg`).
+

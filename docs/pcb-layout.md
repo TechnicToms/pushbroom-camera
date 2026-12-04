@@ -47,7 +47,7 @@ The pixels sit in two sub-rows at 2.54 mm pitch. Row B is offset by 1.27 mm alon
   The SOT-23 courtyard is 3.5 mm wide and does not fit the 2.54 mm pitch, hence two JFET bands. The gate lines of the second band run through the 1.6 mm gaps of the first.
 - **Switch channels follow the geometry.** The two switch pins next to the diodes (S1, S4) serve the two inner pixels of a cell, the two far pins (S2, S3) the outer pixels, so no sense node crosses another. All four switches of an ADG1212 are identical, so this is a gate swap in the schematic: row A pixels 1 to 4 use units B, A, D, C, row B pixels 9 to 12 use units C, D, A, B (same for 5 to 8 and 13 to 16). Checked net by net, only the 128 sense nodes changed which switch pin they reach.
 - **Sense nodes.** One L1 trace from cathode to JFET gate to switch pin, 0.15 mm wide, no via. Every other pad of the cell (drains, sources, loads, switch control, VDD, anodes) gets a short stub to a via, so L1 in the pixel area carries almost only sense nodes.
-- **Bootstrapped guards.** The sense node traces are 10.8 to 18.0 mm long. Over the L2 ground plane (0.21 mm below, 71 fF/mm) they would add 0.76 to 1.27 pF to the 4.3 pF sense node, 18 to 30 % less signal and four gain classes. So under each sense node trace the L2 ground is replaced by a 0.75 mm wide patch connected to the pixel's own follower output (PIX). The follower gain is about 0.92, so only about 8 % of that capacitance remains, about 0.06 to 0.1 pF. The patch also keeps the ground plane potential away from the sense node.
+- **Bootstrapped guards.** The sense node traces are 10.8 to 18.0 mm long. Over the L2 ground plane (0.21 mm below, 71 fF/mm) they would add 0.76 to 1.27 pF to the 4.3 pF sense node, 18 to 30 % less signal and four gain classes. So under each sense node trace the L2 ground is replaced by a 0.75 mm wide patch connected to the pixel's own follower output (PIX). The follower gain is about 0.92, so only about 8 % of the trace capacitance remains. The patch also keeps the ground plane potential away from the sense node. The field extraction of the routed board (`docs/post-layout-analysis.md`) gives 0.58 to 0.75 pF effective board capacitance per sense node, more than the trace alone suggests, because the pads (mainly the photodiode cathode pad) and the field past the 0.75 mm guard are only partly guarded.
 - **Planes.** 5V_PIX on In2 under the array with one via per drain, GND via per anode pair between the rows.
 - **Mux band.** It lies north only. It holds the MUX36S16 of each channel and, in the gaps between the channels, the three TPS7A49, the VRST buffer and the two OPA4323.
 - **No silkscreen references in the channels.** White ink next to the photodiodes scatters light. A black matte solder mask is recommended for the same reason.
@@ -68,7 +68,7 @@ Board minimums follow JLCPCB with margin: 0.1 mm track and space, 0.45 mm via wi
 ## Routing plan (next step)
 
 - **Pixel array.** All 8 channels are routed (128 sense nodes, 128 guards, fan-out vias, overview in `docs/pcb/focal-plane-l1-l2.svg`). The ribbon header J2 on the bottom moved into the mux band, where no pixel vias come through. The L4 side (PIX lines to the mux, VRST, RST, VDD_SW) is still open. Surface leakage from the drain pads is estimated at well below 1 pA for a clean, masked board (more than 1e13 ohm/sq surface resistivity), so clean the board of flux after soldering.
-- **PIX lines.** Row A goes on L1 to the mux. Row B goes to L4 under the diode rows, with L2 GND in between.
+- **PIX lines.** As routed, both rows run mostly on L4 to the mux, row A only with a 3.5 to 10.8 mm stub on L1. L2 GND lies between them and the sense nodes. Line lengths and their capacitance are in `docs/post-layout-analysis.md`.
 - **Address and reset lines.** A0 to A3 and RST run as a bus along the north edge on L4, away from the sense nodes, with GND between them and the analog lines.
 - **Controller.** Done, see the controller section below.
 
@@ -154,8 +154,20 @@ How the PIX lines became routable, for the record:
 - F.Cu is blocked under leadless IC bodies, the ESP32, the USB receptacle and the crystal.
 - The 12 V input and buck nets are routed first. Everything else is routed with negotiated congestion (PathFinder), so nets share cells at first and pay a rising price until every net has its own corridor.
 - A net that still collides gets a second attempt against the finished routes.
+- Digital nets pay a small extra cost (0.3 per grid cell) inside the analog zone and analog nets inside the digital zone, so lines only cross the border where they must.
+- After convergence every net is ripped up and rerouted once more against all the others, longest first, and kept if it gets shorter (two rounds).
 - Right angles where a route meets fixed copper are cut to 45 degrees.
-- A full run takes about 7 minutes.
+- A full run takes about 10 minutes.
+
+How good the result is. An overnight search compared 16 router variants (zone penalty, via and bend cost, net order, polish rounds). Every variant that routed all 95 nets ended within 0.5 % of the others, and the chosen settings beat the first routing only slightly:
+
+| Measure | First routing | Now |
+| --- | --- | --- |
+| Track length (signals) | 1398 mm | 1394 mm |
+| Signal vias | 188 | 186 |
+| Digital copper in the analog zone, analog copper in the digital zone | 196 mm | 182 mm |
+
+The routing is close to what this placement allows. Almost every net is within 10 % of the shortest possible octilinear tree between its pads. The outliers are C_VBUS (1.66, the fixed bridge around the resistor row), SPARE1 (1.38, four vias past the mux test inputs) and the slow-start nets of the TPS7A49 (1.3, short anyway).
 
 **For Tom's review.**
 
@@ -163,7 +175,7 @@ How the PIX lines became routable, for the record:
 - A few long B.Cu runs across the analog zone (rail feeds, B0 to B3). They are electrically fine but could be tidied by hand.
 - The vias under the RP2040 need tented vias (the default at JLCPCB).
 
-**Silkscreen (`silk.py`).** Every visible reference is 0.8 mm high with a 0.15 mm line, the board minimum. Each sits in the nearest spot around its part that is not on a pad, not over a part body or other silkscreen, at least 0.3 mm inside the board edge and outside the pixel array. Horizontal text comes first, vertical only where nothing else fits. Where the surroundings are full, a reference may sit on its own part's body (L1001, U1201, J1001), visible while placing the parts by hand. Mounting holes get no reference. 17 references found no free spot and are hidden. They stay on the fab layer: C1009, C1010, C1012, C1018, C1023, C1204, C1301, F1001, J1101, R1104, R1403, S1201, U1001 to U1005. The pixel channels keep their references hidden as before. The part outlines of the diodes, JFETs and loads are still printed. Removing them would need silk-free footprint variants in the channel sheet, otherwise KiCad flags every changed footprint as differing from the library.
+**Silkscreen (`silk.py`).** Every visible reference is 0.8 mm high with a 0.15 mm line, the board minimum. Each sits in a spot around its part that is not on a pad, not over a part body or other silkscreen, at least 0.3 mm inside the board edge and outside the pixel array. Horizontal text comes first, vertical where nothing else fits. Where a part's surroundings are full, its reference may sit on the part's own body, visible while placing the parts by hand. The references block each other, so the script tries several hundred processing orders, then pulls each hidden reference to the front of the order, and keeps the order that hides the fewest (ICs and connectors count three times). 185 references are placed. 8 small passives in the LDO and buck blocks found no free spot and are hidden. They stay on the fab layer: C1006, C1008, C1009, C1010, C1014, C1018, C1107, R1201. Mounting holes, mouse bites and the pixel channels have no references. The part outlines of the diodes, JFETs and loads are still printed. Removing them would need silk-free footprint variants in the channel sheet, otherwise KiCad flags every changed footprint as differing from the library.
 
 Open:
 

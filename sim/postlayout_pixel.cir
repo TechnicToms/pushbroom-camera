@@ -1,0 +1,89 @@
+* 3T pixel with the board capacitance taken from the routed layout
+*
+* Run from the repo root with   ngspice -b sim/postlayout_pixel.cir
+* Plots with                     python3 sim/plot_sim.py postlayout_pixel
+* Circuit drawing                sim/pixel_3t.svg (same circuit as sim/pixel_3t.cir)
+*
+* sim/pixel_3t.cir assumes 1 pF of board capacitance (pads, traces, guard) on
+* the sense node. docs/post-layout-analysis.md extracts it for all 128 pixels
+* from the routed copper. The guard follows the sense node with the follower
+* gain (0.92), so only C_total - 0.92 x C_guard acts on the sense node. That
+* effective value is between 0.581 pF (short sense traces, 10.5 mm) and
+* 0.750 pF (long traces, 17.2 mm), 0.667 pF on average. This run repeats the
+* 250 pA case for the old assumption and the three extracted values and
+* reports the conversion gain at the follower output.
+
+.include models/pixel.lib
+
+.param vdd   = 5
+.param vrst  = 3.5      ; reset level
+.param iph   = 250p     ; photocurrent, indoor scene at f/5.6
+.param idark = 2p       ; photodiode plus JFET gate leakage
+.param cbrd  = 1p       ; board capacitance on the sense node, swept below
+.param qinj  = 0.3p     ; charge injected into the sense node when it opens
+.param coff  = 1.2p     ; off capacitance of the switch pin on the sense node
+.param ileak = 20p      ; switch off leakage, typ at 25 C
+.param rload = 220k     ; follower source load
+.param cload = 10p      ; mux input plus trace
+.param tper  = 20m      ; frame period
+.param trst  = 1m       ; reset pulse width
+
+VDD  vdd  0 {vdd}
+VRST vrst 0 {vrst}
+VRC  rc   0 PULSE(0 5 0 1u 1u {trst} {tper})
+
+S1   vrst sn rc 0 SWRST
+.model SWRST SW(VT=2.5 VH=0.1 RON=300 ROFF=1e14)
+CINJ rc sn {qinj/5}
+COFF sn 0 {coff}
+ILK  sn 0 {ileak}
+
+DPD  0 sn DTEMD
+IPH  sn 0 {iph}
+IDK  sn 0 {idark}
+CBRD sn 0 {cbrd}
+
+J1   vdd sn out JSST4117
+RL   out 0 {rload}
+CL   out 0 {cload}
+
+.control
+set wr_singlescale
+shell mkdir -p sim/out
+shell rm -f sim/out/postlayout_pixel.txt
+echo
+echo "   cbrd       C_eff [pF]   dV_out at 250 pA [V]   follower gain   conversion gain [nV/e-]"
+foreach cb 1p 0.581p 0.667p 0.750p
+  alterparam cbrd = $cb
+  * dark run, its drop is subtracted
+  alterparam iph = 0
+  reset
+  tran 5u 41m
+  meas tran sn1d FIND v(sn) AT=21.1m
+  meas tran sn2d FIND v(sn) AT=39.9m
+  meas tran o1d  FIND v(out) AT=21.1m
+  meas tran o2d  FIND v(out) AT=39.9m
+  * vectors of this run are gone after the next tran, keep the drops as variables
+  let dsnd = sn1d - sn2d
+  let doutd = o1d - o2d
+  set dsndv = $&dsnd
+  set doutdv = $&doutd
+  alterparam iph = 250p
+  reset
+  tran 5u 41m
+  meas tran sn1 FIND v(sn) AT=21.1m
+  meas tran sn2 FIND v(sn) AT=39.9m
+  meas tran o1  FIND v(out) AT=21.1m
+  meas tran o2  FIND v(out) AT=39.9m
+  let dsn  = sn1 - sn2 - $dsndv
+  let dout = o1 - o2 - $doutdv
+  let ceff = 250e-12 * 18.8e-3 / dsn * 1e12
+  let gain = dout / dsn
+  * electrons collected between the samples: 250 pA x 18.8 ms / q
+  let cg = dout / (250e-12 * 18.8e-3 / 1.602e-19) * 1e9
+  echo "   $cb     $&ceff     $&dout     $&gain     $&cg"
+  echo $cb $&ceff $&dout $&gain $&cg >> sim/out/postlayout_pixel.txt
+end
+.endc
+
+.end

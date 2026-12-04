@@ -59,3 +59,5 @@ sim/**/*.log
 # OS cruft
 .DS_Store
 sim/out/
+# post-layout extraction working files
+analysis/postlayout/out/
