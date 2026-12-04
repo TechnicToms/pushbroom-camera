@@ -26,6 +26,10 @@ SKIRT_O   = PANEL_T + PANEL_CLR;   // inset of the skirt outer face
 PANEL_SCREWS = [[0, -30], [0, 25], [1, -30], [1, 25], [2, -60], [2, 0], [2, 60], [3, -55], [3, 55]];
 BASE_X    = [-16, 16];     // base blocks in the bottom of both walls, two M4 inserts each
 BASE_H    = 14;
+BASE_Z    = [20, 18];      // block depth, front wall (behind its outer face) and back wall (in front of its inner face)
+BASE_INS_X = [BASE_X[0] + 6, BASE_X[1] - 6];
+BASE_INS_Z = [-(FW_T + BASE_Z[0]) / 2, -BODY_L + BW_T + BASE_Z[1] / 2];   // z of the M4 inserts, front and back
+PANEL_GAP = 0.2;           // panel length clearance at each wall
 
 // heat-set inserts (hole diameter, hole depth)
 INS_M3    = [4.0, 7];

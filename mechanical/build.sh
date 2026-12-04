@@ -25,6 +25,10 @@ view assembly_far 0,0,0,70,0,140,0 assembly.scad -D FOCUS_Z=-186
 view assembly_carriage 0,0,0,65,0,30,0 assembly.scad -D FRONT=false -D PANELS=false
 view assembly_rear 0,0,0,70,0,200,0 assembly.scad -D PANELS=false
 echo "assembly: $R/assembly_back.png, assembly_front.png, assembly_far.png, assembly_carriage.png, assembly_rear.png"
+# flat panels: DXF per panel (CNC) and 1:1 A4 paper templates plus an overview (docs)
+$O --export-format echo -o print/panels.echo panels.scad > /dev/null 2>&1
+for i in 0 1 2 3; do $O -D PANEL=$i -o print/panel_$i.dxf panels.scad > /dev/null 2>&1; done
+python3 panel_templates.py print/panels.echo $R/panels
 # collision check of the moving carriage group against the fixed parts: 0.05 mm short of the front stop, M42 at
 # infinity, 180 mm lens at 2 m, 0.05 mm short of the rear stop (at the stops the nut touches the collars)
 for F in -30.05 -33.5 -186 -191.95; do

@@ -44,7 +44,7 @@ Coordinates, used in every part file. The origin lies on the optical axis in the
 | Guide | MGN12 linear guide, 230 mm, on the +x face of the extrusion from z = -12 to -242, MGN12H block 23 mm behind the focal plane |
 | Focus drive | Tr8x2 lead screw (2 mm per turn) parallel to the guide at x = -32, y = -28, flange nut on the carriage, 608 bearing and knob in the back wall, stops at z = -30 and -192 |
 | Controller | outside on the back wall, ribbon and 12 V wires through a hooded slot |
-| Shell | flat panels, 3 mm, sliding over a 12 mm skirt on the front and back wall, M3 screws into heat-set inserts |
+| Shell | four flat panels of 3 mm black PVC foam, sliding over a 12 mm skirt on the front and back wall, M3 screws into heat-set inserts |
 
 Why the rail sits where it does.
 
@@ -154,6 +154,27 @@ The Tr8x2 lead screw turns in the 608 bearing in the back wall and drives the br
 - From stop to stop is 81 turns. Count turns from the front stop and note them per lens, for example the Helios at infinity is 1.75 turns (3.5 mm) from the stop.
 - `knob.scad`, 40 mm, knurled, with a pointer on the rim that reads the dial on the wall and an arrow on its face.
 
+## Panels
+
+![panels](mechanics/panels/panels_overview.svg)
+
+Four flat panels of 3 mm black PVC foam (Forex or similar), cut by hand with a knife. Laser cutters refuse PVC because it releases chlorine, so `mechanical/panels.scad` and `panel_templates.py` make 1:1 A4 paper templates instead (`docs/mechanics/panels/panel_*.svg`), and `build.sh` also writes a DXF per panel to `mechanical/print/` for anyone with a CNC router.
+
+| Panel | Size (mm) | Holes |
+| --- | --- | --- |
+| top | 112.1 x 237.6 | 4 x M3 |
+| bottom | 112.1 x 237.6 | 4 x M3, 4 x M4 for the base screws into the base blocks of both walls |
+| right side (+x) | 187.6 x 237.6 | 6 x M3 |
+| left side (-x, rail side) | 187.6 x 237.6 | 4 x M3 |
+
+- Top and bottom span the full width, the sides sit between them. All four slide over the skirts and end 0.2 mm short of the wall plates.
+- The M3 holes sit 5.8 mm from the panel ends, on the centre line of the skirts.
+- Print the templates at 100 % and check the 100 mm bar, glue them onto the outside face (the template shows the outside), cut on the line and drill at the crosses (3.4 mm for M3, 4.5 mm for M4).
+- One 500 x 500 mm sheet is enough (two sides and one top or bottom in one 238 mm strip, the fourth panel in the next).
+- The four long corners where the panels meet are butt joints. Cover them with 10 x 10 mm black aluminium or PVC angle, glued on the outside, or with black aluminium tape. Dark frames with a lamp next to the body show any leak.
+- The right side panel comes off for access to the board, the carriage and RV1 (VRST).
+- Check the black foam against near infrared before cutting all four. Hold a cut-off over a bright lamp and look through it with a phone camera, which sees some near infrared. If it glows, line the panels inside with black aluminium tape.
+
 ## Parts to buy (mechanics so far)
 
 | Part | Qty | Note |
@@ -171,15 +192,16 @@ The Tr8x2 lead screw turns in the 608 bearing in the back wall and drives the br
 | M5 x 12 cap screw | 1 | rail into the back wall |
 | M3 heat-set inserts, 5.7 mm long, for a 4.0 mm hole | 32 | front wall: plate (4) and panels (9), carriage: board (4) and nut (4), back wall: panels (9) and controller (2) |
 | M4 heat-set inserts, for a 5.6 mm hole | 4 | base blocks of both walls |
-| M3 x 10 screws | 24 | plate (4), panels (18), mask through the board (2) |
+| 3 mm black PVC foam sheet | 1 | 500 x 500 mm is enough for all four panels |
+| 10 x 10 mm black angle (aluminium or PVC), or black aluminium tape | 1 m | the four long corners of the box |
+| M3 x 10 screws | 6 | plate (4), mask through the board (2) |
 | M3 x 6 screws | 4 | block, longer ones hit the bottom of its threads |
-| M3 x 8 screws | 8 | board wide-side holes (2), lead screw nut (4), controller (2) |
+| M3 x 8 screws | 26 | panels (18), board wide-side holes (2), lead screw nut (4), controller (2). Longer panel screws would bottom out in the 7 mm insert holes |
 | M3 x 12 screw and M3 nut | 1 | plate 1 pinch screw |
 
 Some MJF services also press in heat-set inserts on order.
 
 ## Next parts
 
-1. Panels, cut from 3 mm black sheet (PVC foam, ABS or aluminium) or printed. Four flat pieces with the screw holes of both skirts, the corners where they meet taped or covered by a printed angle.
-2. Turntable base on the M4 inserts of both walls, pivot under the entrance pupil.
-3. Plate 2 for the final lens (Copal 1 hole of 41.6 mm for a large format lens, or a thread adapter for an enlarger lens).
+1. Turntable base on the M4 inserts of both walls, pivot under the entrance pupil.
+2. Plate 2 for the final lens (Copal 1 hole of 41.6 mm for a large format lens, or a thread adapter for an enlarger lens).

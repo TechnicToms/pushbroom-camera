@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210.0mm" height="297.0mm" viewBox="0 0 210.0 297.0" font-family="Helvetica, Arial, sans-serif">
+<rect width="210.0" height="297.0" fill="#fff"/>
+<text x="105.0" y="9" font-size="5" font-weight="bold" text-anchor="middle">Panel right side (+x)</text>
+<text x="105.0" y="15" font-size="3.2" text-anchor="middle">3 mm black PVC foam, 187.6 x 237.6 mm, outside face, print at 100 % (actual size)</text>
+<text x="105.0" y="20" font-size="3.2" text-anchor="middle">glue onto the outside face, cut on the line, drill at the crosses</text>
+<text x="105.0" y="26.0" font-size="3" text-anchor="middle">FRONT edge (front wall)</text>
+<text x="105.0" y="270.1" font-size="3" text-anchor="middle">BACK edge (back wall)</text>
+<rect x="11.200000000000003" y="28.0" width="187.6" height="237.6" fill="none" stroke="#000" stroke-width="0.25"/>
+<circle cx="45.00" cy="33.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M42.00 33.80 H48.00 M45.00 30.80 V36.80" stroke="#000" stroke-width="0.12"/>
+<text x="45.00" y="40.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (33.8, 5.8)</text>
+<circle cx="45.00" cy="259.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M42.00 259.80 H48.00 M45.00 256.80 V262.80" stroke="#000" stroke-width="0.12"/>
+<text x="45.00" y="255.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (33.8, 231.8)</text>
+<circle cx="105.00" cy="33.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M102.00 33.80 H108.00 M105.00 30.80 V36.80" stroke="#000" stroke-width="0.12"/>
+<text x="105.00" y="44.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (93.8, 5.8)</text>
+<circle cx="105.00" cy="259.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M102.00 259.80 H108.00 M105.00 256.80 V262.80" stroke="#000" stroke-width="0.12"/>
+<text x="105.00" y="251.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (93.8, 231.8)</text>
+<circle cx="165.00" cy="33.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M162.00 33.80 H168.00 M165.00 30.80 V36.80" stroke="#000" stroke-width="0.12"/>
+<text x="165.00" y="40.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (153.8, 5.8)</text>
+<circle cx="165.00" cy="259.80" r="1.7" fill="none" stroke="#000" stroke-width="0.2"/>
+<path d="M162.00 259.80 H168.00 M165.00 256.80 V262.80" stroke="#000" stroke-width="0.12"/>
+<text x="165.00" y="255.30" font-size="2.2" text-anchor="middle">M3 Ø3.4 (153.8, 231.8)</text>
+<text x="105.0" y="146.8" font-size="2.6" text-anchor="middle" fill="#555">hole positions (from left edge, from front edge) in mm</text>
+<path d="M55.0 285.0 H155.0" stroke="#000" stroke-width="0.3"/>
+<path d="M55.0 285.0 V282.0" stroke="#000" stroke-width="0.2"/>
+<path d="M65.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M75.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M85.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M95.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M105.0 285.0 V282.0" stroke="#000" stroke-width="0.2"/>
+<path d="M115.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M125.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M135.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M145.0 285.0 V283.4" stroke="#000" stroke-width="0.2"/>
+<path d="M155.0 285.0 V282.0" stroke="#000" stroke-width="0.2"/>
+<text x="105.0" y="289.5" font-size="3" text-anchor="middle">this bar must measure 100 mm</text>
+</svg>

@@ -11,7 +11,6 @@ RAIL_SEAT = 3;                    // U seat around the extrusion end, the end fa
 BRG_BOSS  = [26, 2];              // bearing boss diameter and height inside, 8 mm in total for the 7 mm bearing
 BRG_FIT   = 22.1;                 // press fit of the 608 in PA12
 LIP_D     = 17;                   // hole behind the bearing, the washer touches only the inner ring
-BASE_Z    = 18;
 
 // controller board (hardware/line-sensor, KiCad u 49.95 to 140.05, v 104.7 to 150.8), mounted outside with its front
 // facing out, ribbon header at the top, the ESP32 antenna edge flush with the +x side of the body.
@@ -41,7 +40,7 @@ module back_wall() {
             // bearing boss
             translate([FOCUS_ROD[0], FOCUS_ROD[1], Z_IN - 0.01]) cylinder(d = BRG_BOSS[0], h = BRG_BOSS[1] + 0.01);
             // base block
-            translate([BASE_X[0], BODY_Y[0] + SKIRT_O, Z_IN - 0.01]) cube([BASE_X[1] - BASE_X[0], BASE_H, BASE_Z]);
+            translate([BASE_X[0], BODY_Y[0] + SKIRT_O, Z_IN - 0.01]) cube([BASE_X[1] - BASE_X[0], BASE_H, BASE_Z[1]]);
             // controller standoffs and rest pegs
             for (h = CTRL_HOLES) translate([h[0], h[1], Z_OUT - CTRL_SO]) cylinder(d = 7, h = CTRL_SO + 0.01);
             for (h = CTRL_RESTS) translate([h[0], h[1], Z_OUT - CTRL_SO]) cylinder(d = 5, h = CTRL_SO + 0.01);
@@ -62,8 +61,8 @@ module back_wall() {
         }
         skirt_holes(Z_IN, Z_IN + SKIRT_L);
         // base inserts from the bottom
-        for (x = [BASE_X[0] + 6, BASE_X[1] - 6])
-            translate([x, BODY_Y[0] + SKIRT_O - 1, Z_IN + BASE_Z / 2]) rotate([-90, 0, 0]) cylinder(d = INS_M4[0], h = INS_M4[1] + 1);
+        for (x = BASE_INS_X)
+            translate([x, BODY_Y[0] + SKIRT_O - 1, BASE_INS_Z[1]]) rotate([-90, 0, 0]) cylinder(d = INS_M4[0], h = INS_M4[1] + 1);
         // controller inserts
         for (h = CTRL_HOLES) translate([h[0], h[1], Z_OUT - CTRL_SO - 1]) cylinder(d = INS_M3[0], h = INS_M3[1] + 1);
         // focus dial, 50 ticks of 0.04 mm (2 mm per turn), long ticks every 0.2 mm, labels every quarter turn

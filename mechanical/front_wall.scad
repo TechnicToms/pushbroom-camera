@@ -15,7 +15,6 @@ RAIL_PAD   = 5;       // wall thickened under the rail end, the extrusion end fa
 RAIL_SEAT  = 3;       // U-shaped seat around the extrusion end, stops it from turning
 RAIL_CB    = [9.5, 5.5];  // counterbore of the M5 rail screw in the front face (under the plate edge)
 
-BASE_Z     = 20;          // base block depth behind the front face, stays clear of the slit mask vanes at M42 infinity
 
 
 module trap_ring(c, w) {
@@ -42,8 +41,8 @@ module front_wall() {
                 translate([BODY_X[0] + SKIRT_O + 1, sy > 0 ? RAIL / 2 + 0.2 : -RAIL / 2 - 0.2 - RAIL_SEAT, z_rail - RAIL_SEAT])
                     cube([rx[1] - BODY_X[0] - SKIRT_O - 1, RAIL_SEAT, RAIL_SEAT + 0.01]);
             // base block
-            translate([BASE_X[0], BODY_Y[0] + SKIRT_O, -BASE_Z])
-                cube([BASE_X[1] - BASE_X[0], BASE_H, BASE_Z - FW_T + 0.01]);
+            translate([BASE_X[0], BODY_Y[0] + SKIRT_O, -BASE_Z[0]])   // shallow, the mask vanes clear it at M42 infinity
+                cube([BASE_X[1] - BASE_X[0], BASE_H, BASE_Z[0] - FW_T + 0.01]);
         }
         // light opening, 0.6 mm chamfer at the front
         translate([0, 0, -FW_T - 1]) cylinder(d = MAX_BORE, h = FW_T + 2);
@@ -59,8 +58,8 @@ module front_wall() {
         // panel inserts, radial from the outside
         skirt_holes(-FW_T - SKIRT_L, -FW_T);
         // base inserts, from the bottom
-        for (x = [BASE_X[0] + 6, BASE_X[1] - 6])
-            translate([x, BODY_Y[0] + SKIRT_O - 1, -(FW_T + BASE_Z) / 2]) rotate([-90, 0, 0])
+        for (x = BASE_INS_X)
+            translate([x, BODY_Y[0] + SKIRT_O - 1, BASE_INS_Z[0]]) rotate([-90, 0, 0])
                 cylinder(d = INS_M4[0], h = INS_M4[1] + 1);
         // engraving, top edge of the front face
         translate([0, BODY_Y[1] - 6, -0.6]) linear_extrude(1)
