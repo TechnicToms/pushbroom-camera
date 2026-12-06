@@ -67,3 +67,6 @@ analysis/postlayout/out/
 
 # Generated print files of the mechanics (mechanical/build.sh)
 mechanical/print/
+
+# LibreOffice lock files (open CSV files)
+.~lock.*#
