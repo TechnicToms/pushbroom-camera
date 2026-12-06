@@ -286,6 +286,12 @@ def star(m, u, v, r):
 star(m, 2.4, -1.0, 0.55); star(m, 3.3, 0.6, 0.4)
 motifs.append(m)
 
+# 7. the designer, on the back of each board (they snap apart), placed last so the motifs above keep their spots
+for name, anchor, region in (('designer focal', (131.0, 50.0), NORTH_F), ('designer controller', (95.0, 142.0), CTRL)):
+    m = Motif(name, BACK, anchor, region)
+    m.text('Designed by Tom Sander', 0.0, 0.0, 1.2)
+    motifs.append(m)
+
 # ---------------------------------------------------------------- place and add
 grp = pcbnew.PCB_GROUP(b); grp.SetName(GROUP); b.Add(grp)
 placed, skipped = [], []
