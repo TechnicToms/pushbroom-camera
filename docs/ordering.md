@@ -39,6 +39,15 @@ LCSC ships together with a JLCPCB order (one parcel, choose the combined shippin
 
 `python3 scripts/order_split.py` (in `hardware/line-sensor`) writes `order_digikey.csv` and `order_lcsc.csv` from the list, ready for the DigiKey BOM upload and the LCSC BOM tool, and prints the totals. Move a line by changing its buy_from (both numbers are in the list) and run it again. Check the stock in both carts before paying, several lines were close to running out (see the notes).
 
+## How much to order (decided 2026-12-06)
+
+One panel, one focal plane board and one controller, with the spares below. About 717 EUR at DigiKey and 129 USD at LCSC, 87 % of the DigiKey part is the pixel channel parts (SST4117 358 EUR, ADG1212 164 EUR, MUX36S16 101 EUR). Two alternatives were looked at and not taken:
+
+- Parts for 2.5 focal plane boards. About 1670 EUR at DigiKey and 255 USD at LCSC, 2.3 times the single set.
+- A staged order with pixel parts for 2 channels first (about 290 EUR at DigiKey), the other 6 channels after channel 1 is measured. Cheaper at first, slightly more in total.
+
+A cheaper JFET (onsemi MMBFJ201, about 0.15 EUR, same SOT-23 pinout D 1, S 2, G 3) would save about 330 EUR per board, but needs the follower bias simulated again (IDSS 0.2 to 1 mA, VGS(off) down to −1.5 V). Worth revisiting for a second board after channel 1 is measured. JLCPCB makes 5 panels anyway, so bare boards for later builds are already there.
+
 ## Spares rule
 
 | Kind | Spares | Example |
