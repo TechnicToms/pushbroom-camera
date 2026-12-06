@@ -73,11 +73,15 @@ If the driver board runs its logic (VIO) from 5 V, check its input threshold aga
 
 Pin 10 of J1203 carries C_3V3. A jumper wire slipping onto ground would pull the buck into current limit and reset the RP2040 and the ESP32. F1201 (Littelfuse 0805L010, 0.1 A hold, 0.3 A trip) opens first and the board keeps running.
 
+## Top mux enable during power-up
+
+The enable pin of the top level MUX36S16 (U1101) is tied to C_3V3, its supply to C_10V5, and the MUX36S16 allows its digital pins only up to VDD + 0.3 V. C_3V3 comes from the buck in 4.8 ms. C_10V5 first had the same 10 nF soft-start capacitor as the other TPS7A49 (14 ms), so for about 10 ms at every power-up EN sat at 3.3 V on an unpowered mux and fed C_10V5 through its input diode (about 8 mA, below the 30 mA current limit but outside the voltage rating). C1021 is now 1 nF, C_10V5 comes up in 1.4 ms, before C_3V3. With a slowly rising lab supply both rails follow the input, and C_10V5 stays above C_3V3 because its LDO only drops a few hundred mV.
+
 ## ADC input during power-up
 
 The ADS8860 allows AINP up to REF + 0.3 V and gives no current rating (data sheet SBAS569B, 7.1). The OPA320 runs from C_5VA, the reference from its own rail. While the REF6050 charges its 47 µF after power-up, the driver output can be above REF + 0.3 V if the selected mux input carries a signal. The current is limited by the 150 Ω kickback resistor to below (4.0 − 0.3) V / 150 Ω ≈ 25 mA, flows into the reference capacitor and falls as the reference comes up within a few ms.
 
-This only happens when the focal plane board is already running (the controller pulls the channel inputs to 0 V through its 100k resistors when the focal plane board is off), and the address lines start at 0, which selects CH8. No hardware change, but the bench rule is to switch on the controller before or together with the focal plane board, for example both from one lab supply.
+This only happens when the focal plane board is already running (the controller pulls the channel inputs to 0 V through its 1M resistors when the focal plane board is off), and the address lines start at 0, which selects CH8. No hardware change, but the bench rule is to switch on the controller before or together with the focal plane board, for example both from one lab supply.
 
 ## Handling
 

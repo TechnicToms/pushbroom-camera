@@ -86,7 +86,7 @@ The cathode pad was the largest single part, 0.29 pF to ground in every pixel. T
 | 0.533 pF (longest trace) | 3.81 pF | 1.130 V | 0.916 | 38.5 nV/e- |
 | 0.667 pF (mean, first routing) | 3.94 pF | 1.092 V | 0.916 | 37.2 nV/e- |
 
-The signal is 15 % larger than planned on average (6 % more than with the first routing). Full well in volts is unchanged (the photodiode clamps at the same voltage), so full well in electrons drops by the same 15 %, to about 77 000 e- for 3.3 V at the sense node. The two classes differ by 4.5 % in gain. That is a fixed pattern with a period of 4 pixels, removed by the per-pixel flat field calibration that the plan already has. The smaller fixed capacitance dilutes the junction nonlinearity a little less. sim/pixel_3t.cir with 0.45 pF gives 2.8 % sensitivity change from 50 to 500 pA (1.8 % with the old 1 pF), also removed by the calibration.
+The signal is 15 % larger than planned on average (6 % more than with the first routing). Full well in volts is unchanged (the photodiode clamps at the same voltage), so full well in electrons drops by the same 15 %, to about 77 million electrons for 3.3 V at the sense node (3.3 V / 43 nV per electron). The two classes differ by 4.5 % in gain. That is a fixed pattern with a period of 4 pixels, removed by the per-pixel flat field calibration that the plan already has. The smaller fixed capacitance dilutes the junction nonlinearity a little less. sim/pixel_3t.cir with 0.45 pF gives 2.8 % sensitivity change from 50 to 500 pA (1.8 % with the old 1 pF), also removed by the calibration.
 
 **Crosstalk and feedthrough.**
 

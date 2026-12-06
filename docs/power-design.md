@@ -31,16 +31,18 @@ After the diode the input is about 11.6 V. Every part on the boards then sees at
 | 3V3_D | controller | TPS62933F buck | 3.33 V | 50 mA typ, 450 mA peak | RP2040, flash, ESP32-C3, ADC DVDD |
 | 5V_A | controller | TPS7A49 | 5.02 V | ≈ 4 mA | OPA320 driver, feeds 3V3_A |
 | 3V3_A | controller | TPS7A2033 (fixed) | 3.3 V | ≈ 2 mA | ADS8860 AVDD |
-| 5V3_REF | controller | TPS7A49 | 5.36 V | ≈ 1 mA | REF6050 input |
+| 5V3_REF | controller | TPS7A49 | 5.42 V | ≈ 1 mA | REF6050 input |
 | 10V5_SW | controller | TPS7A49 | 10.51 V | < 1 mA | top-level MUX36S16 |
 
 Six TPS7A49 in total, one part number for every adjustable linear rail.
 
 Notes on the choices.
 
-- 10V5_SW instead of raw 12 V. The ADG1212 allows 5 to 16.5 V (25 V absolute) and the MUX36S16 needs 10 to 36 V. A regulated 10.5 V keeps both within range even if the lab supply is set too high, and it is quieter than a filtered raw input. 10.5 V sits 5 % above the MUX36S16 minimum, the TPS7A49 tolerance (−0.8 % to +2.3 %) keeps it between 10.42 and 10.75 V. The ADG1212 specs are given at 12 V, the off capacitance and leakage at 10.5 V should be similar, to be confirmed on the first channel. Both parts keep VIH = 2.0 V, so the RP2040 drives them directly.
-- 5V3_REF. The REF6050 input window is 5.3 to 5.5 V (6 V absolute, datasheet SBOS708C). R1 = 35.2k and R2 = 10k, both 0.1 %, give 5.36 V nominal and 5.32 to 5.48 V over the TPS7A49 reference tolerance, inside the window at both ends. With a 1 % R2 the rail could leave the window, so R2 must be 0.1 % as well. The divider was 352k and 100k first, with the same ratio. A 352k 0.1 % part was not stocked anywhere (December 2026), 35.2k is, and the 10k is the same part as R1102 and R1103. The divider current rises from 12 µA to 118 µA, which the regulator does not mind. C_FF stays 10 nF, its zero moves from 45 Hz to 450 Hz, so the feed-forward lowers the reference noise only above that. That does not matter here, the REF6050 rejects its input noise.
+- 10V5_SW instead of raw 12 V. The ADG1212 allows 5 to 16.5 V (25 V absolute) and the MUX36S16 needs 10 to 36 V. A regulated 10.5 V keeps both within range even if the lab supply is set too high, and it is quieter than a filtered raw input. 10.5 V sits 5 % above the MUX36S16 minimum. With the TPS7A49 overall accuracy of ±2.5 % and 1 % resistors the worst case is 10.06 to 10.96 V, still above the 10 V minimum. The ADG1212 specs are given at 12 V, the off capacitance and leakage at 10.5 V should be similar, to be confirmed on the first channel. Both parts keep VIH = 2.0 V, so the RP2040 drives them directly.
+- 5V3_REF. The REF6050 input window is 5.3 to 5.5 V (6 V absolute, datasheet SBOS708C). R1 = 35.7k and R2 = 10k, both 0.1 %, give 5.415 V nominal. The TPS7A49 output accuracy at 25 °C is ±1.5 % (SBVS121E 6.5), which keeps the rail at 5.33 to 5.50 V, inside the window. The first divider (35.2k, 5.356 V) was checked against the reference voltage tolerance only and could fall to 5.28 V with the output accuracy, below the REF6050 minimum (pre-order review, 2026-12-06). With a 1 % R2 the rail could leave the window, so R2 must be 0.1 % as well. The 10k is the same part as R1102 and R1103. The divider current is 118 µA, which the regulator does not mind. C_FF stays 10 nF, its zero sits at about 450 Hz, so the feed-forward lowers the reference noise only above that. That does not matter here, the REF6050 rejects its input noise.
 - 5V_A on the controller stays at 5.0 V and not 5.3 V, so the OPA320 output cannot exceed the ADS8860 input limit of VREF + 0.1 V.
+- Lab supply at about 13 V. At 12 V the B140 and the PTC leave about 11.6 V, and the TPS7A49 specifies its full accuracy from VOUT + 1 V, 11.5 V for the 10.5 V rails. 13 V stays well below the 15 V standoff of the SMAJ15A.
+- VRST at about 3.0 to 3.1 V, set with RV1. JFETs at the high end of the SST4117 range (VGS(off) down to −1.8 V) sit with their source near 5 V after a 3.5 V reset and leave saturation. In ngspice the follower gain then falls to 0.37 to 0.63, against 0.91 to 0.96 at 3.1 V (pre-order review, 2026-12-06). A lower VRST also lowers the photodiode reverse bias and its dark current.
 - VRST needs no special supply. Its noise is frozen into the sense node when the switches open and appears in both CDS samples.
 
 ## TPS7A49 values
@@ -50,10 +52,10 @@ V_OUT = V_FB × (1 + R1 / R2), V_FB = 1.185 V, R2 at most 237 kΩ. R2 = 100 kΩ 
 | Output | R1 | R2 | Nominal |
 | --- | --- | --- | --- |
 | 5V_PIX, 5V_A | 324 kΩ | 100 kΩ | 5.024 V |
-| 5V3_REF | 35.2 kΩ 0.1 % | 10 kΩ 0.1 % | 5.356 V |
+| 5V3_REF | 35.7 kΩ 0.1 % | 10 kΩ 0.1 % | 5.415 V |
 | 10V5_SW | 787 kΩ | 100 kΩ | 10.51 V |
 
-Per regulator. C_IN 10 µF and C_OUT 10 µF ceramic (X7R, ESR below 200 mΩ, rated so the DC bias derating still leaves at least 2.2 µF). C_NR/SS = 10 nF (lowest noise, soft-start t_SS = 1.4 ms/nF × 10 nF = 14 ms). C_FF = 10 nF from OUT to FB. PowerPAD to the ground plane. Worst-case dissipation is 5V_A on the focal board, (11.6 − 5.0) V × 15 mA ≈ 0.1 W, about 6 °C rise with 63 °C/W.
+Per regulator. C_IN 10 µF and C_OUT 10 µF ceramic (X7R, ESR below 200 mΩ, rated so the DC bias derating still leaves at least 2.2 µF). C_NR/SS = 10 nF (lowest noise, soft-start t_SS = 1.4 ms/nF × 10 nF = 14 ms), except C1021 of C_10V5 on the controller with 1 nF (1.4 ms). The enable pin of the top mux U1101 sits on C_3V3, which the buck brings up in 4.8 ms. With 14 ms on C_10V5 the enable would be above the mux supply for about 10 ms at every power-up (the MUX36S16 allows VDD + 0.3 V). The mux supply noise does not matter for the signal. C_FF = 10 nF from OUT to FB. PowerPAD to the ground plane. Worst-case dissipation is 5V_A on the focal board, (11.6 − 5.0) V × 15 mA ≈ 0.1 W, about 6 °C rise with 63 °C/W.
 
 ## TPS62933F buck, 12 V to 3.3 V
 

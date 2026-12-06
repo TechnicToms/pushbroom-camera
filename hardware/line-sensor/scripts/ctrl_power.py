@@ -91,9 +91,9 @@ track([da, (da[0], yl - ca), (da[0] + ca, yl), (db[0] - ca, yl), (db[0], yl - ca
 vw, ve, tp = xy('J1202', 'A9'), xy('J1202', 'A4'), xy('T1201', 1)
 yb = ToMM(pad('J1202', 'A9').GetBoundingBox().GetBottom())
 yj = yb + 0.92                                          # 0.3 mm track midway between the pads and the resistor row
-xw = vw[0] - 1.0; xe = ve[0] + 1.0; ybus = tp[1] - 1.8
+xw = vw[0] - 1.0; xe = ve[0] + 1.6; ybus = tp[1] - 1.8   # east branch 1.6 mm out, room for the GND via of R1207
 track([vw, (vw[0], yj), (xw, yj + 1.0), (xw, tp[1])], 'J1202', 'A9', 0.3)
-track([ve, (ve[0], yj), (xe, yj + 1.0), (xe, ybus)], 'J1202', 'A4', 0.3)
+track([ve, (ve[0], yj), (xe, yj + (xe - ve[0])), (xe, ybus)], 'J1202', 'A4', 0.3)
 via(xe, ybus, 'J1202', 'A4', big=False); via(xw, ybus, 'J1202', 'A9', big=False)
 track([(xe, ybus), (xw, ybus)], 'J1202', 'A4', 0.3, pcbnew.B_Cu)
 # USB ESD U1203 (turned 90 degrees, top row D- pin 6, VBUS pin 5, D+ pin 4): VBUS leaves the B.Cu bar straight
@@ -101,6 +101,16 @@ track([(xe, ybus), (xw, ybus)], 'J1202', 'A4', 0.3, pcbnew.B_Cu)
 v5 = xy('U1203', 5); v5y = v5[1] - 0.95
 track([(v5[0], ybus), (v5[0], v5y)], 'U1203', 5, 0.3, pcbnew.B_Cu); via(v5[0], v5y, 'U1203', 5, big=False)
 track([(v5[0], v5y), v5], 'U1203', 5, 0.3)
+# D- and D+ from the connector side of the series resistors down to U1203 as fixed copper: D- through the gap between
+# R1202 and R1203, D+ through the gap between R1203 and R1207, then two parallel 45 degree runs that pass the VBUS via
+# on its west (D-) and east (D+) side. The router kept boxing D+ in behind the VBUS via. Pins 6/1 and 4/3 are joined
+# straight along each side of the package.
+dm1, dp1, cc1 = xy('R1202', 1), xy('R1203', 1), xy('R1207', 1)
+u6, u1, u4, u3 = xy('U1203', 6), xy('U1203', 1), xy('U1203', 4), xy('U1203', 3)
+xg = (dm1[0] + dp1[0]) / 2; xd = (dp1[0] + cc1[0]) / 2
+track([dm1, (xg, dm1[1] + (xg - dm1[0])), (xg, u6[1] - 1.21 - (u6[0] - xg)), (u6[0], u6[1] - 1.21), u6], 'U1203', 6, 0.2)
+track([dp1, (xd, dp1[1]), (xd, u4[1] - 1.2 - (u4[0] - xd)), (u4[0], u4[1] - 1.2), u4], 'U1203', 4, 0.2)
+track([u6, u1], 'U1203', 6, 0.2); track([u4, u3], 'U1203', 4, 0.2)
 # RP2040 fanout under the body, as on the Pico: the ring between the pads and the exposed pad (1.4 mm wide)
 # takes 0.45 mm vias, tented under the package.
 #  - DVDD (pins 23, 45, 50) has one via per pin, joined on In2 by a short 0.3 mm track that also reaches the

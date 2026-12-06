@@ -64,17 +64,42 @@ J2 and J1401 are 2 x 13 IDC box headers (26 pins). The cable is plain 26-way gre
 
 The stencil comes with the PCB order at JLCPCB (top side, frameless is enough for hand printing). All parts sit on the top side except J1 (12 V terminal) and J2 (ribbon header) of the focal plane board. Both have large pads and are soldered with the iron after reflow, so a bottom stencil is not needed.
 
+## Pre-order review (2026-12-06)
+
+Three independent checks before the order: the controller schematic and the focal plane schematic pin by pin against the manufacturers' data sheets, and every row of order.csv against its footprint. No wiring, pin number or polarity error was found, all 8 channels are wired identically. Changed on the board after the review:
+
+| Item | Problem | Change |
+| --- | --- | --- |
+| J1402 turntable header | the 5-pin Samtec with pin 1 snipped keeps a leftover body block, which hit the H6 screw at one end and a J1201 pad at the other | footprint changed to Pin1Right, order the 4-pin TSM-104-01-T-SV directly |
+| C1107 at the REF6050 output | the REF6050 needs 5 to 100 mΩ ESR at 47 µF (SBOS708C Fig. 8-5), the X5R ceramic has a few mΩ and about 28 µF at 5 V, so the reference could oscillate | KEMET T520B476M006ATE070 polymer tantalum (47 µF, 6.3 V, 70 mΩ), its B case (3528) lands on the 1210 pads. Polarized, the footprint got a silk bar at pad 1 (+) |
+| C1021, soft start of C_10V5 | the enable pin of the top mux sits on C_3V3 (up after 4.8 ms) while its supply C_10V5 took 14 ms, so EN was above VDD for about 10 ms at every power-up | 10 nF to 1 nF, C_10V5 is up in 1.4 ms |
+| R1005, 5V3_REF divider | 5.356 V could fall to 5.28 V with the TPS7A49 output accuracy (±1.5 %), below the REF6050 minimum of 5.3 V | 35.2k to 35.7k 0.1 %, 5.415 V, 5.33 to 5.50 V |
+| R1406 to R1413 | with the 1k at the buffer outputs the 100k pull-downs formed a 0.990 divider that the VREF/2 gain check does not see | 1M, divider 0.999 |
+| Descriptions | C13, C17, C21, C1012, C1016, C1020 said 0805, C1107 said 1206, F1 and F1001 said 1206, J1 and J1001 said screw terminal | corrected |
+
+Notes for assembly and bring-up that need no board change:
+
+- J1102 (7-pin Samtec, pin 1 snipped) goes in with the leftover body block at the pad 6 end. At the pad 1 end it lands on R1104.
+- C1107 is polarized, + is pad 1 (silk bar, towards the REF6050).
+- XAL4020: the marked start lead goes to pad 1 (SW, the high dv/dt side, Coilcraft).
+- TEMD7000X01: no clear top marking, the cathode faces the sprocket holes in the tape (doc 81951 p. 5).
+- Set VRST to about 3.0 to 3.1 V and run the lab supply at about 13 V (docs/power-design.md).
+- Run the TMC2209 driver logic (VIO) from 3.3 V. The RP2040 pull-down during boot and the 10k pull-up leave MOT_EN at 2.76 V, enough for 3.3 V logic (VIH 0.7 x VIO) but not for 5 V.
+- Firmware details are in docs/firmware-plan.md (ESP reset timing, UART pull-up, ADS8860 interface mode).
+
+**Photodiode dark current, the largest open question.** The TEMD7000X01 data sheet gives 1 nA typical and 3 nA maximum reverse dark current at 10 V and 25 °C (doc 81951, Basic Characteristics and Fig. 1), about 500 times the 2 pA in the pixel simulations. 1 nA on the 3.7 pF sense node fills the 3.3 V well in about 12 ms, shorter than the planned 18.8 ms integration, and it is 4 times the expected 250 pA indoor signal. At about 3 V reverse bias it will be lower, perhaps half, the data sheet gives no value. The board works either way, integration time is a firmware setting from 1 ms upward. Indoors the camera may need integration times of a few ms with the dark current as a large offset that has to be subtracted with dark frames at the same temperature (the data sheet curve rises about 10 times per 27 °C). Measure it on the first channel in probe mode, as the slope of the sense node in the dark.
+
 ## Open points
 
-- **Protection parts added 2026-12-06** (`docs/protection.md`). New lines for the USBLC6-2SC6, the 0805L010 PTC and the 4.7k resistors have no price yet and are left out of the totals of `order_split.py`. Check stock and price in the carts. The 75 Ω and 100 Ω lines are gone, those resistors are now 1k (R8 to R11, R901 to R908) and 4.7k (R1104). The turntable header got three 1k and a 10k.
-- **5V3_REF divider, R1005 and R1006 both 0.1 %.** A 1 % R2 next to the 0.1 % R1 changes the ratio by up to 1.1 %, which moves the output by 1.1 % × 3.52/4.52 = 0.86 %, about 46 mV, and the worst case 5.27 to 5.53 V leaves the REF6050 input window of 5.3 to 5.5 V. With both 0.1 % the range is 5.30 to 5.49 V. The divider was 352k over 100k first. No 352k 0.1 % 0603 was stocked at DigiKey or LCSC (2026-12-04), so it is now 35.2k over 10k, the same ratio, and R1006 shares the 10k 0.1 % line with R1102 and R1103 (schematic and board changed 2026-12-04).
-- **Ribbon header J2, J1401.** The footprint was drawn from the Amphenol T821 series, whose 26-pin SMD part is not stocked anywhere. The list takes the 3M D2526-6V0C-AR-WE (DigiKey). Its pads are 5.08 x 1.27 mm with the rows 6.86 mm apart, the footprint has 5.0 x 1.02 mm at 7.6 mm, so each lead still lands about 4.7 mm on its pad. Compare with the 3M drawing, or adapt the footprint before the PCB order.
-- **SMD pin headers J1102, J1201, J1402, J1203.** Samtec TSM from DigiKey. The single-row TSM ...-SV has the leg of pin 1 on the right, the footprints are Pin1Left. The 1 x 3 fits turned around (odd count). For the 1 x 4 and 1 x 6 the list orders the 5-pin and 7-pin and the extra pin 1 gets snipped off, which leaves the leg pattern of the footprint. The 2 x 6 is dual row and fits as is. The DigiKey numbers of the 5-pin and 7-pin came from a search, check them in the cart.
+- **Lines without a price** (added or changed on 2026-12-06). USBLC6-2SC6 (LCSC C7519, minimum 5), 0805L010YR (DigiKey F2769CT-ND, LCSC C207020), the 4.7k and 1M resistors, R1005 35.7k 0.1 %, C1107 T520B476M006ATE070 and J1402 TSM-104-01-T-SV. They are left out of the totals of `order_split.py`. Check stock and price in the carts and fill in the distributor numbers.
+- **5V3_REF divider, R1005 and R1006 both 0.1 %.** Now 35.7k over 10k (5.415 V), see the review above. Both must be 0.1 %, a 1 % R2 alone moves the output by up to 0.86 % (46 mV).
+- **Ribbon header J2, J1401.** 3M D2526-6V0C-AR-WE (DigiKey MSH26ECT-ND). Checked against the 3M drawing, each 0.62 mm lead foot lands fully on the 1.02 mm pad of the footprint, no change needed.
+- **SMD pin headers J1102, J1201, J1402, J1203.** Samtec TSM from DigiKey. The single-row TSM ...-SV has the leg of pin 1 on the right. J1402 now has the Pin1Right footprint and takes the 4-pin part directly. J1201 (1 x 3, odd) fits the Pin1Left footprint turned around. J1102 (1 x 6) takes the 7-pin with pin 1 snipped, mounted with the leftover block at the pad 6 end. J1203 (2 x 6) fits as it is. The DigiKey numbers of the 3-pin, 7-pin and 2 x 6 came from a search, check them in the cart.
 - **LED D1201.** Lite-On LTST-C191KGKT (green) in the list, any 0603 LED works.
 - **Ribbon cable.** 3M 3365/26 is discontinued. The list takes 1 m of Ckmtw 26-way 1.27 mm cable from LCSC, its colour and gauge come from the LCSC category listing. Any 26-way 1.27 mm flat cable works.
 - **ADG1212 order code.** `docs/footprints.md` says ADG1212YCPZ. The LFCSP is sold as ADG1212YCPZ-REEL7 (cut tape at the distributors), this code is in the CSV.
-- **Schematic descriptions that differ from the footprint.** The LDO output capacitors (C13, C17, C21, C1012, C1016, C1020) say 0805 but have a 1206 footprint. C1107 says 1206 but has a 1210 footprint. F1 and F1001 say 1206 but have an 1812 footprint. The CSV follows the footprints. The descriptions are worth fixing in the schematic.
-- **Polymer capacitor C1, C1001.** Panasonic 25SVPF47M is 6.3 x 5.9 mm, the footprint is the Nichicon 6.3 x 5.8 mm land pattern. Compare the base plate drawing before ordering.
-- **12 V terminal J1, J1001.** The KiCad footprint refers to Phoenix article 1814702 (white housing), which Farnell lists as no longer made. The CSV has 1771091 (PTSM 0,5/ 2-2,5-V SMD R44, same series), DigiKey stocks it. Check its drawing against the footprint.
+- **Schematic descriptions** corrected on 2026-12-06 (LDO output capacitors, C1107, F1, F1001, J1, J1001).
+- **Polymer capacitor C1, C1001.** Checked, the Panasonic C6 land (a = 2.1, b = 9.1, c = 1.6 mm) matches the footprint.
+- **12 V terminal J1, J1001.** The CSV has Phoenix 1771091 (PTSM 0,5/ 2-2,5-V SMD, same series as the 1814702 of the footprint). Signal and hold-down pads checked against the series drawing, they fit.
 - **Stock.** Several lines had little stock or were on backorder at one shop on 2026-12-04 (REF6050 7 at LCSC, 22 uF 30 at LCSC, 2 x 6 header 27 at DigiKey, OPA320 and TPS7A2033 out at DigiKey). The notes name the fallback at the other shop. Lead times at TI were 6 to 26 weeks, so order soon once the boards are final.
 - **TEMD7000X01** is MSL 3. Bake it before reflow if the bag has been open longer than its floor life.

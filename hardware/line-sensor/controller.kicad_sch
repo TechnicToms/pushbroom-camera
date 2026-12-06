@@ -1486,7 +1486,7 @@
 		)
 		(uuid "6176d866-3f40-57e1-9105-6d1e17cc3fc5")
 	)
-	(text "Ribbon: odd pins 1-15 CH1_IN-CH8_IN, 17 RST, 19-22 A0-A3, all others C_GND. 33 ohm series resistors on RST and A0-A3, 100k pull-downs on the channel inputs."
+	(text "Ribbon: odd pins 1-15 CH1_IN-CH8_IN, 17 RST, 19-22 A0-A3, all others C_GND. 33 ohm series resistors on RST and A0-A3, 1M pull-downs on the channel inputs."
 		(exclude_from_sim no)
 		(at 30.48 255.27 0)
 		(effects
@@ -3763,7 +3763,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 228.6 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3795,7 +3795,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 224.79 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4154,7 +4154,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 274.32 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4186,7 +4186,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 270.51 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4388,7 +4388,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 217.17 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4420,7 +4420,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 213.36 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4468,7 +4468,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 285.75 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4500,7 +4500,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 281.94 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -4548,7 +4548,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 240.03 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4580,7 +4580,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 236.22 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -5181,7 +5181,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pushbroom:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left"
+		(property "Footprint" "pushbroom:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Right"
 			(at 360.68 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -5256,7 +5256,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 262.89 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5288,7 +5288,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 259.08 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -5727,7 +5727,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 297.18 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5759,7 +5759,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 293.37 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -6041,7 +6041,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1M"
 			(at 251.46 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6073,7 +6073,7 @@
 				)
 			)
 		)
-		(property "Description" "100k pull-down, defined input when the cable is unplugged"
+		(property "Description" "1M pull-down, defined input when the cable is unplugged (with the 1k buffer resistor a 0.999 divider)"
 			(at 247.65 204.47 0)
 			(hide yes)
 			(show_name no)

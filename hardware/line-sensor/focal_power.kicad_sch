@@ -4233,7 +4233,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 218.44 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -4697,7 +4697,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 99.06 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -7961,7 +7961,7 @@
 				)
 			)
 		)
-		(property "Description" "PTC 0.2 A hold, 1206"
+		(property "Description" "PTC 0.2 A hold, 1812, at least 16 V"
 			(at 69.85 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -9226,7 +9226,7 @@
 				)
 			)
 		)
-		(property "Description" "5.08 mm screw terminal, lab supply 12 V"
+		(property "Description" "Phoenix PTSM 2-pole push-in terminal, 2.5 mm, SMD, lab supply 12 to 13 V"
 			(at 30.48 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -9306,7 +9306,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 339.09 120.65 0)
 			(hide yes)
 			(show_name no)

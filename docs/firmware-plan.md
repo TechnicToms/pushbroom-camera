@@ -124,6 +124,18 @@ At the line rates of the turntable this is under 15 kB/s with raw samples, compa
 
 **UART speed and timing.** 921600 baud gives about 92 kB/s, 2.7 times the 34 kB/s of raw lines at 15 ms per line (mirror scanner). The RP2040 sends a line packet right after the signal scan, so the ESP transmits during the next move and settle. As an access point the ESP sends a beacon every 102 ms whatever we do. As a station it transmits mostly when it has data. Which disturbs the dark frames more is a mode 3 measurement.
 
+## Pin states and start-up details
+
+From the pre-order review (2026-12-06), for the RP2040 firmware.
+
+- **RP2040 pads reset with their pull-down enabled** (50 to 80 kΩ). Against the 10k pull-ups, ESP_EN and ESP_BOOT still sit at 2.75 V or more, above the ESP32-C3 input high of 0.75 x 3.3 V = 2.48 V, so the ESP boots normally while the RP2040 starts. The margin is only about 0.3 V, so do not add load to these lines.
+- **ESP_EN** is driven like an open-drain output: drive low to reset, then switch to input and let the 10k and 1 µF bring it up (about 10 ms). Driving it high hard would dump the 1 µF into the pin.
+- **Download mode**: hold ESP_BOOT (IO9) low until at least 3 ms after EN has crossed its threshold (WROOM-02, strapping hold time), so about 20 ms after releasing EN.
+- **UART_RX (GPIO1)** gets its internal pull-up. While the ESP is in reset its TXD floats, and the default pull-down would look like a break.
+- **ADS8860 DIN (GPIO14)** is held high, so the ADC runs in 3-wire CS mode (DIN high at the rising CONVST edge selects CS mode, SBAS569B 8.4). It starts low after reset, which selects daisy-chain mode until the firmware sets it.
+- **B0 to B3** (top mux address) and A0 to A3 stay low until about 50 ms after boot, when all rails are up. The top mux enable sits on C_3V3, its supply C_10V5 comes up in 1.4 ms (C1021 = 1 nF), before C_3V3 (4.8 ms).
+- **MOT_EN** sits at 2.76 V while the RP2040 boots (its pull-down against the 10k pull-up behind 1k). That keeps a TMC2209 with 3.3 V logic disabled. With 5 V logic (VIO) it would not, so run the driver logic from 3.3 V.
+
 ## Stepper
 
 STEP, DIR and MOT_EN come from PIO and GPIO (17, 18, 19). The TMC2209 runs standalone. Microstepping (16x) and the current are set on the driver board (MS pins, VREF trimmer), its UART is not wired. MOT_EN is active low and pulled high on the controller, so the motor is off until the firmware enables it.

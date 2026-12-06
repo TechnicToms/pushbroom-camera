@@ -4373,7 +4373,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "1n"
 			(at 242.316 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4405,7 +4405,7 @@
 				)
 			)
 		)
-		(property "Description" "C_NR 10 nF C0G, 14 ms soft start"
+		(property "Description" "C_NR 1 nF C0G, 1.4 ms soft start, so C_10V5 is up before C_3V3 (mux EN on C_3V3 never above VDD)"
 			(at 243.84 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -5745,7 +5745,7 @@
 				)
 			)
 		)
-		(property "Description" "5.08 mm screw terminal, lab supply 12 V"
+		(property "Description" "Phoenix PTSM 2-pole push-in terminal, 2.5 mm, SMD, lab supply 12 to 13 V"
 			(at 30.48 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -6047,7 +6047,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "35.2k"
+		(property "Value" "35.7k"
 			(at 362.966 52.832 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6079,7 +6079,7 @@
 				)
 			)
 		)
-		(property "Description" "35.2k 0.1 %, with R1006 sets 5.36 V for the REF6050"
+		(property "Description" "35.7k 0.1 %, with R1006 sets 5.415 V, centred in the REF6050 input window 5.3 to 5.5 V"
 			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -7171,7 +7171,7 @@
 				)
 			)
 		)
-		(property "Description" "PTC 0.5 A hold, 1206"
+		(property "Description" "PTC 0.5 A hold, 1812, at least 16 V"
 			(at 69.85 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -8417,7 +8417,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 270.51 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -9346,7 +9346,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 381 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -10603,7 +10603,7 @@
 				)
 			)
 		)
-		(property "Description" "10 µF X7R 0805, LDO output"
+		(property "Description" "10 µF X7R 25 V 1206, LDO output"
 			(at 270.51 50.8 0)
 			(hide yes)
 			(show_name no)

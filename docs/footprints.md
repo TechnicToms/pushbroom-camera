@@ -31,7 +31,7 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | 100n, 10n, 1n C0G, 33n, 15p, 1u | 0603 | `C_0603_1608Metric` | 1u in 25 V X7R for the 10.5 V rail |
 | 4.7u | 0805 | `C_0805_2012Metric` | |
 | 10u, 10u 25V, 22u | 1206 | `C_1206_3216Metric` | DC bias, keeps at least 2.2 µF at 10.5 V |
-| 47u at the REF pin | 1210 | `C_1210_3225Metric` | REF6050 wants 10 to 47 µF real capacitance at 5 V |
+| 47u at the REF pin | polymer tantalum, B case 3528 | `C_1210_3225Metric_Polarized` (own) | REF6050 wants 10 to 47 µF and 5 to 100 mΩ ESR, a ceramic has too little ESR. The B case terminals land on the 1210 pads, the copy of the 1210 footprint adds a silk bar at pad 1 (+) |
 | 47u 25V polymer | 6.3 x 5.8 mm can | `CP_Elec_6.3x5.8` | |
 | 2.2 µH | Coilcraft XAL4020 size | `L_Coilcraft_XAL4020-XXX` | 4 x 4 mm, saturation at least 2 A, DCR at most 50 mΩ (power-design.md) |
 | PTC 0.2 A, 0.5 A | 1812 | `Fuse_1812_4532Metric` | pick a part rated at least 16 V when ordering |
@@ -42,7 +42,7 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | JP1 | 3-pad solder jumper | `SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm` | |
 | 12 V input | Phoenix PTSM 2-pole push-in, SMD | `TerminalBlock_Phoenix_PTSM-0,5-2-2,5-V-SMD_...` | the extra pad MP is mechanical only |
 | Test points | Keystone 5015 SMD loop | `TestPoint_Keystone_5015_Micro_Mini` | takes a probe hook |
-| SWD, turntable, spare inputs, GPIO | 2.54 mm SMD pin headers | `PinHeader_1xNN_P2.54mm_Vertical_SMD_Pin1Left`, `PinHeader_2x06_..._SMD` | |
+| SWD, turntable, spare inputs, GPIO | 2.54 mm SMD pin headers | `PinHeader_1xNN_P2.54mm_Vertical_SMD_Pin1Left` (SWD, spare inputs), `..._1x04_..._Pin1Right` (turntable, matches the Samtec TSM-104 directly), `PinHeader_2x06_..._SMD` | |
 | Ribbon J2, J1401 | 2 x 13 IDC box header, SMD | `IDC-Header_2x13_P2.54mm_Vertical_SMD` | |
 | SMA test input | edge mount | `SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount` | |
 | USB-C | GCT USB4105-GF-A, 16 contacts, USB 2.0 | `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | same pad names as the HRO TYPE-C-31-M-12 it replaced, chosen because KiCad has its 3D model. Shell tabs are through-hole, every 16-contact socket has them |

@@ -2,6 +2,9 @@
 # Regenerates line-sensor.kicad_pcb from the schematic: placement, outline and planes, pixel cells,
 # In2 buses, mux band, PIX lines. Overwrites the board, so only use it while the layout is still generated.
 set -e
+# fixed hash seed: Python otherwise orders sets and dicts differently in every run, and the routers would not
+# reproduce a result found with a given RC_SEED
+export PYTHONHASHSEED=0
 D=$(cd "$(dirname "$0")" && pwd)
 cd "$D/.."
 TMP=$(mktemp -d)

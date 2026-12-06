@@ -6962,7 +6962,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "pushbroom:C_1210_3225Metric"
+		(property "Footprint" "pushbroom:C_1210_3225Metric_Polarized"
 			(at 182.88 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -6983,7 +6983,7 @@
 				)
 			)
 		)
-		(property "Description" "47 µF X5R 1206 at the ADS8860 REF pin, REF6050 output capacitor (10 to 47 µF, ESR 5 to 100 mOhm)"
+		(property "Description" "47 µF 6.3 V polymer tantalum, B case 3528 on the 1210 pads, POLARIZED pad 1 = + (REF_5V). REF6050 output capacitor, needs 5 to 100 mOhm ESR at 47 µF, a ceramic has too little"
 			(at 182.88 115.57 0)
 			(hide yes)
 			(show_name no)
