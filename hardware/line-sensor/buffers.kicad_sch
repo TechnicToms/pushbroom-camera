@@ -2190,7 +2190,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 56.134 121.666 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2222,7 +2222,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 57.15 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2961,7 +2961,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 226.06 121.92 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2993,7 +2993,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 227.33 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3236,7 +3236,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 225.806 51.816 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3268,7 +3268,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 227.33 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3818,7 +3818,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 311.15 51.816 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3850,7 +3850,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 312.42 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4208,7 +4208,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 140.97 51.816 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4240,7 +4240,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 142.24 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4288,7 +4288,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 141.224 121.666 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4320,7 +4320,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 142.24 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4368,7 +4368,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 55.88 52.07 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4400,7 +4400,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 57.15 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4448,7 +4448,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75"
+		(property "Value" "1k"
 			(at 311.15 121.92 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4480,7 +4480,7 @@
 				)
 			)
 		)
-		(property "Description" "75 ohm 1 % 0603, isolates the cable capacitance"
+		(property "Description" "1k 1 % 0603, isolates the cable capacitance and limits the current into an unpowered controller"
 			(at 312.42 119.38 0)
 			(hide yes)
 			(show_name no)

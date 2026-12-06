@@ -158,7 +158,7 @@ C1107 itself is 2.8 mm from REFIN and C1103 1.4 mm from AINP, both close enough.
 
 ## Channel lines and ribbon
 
-The channel buffer outputs run 8 to 36 mm on the focal plane board (CH5 is the longest, 36 mm) and 12 to 15 mm on the controller to the top mux. At about 0.1 pF/mm that is at most 5.5 pF per channel including pads. sim/readout_first_level.cir lumps cable and traces into 30 pF. That leaves about 24 pF for the ribbon cable, enough for roughly 0.4 m of 1.27 mm flat cable with ground wires between the signals (50 to 60 pF/m). With a longer cable, raise ccab in the netlist and check the settling again. The 75 Ω series resistor isolates the OPA4323 output from the cable capacitance.
+The channel buffer outputs run 8 to 36 mm on the focal plane board (CH5 is the longest, 36 mm) and 12 to 15 mm on the controller to the top mux. At about 0.1 pF/mm that is at most 5.5 pF per channel including pads. sim/readout_first_level.cir lumps cable and traces into 30 pF. That leaves about 24 pF for the ribbon cable, enough for roughly 0.4 m of 1.27 mm flat cable with ground wires between the signals (50 to 60 pF/m). With a longer cable, raise ccab in the netlist and check the settling again. The 1 kΩ series resistor isolates the OPA4323 output from the cable capacitance (75 Ω before 2026-12-06, see docs/protection.md).
 
 ## Approximations
 

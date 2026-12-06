@@ -43,6 +43,7 @@ Everything is meant to be readable without running any tools.
 - `docs/system-architecture.svg` shows the whole camera and the readout sequence of one line.
 - `docs/optics-layout.svg` shows lens, body, scanning and the staggered photodiode rows.
 - `docs/power-design.md` has every supply rail with its values and the reasons behind them.
+- `docs/protection.md` lists what protects the boards against wrong supplies, ESD, wiring faults and one board being powered without the other.
 - `docs/schematic-plan.md` and `docs/schematic-hierarchy.svg` describe the schematic sheet by sheet, `docs/schematics/` has the exported sheets.
 - `docs/pcb-layout.md` explains the board layout, `docs/post-layout-analysis.md` the capacitances extracted from it.
 - `docs/ordering.md` and `hardware/line-sensor/order.csv` list the parts to order.

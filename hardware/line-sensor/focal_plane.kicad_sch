@@ -3766,7 +3766,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 264.16 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3798,7 +3798,7 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm series"
+		(property "Description" "1k series, limits the current into the mux logic inputs when this board is unpowered"
 			(at 260.35 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5086,7 +5086,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 233.68 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5118,7 +5118,7 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm series"
+		(property "Description" "1k series, limits the current into the mux logic inputs when this board is unpowered"
 			(at 229.87 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5400,7 +5400,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 279.4 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5432,7 +5432,7 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm series"
+		(property "Description" "1k series, limits the current into the mux logic inputs when this board is unpowered"
 			(at 275.59 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5480,7 +5480,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 248.92 181.61 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5512,7 +5512,7 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm series"
+		(property "Description" "1k series, limits the current into the mux logic inputs when this board is unpowered"
 			(at 245.11 180.34 0)
 			(hide yes)
 			(show_name no)

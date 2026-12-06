@@ -2536,16 +2536,6 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 190.5) (xy 96.52 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "12c7f754-0ba2-599d-871e-815afe43dca9")
-	)
-	(wire
-		(pts
 			(xy 90.17 127) (xy 92.71 127)
 		)
 		(stroke
@@ -2553,16 +2543,6 @@
 			(type default)
 		)
 		(uuid "1355d5a2-14e9-5251-931b-d499a9644961")
-	)
-	(wire
-		(pts
-			(xy 165.1 195.58) (xy 162.56 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14cc69bf-bde0-55eb-982f-cf3b3885e0ab")
 	)
 	(wire
 		(pts
@@ -2706,16 +2686,6 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 190.5) (xy 162.56 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "542e153a-1bc5-50fa-b331-b1141a267ccb")
-	)
-	(wire
-		(pts
 			(xy 142.24 147.32) (xy 134.62 147.32)
 		)
 		(stroke
@@ -2723,16 +2693,6 @@
 			(type default)
 		)
 		(uuid "54354111-8563-5e68-b7dc-d4a0563c4840")
-	)
-	(wire
-		(pts
-			(xy 165.1 203.2) (xy 162.56 203.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "548af5e0-fdb5-5079-ba66-8c9de7950185")
 	)
 	(wire
 		(pts
@@ -3016,16 +2976,6 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 195.58) (xy 119.38 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8c677ba-6d77-5f04-a88f-ccbe25f6699f")
-	)
-	(wire
-		(pts
 			(xy 170.18 147.32) (xy 170.18 111.76)
 		)
 		(stroke
@@ -3226,16 +3176,6 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 193.04) (xy 162.56 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d92338d3-56f8-57f2-b535-cbbbe85af942")
-	)
-	(wire
-		(pts
 			(xy 198.12 121.92) (xy 198.12 124.46)
 		)
 		(stroke
@@ -3273,16 +3213,6 @@
 			(type default)
 		)
 		(uuid "df545593-b5b9-5881-9f7f-c0ccff748f60")
-	)
-	(wire
-		(pts
-			(xy 165.1 200.66) (xy 162.56 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0e712e5-0462-565f-913b-9e2932cbac6c")
 	)
 	(wire
 		(pts
@@ -3336,16 +3266,6 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 198.12) (xy 162.56 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1fe4c40-6781-5ab9-98fa-0dac0c4b2c3e")
-	)
-	(wire
-		(pts
 			(xy 210.82 106.68) (xy 213.36 106.68)
 		)
 		(stroke
@@ -3363,16 +3283,6 @@
 			(type default)
 		)
 		(uuid "f858fe99-e1a6-5d80-a163-ca3f25041529")
-	)
-	(wire
-		(pts
-			(xy 114.3 190.5) (xy 109.22 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f891fb91-bc3b-5e21-88e8-2d26089742c0")
 	)
 	(wire
 		(pts
@@ -3424,16 +3334,6 @@
 		)
 		(uuid "0f1eaf75-3fba-5e45-97cd-89c69540335f")
 	)
-	(label "SPARE1"
-		(at 162.56 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "11cc7ff5-336c-535e-9ece-7d82d0c731d6")
-	)
 	(label "EXT_IN"
 		(at 67.31 124.46 180)
 		(effects
@@ -3443,16 +3343,6 @@
 			(justify right bottom)
 		)
 		(uuid "19a78e5d-1e1b-563e-aa2d-110658e886e6")
-	)
-	(label "SPARE4"
-		(at 162.56 198.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1a64e717-24aa-50e5-96ee-37c340568c70")
 	)
 	(label "SPARE5"
 		(at 67.31 137.16 180)
@@ -3474,16 +3364,6 @@
 		)
 		(uuid "20b6caa4-62ca-52b7-9c4d-90d01dab556c")
 	)
-	(label "SPARE2"
-		(at 162.56 193.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "429e0981-b8ce-5964-b4cf-ba3b4ea31493")
-	)
 	(label "REF_5V"
 		(at 59.69 184.15 90)
 		(effects
@@ -3493,36 +3373,6 @@
 			(justify left bottom)
 		)
 		(uuid "494e8e88-727c-5904-8280-2337188cb783")
-	)
-	(label "SPARE3"
-		(at 162.56 195.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4f4cbd4e-6caa-5c37-99d6-1a08adb7a364")
-	)
-	(label "SPARE5"
-		(at 162.56 200.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5e55a68c-5018-5561-813f-14e4adfe3a93")
-	)
-	(label "EXT_IN"
-		(at 96.52 190.5 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "74cd2b11-6da7-5552-a0b4-b49e53cd6548")
 	)
 	(label "VREF_HALF"
 		(at 77.47 198.12 0)
@@ -4624,7 +4474,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 162.56 203.2 0)
+		(at 254 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4634,7 +4484,7 @@
 		(dnp no)
 		(uuid "3397d0c0-1429-5707-9891-6aeddc43aaae")
 		(property "Reference" "#PWRa025"
-			(at 166.37 201.93 0)
+			(at 257.81 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4646,7 +4496,7 @@
 			)
 		)
 		(property "Value" "C_GND"
-			(at 162.56 207.01 0)
+			(at 254 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4657,7 +4507,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 162.56 203.2 0)
+			(at 254 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4668,7 +4518,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 203.2 0)
+			(at 254 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4678,7 +4528,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 162.56 203.2 0)
+			(at 254 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5100,7 +4950,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:Conn_Coaxial")
-		(at 119.38 190.5 0)
+		(at 250.19 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5110,7 +4960,7 @@
 		(dnp no)
 		(uuid "4c1935a9-a26c-538b-9f98-c3a1b75099db")
 		(property "Reference" "J1101"
-			(at 121.666 188.214 0)
+			(at 252.476 188.214 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5121,7 +4971,7 @@
 			)
 		)
 		(property "Value" "SMA"
-			(at 122.682 190.246 0)
+			(at 253.492 190.246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5132,7 +4982,7 @@
 			)
 		)
 		(property "Footprint" "pushbroom:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
-			(at 119.38 190.5 0)
+			(at 250.19 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5143,7 +4993,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 190.5 0)
+			(at 250.19 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5153,7 +5003,7 @@
 			)
 		)
 		(property "Description" "SMA input for a known test signal"
-			(at 119.38 190.5 0)
+			(at 250.19 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5414,7 +5264,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 119.38 198.12 0)
+		(at 250.19 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5424,7 +5274,7 @@
 		(dnp no)
 		(uuid "66f5b89c-16e5-57cd-9e1a-857448d5a418")
 		(property "Reference" "#PWRa024"
-			(at 123.19 196.85 0)
+			(at 254 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5436,7 +5286,7 @@
 			)
 		)
 		(property "Value" "C_GND"
-			(at 115.824 201.93 0)
+			(at 246.634 201.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5447,7 +5297,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 119.38 198.12 0)
+			(at 250.19 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5458,7 +5308,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 198.12 0)
+			(at 250.19 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5468,7 +5318,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 119.38 198.12 0)
+			(at 250.19 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6219,7 +6069,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:R")
-		(at 105.41 190.5 90)
+		(at 236.22 190.5 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6229,7 +6079,7 @@
 		(dnp no)
 		(uuid "b3cd97f1-6116-52e5-b13d-45ba896f27d4")
 		(property "Reference" "R1104"
-			(at 102.108 188.468 270)
+			(at 232.918 188.468 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6239,8 +6089,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
-			(at 103.632 192.786 270)
+		(property "Value" "4.7k"
+			(at 234.442 192.786 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6251,7 +6101,7 @@
 			)
 		)
 		(property "Footprint" "pushbroom:R_0603_1608Metric"
-			(at 105.41 190.5 0)
+			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6262,7 +6112,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 105.41 190.5 0)
+			(at 236.22 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6271,8 +6121,8 @@
 				)
 			)
 		)
-		(property "Description" "100 ohm series, protects the mux input"
-			(at 105.41 190.5 0)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7161,7 +7011,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:Conn_01x06")
-		(at 170.18 195.58 0)
+		(at 261.62 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7171,7 +7021,7 @@
 		(dnp no)
 		(uuid "e175e3d0-f9b4-5404-a480-a16bf0dece58")
 		(property "Reference" "J1102"
-			(at 173.99 194.31 0)
+			(at 265.43 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7182,7 +7032,7 @@
 			)
 		)
 		(property "Value" "Spare inputs"
-			(at 173.99 196.85 0)
+			(at 265.43 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7193,7 +7043,7 @@
 			)
 		)
 		(property "Footprint" "pushbroom:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left"
-			(at 170.18 195.58 0)
+			(at 261.62 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7204,7 +7054,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 195.58 0)
+			(at 261.62 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7214,7 +7064,7 @@
 			)
 		)
 		(property "Description" "2.54 mm header, spare top-mux inputs S12-S16"
-			(at 170.18 195.58 0)
+			(at 261.62 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7407,5 +7257,691 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 250.19 195.58) (xy 250.19 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae59a059-78aa-4321-a7bf-625184ccd24c")
+	)
+	(wire
+		(pts
+			(xy 240.03 190.5) (xy 245.11 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14ce56f1-3ab1-48b8-b5b4-e92cd3f6848e")
+	)
+	(wire
+		(pts
+			(xy 256.54 228.6) (xy 254 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36d08a17-b427-4a0f-8062-431c64051624")
+	)
+	(label "EXT_IN"
+		(at 203.2 190.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bbfed5b6-e972-4c7d-a63a-8ead640c3529")
+	)
+	(wire
+		(pts
+			(xy 203.2 190.5) (xy 232.41 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8434cae-c747-45ef-8e03-16edccbd6130")
+	)
+	(label "SPARE1"
+		(at 203.2 200.66 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0618321d-6273-44a7-9bfb-ad6295090c4a")
+	)
+	(wire
+		(pts
+			(xy 203.2 200.66) (xy 232.41 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7186595e-5584-4c71-84d2-9c1d04cb62d7")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 236.22 200.66 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c3d654c8-502b-46a0-8546-5979f560cddd")
+		(property "Reference" "R1105"
+			(at 236.22 198.12 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 236.22 203.2 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 236.22 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bdbbee59-0279-4df5-8449-d61976a8634f")
+		)
+		(pin "2"
+			(uuid "de022b60-ad0e-464e-921b-382f328df13c")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7/5073419b-4a88-58e6-9d72-e1c6817daf4f"
+					(reference "R1105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE2"
+		(at 203.2 210.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "de9331ad-d228-448e-8c80-4c96c2775467")
+	)
+	(wire
+		(pts
+			(xy 203.2 210.82) (xy 232.41 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69287c87-1e90-44af-8a72-92ae57ef0e4a")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 236.22 210.82 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19d25075-6f63-4594-b734-a16e71878d2d")
+		(property "Reference" "R1106"
+			(at 236.22 208.28 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 236.22 213.36 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 236.22 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 210.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5f6ad228-0096-419f-86a2-0210246499eb")
+		)
+		(pin "2"
+			(uuid "2db0308b-ca0b-4034-a86d-5ef60bd70d4c")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7/5073419b-4a88-58e6-9d72-e1c6817daf4f"
+					(reference "R1106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE3"
+		(at 203.2 220.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e461927b-56c1-4790-8232-94e2007f155b")
+	)
+	(wire
+		(pts
+			(xy 203.2 220.98) (xy 232.41 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a936c291-8ea9-474c-8301-558a4bdc221b")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 236.22 220.98 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6efd3ba5-0d9f-4321-97f2-b1c1ccab8802")
+		(property "Reference" "R1107"
+			(at 236.22 218.44 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 236.22 223.52 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 236.22 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "90f2e0de-5a3c-4916-ad89-92da8889759c")
+		)
+		(pin "2"
+			(uuid "64735eeb-d21f-4262-b3fd-f65a90e85da9")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7/5073419b-4a88-58e6-9d72-e1c6817daf4f"
+					(reference "R1107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE4"
+		(at 203.2 231.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7bf6a62e-2042-48dd-b1a5-ab43429c25f6")
+	)
+	(wire
+		(pts
+			(xy 203.2 231.14) (xy 232.41 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d432b8d-bf88-4522-99db-2ae4e284a05a")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 236.22 231.14 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "727f115f-19d5-425b-ae8f-57feec098596")
+		(property "Reference" "R1108"
+			(at 236.22 228.6 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 236.22 233.68 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 236.22 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b040d157-f20e-4d3a-9a31-b9acd5eb10a4")
+		)
+		(pin "2"
+			(uuid "dfcbecdd-6d99-41f2-be32-8389a4d7bbc7")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7/5073419b-4a88-58e6-9d72-e1c6817daf4f"
+					(reference "R1108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE5"
+		(at 203.2 241.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a4bda8f6-95f9-4be7-9c71-321c9ae4099a")
+	)
+	(wire
+		(pts
+			(xy 203.2 241.3) (xy 232.41 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bafc2d20-9d9e-43c3-8394-72948a02e80c")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 236.22 241.3 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed60ff0e-3dea-4495-bfd8-b8ad1dd95e3b")
+		(property "Reference" "R1109"
+			(at 236.22 238.76 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 236.22 243.84 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 236.22 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "4.7k series, keeps the current into the mux and OPA320 input clamps inside their ratings (10 mA up to about 47 V)"
+			(at 236.22 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f98c6db3-b7c8-40c9-b0d7-cdf7c2948cdd")
+		)
+		(pin "2"
+			(uuid "d28cb6e2-af73-40d0-b6c6-19b2d514aa60")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7/5073419b-4a88-58e6-9d72-e1c6817daf4f"
+					(reference "R1109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 240.03 200.66) (xy 245.11 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b07194bd-beb2-43fe-9139-3804e3629aa8")
+	)
+	(wire
+		(pts
+			(xy 245.11 200.66) (xy 245.11 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "468e11f1-1cb3-4435-b9c2-070902a77e35")
+	)
+	(wire
+		(pts
+			(xy 245.11 215.9) (xy 256.54 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "476c8dc8-ec66-40d6-aa51-08c34b91456f")
+	)
+	(wire
+		(pts
+			(xy 240.03 210.82) (xy 242.57 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce2b874e-e049-44ec-957d-24e89a514e53")
+	)
+	(wire
+		(pts
+			(xy 242.57 210.82) (xy 242.57 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0139b203-23e9-4e89-beff-0603b4a54c52")
+	)
+	(wire
+		(pts
+			(xy 242.57 218.44) (xy 256.54 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d98d100-4ccb-462a-9aa1-b7964f7edc13")
+	)
+	(wire
+		(pts
+			(xy 240.03 220.98) (xy 256.54 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61fe06af-9f90-4b2f-b13b-8d453dfa3d71")
+	)
+	(wire
+		(pts
+			(xy 240.03 231.14) (xy 242.57 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20d0cdd1-9a7e-4574-9717-772d3a49af69")
+	)
+	(wire
+		(pts
+			(xy 242.57 231.14) (xy 242.57 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58851d53-7882-4221-91a3-083759b7adfe")
+	)
+	(wire
+		(pts
+			(xy 242.57 223.52) (xy 256.54 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdda43f0-14ce-40f4-b43c-f7fce6e88d02")
+	)
+	(wire
+		(pts
+			(xy 240.03 241.3) (xy 245.11 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61142068-bc39-44c3-90c0-b8004802f88f")
+	)
+	(wire
+		(pts
+			(xy 245.11 241.3) (xy 245.11 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33de4558-1b7d-45d7-849a-5258b9c383b4")
+	)
+	(wire
+		(pts
+			(xy 245.11 226.06) (xy 256.54 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "395664e9-9f5f-4686-8ce8-3f63f1a0d4bc")
+	)
+	(text "External inputs (SMA, spare header) go through 4.7k. The mux runs on 10.5 V, the OPA320 behind\nit on 5 V. 4.7k keeps the current into the OPA320 input clamp below its 10 mA rating up to about\n+-47 V on an input, and far below the 30 mA of the mux. See docs/protection.md"
+		(exclude_from_sim no)
+		(at 270.51 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4a7a8db-fe6c-4c5d-bc23-d85d1999fd7f")
 	)
 )

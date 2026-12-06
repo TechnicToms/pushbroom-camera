@@ -22,7 +22,7 @@
 .param rf    = 150      ; kickback filter resistor
 .param cf    = 1n       ; kickback filter capacitor, C0G
 .param ccab  = 30p      ; ribbon cable plus traces per channel
-.param rser  = 75       ; series resistor at each channel buffer output
+.param rser  = 1k       ; series resistor at each channel buffer output (1k limits the current into an unpowered controller)
 
 V5  vdd5 0 5
 

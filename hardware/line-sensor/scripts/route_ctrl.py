@@ -17,7 +17,7 @@ BEND_COST, VIA_COST = 0.6, 8.0          # vias cost about 8 grid steps: lines hu
 # tuning knobs for experiments (environment), the defaults are the chosen values
 BEND_COST = float(os.environ.get('RC_BEND', BEND_COST)); VIA_COST = float(os.environ.get('RC_VIA', VIA_COST))
 ZONE_PEN = float(os.environ.get('RC_ZONE', 0.3))     # extra cost per cell for a digital net in the analog zone and back
-SEED = int(os.environ.get('RC_SEED', 2))              # 0 = plain order by extent, else a shuffled variant
+SEED = int(os.environ.get('RC_SEED', 10))              # 0 = plain order by extent, else a shuffled variant
 POLISH = int(os.environ.get('RC_POLISH', 2))          # rounds of rip-up and shorter reroute after convergence
 LAY = (pcbnew.B_Cu, pcbnew.F_Cu)
 ALL = {pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu}

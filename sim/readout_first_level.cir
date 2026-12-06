@@ -17,7 +17,7 @@
 .param tstep = 200u     ; first-level mux dwell per pixel
 .param tbbm  = 50n      ; break-before-make gap of the MUX36S16 (30 to 54 ns)
 .param ccab  = 30p      ; ribbon cable plus traces per channel
-.param rser  = 75       ; series resistor at the channel buffer output
+.param rser  = 1k       ; series resistor at the channel buffer output
 .param cpix  = 9.09p    ; PIX line, guard patch and pads of the routed layout, largest of the 128
 *                         (4.6 to 9.1 pF, docs/post-layout-analysis.md), 0 before layout
 

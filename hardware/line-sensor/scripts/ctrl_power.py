@@ -96,6 +96,11 @@ track([vw, (vw[0], yj), (xw, yj + 1.0), (xw, tp[1])], 'J1202', 'A9', 0.3)
 track([ve, (ve[0], yj), (xe, yj + 1.0), (xe, ybus)], 'J1202', 'A4', 0.3)
 via(xe, ybus, 'J1202', 'A4', big=False); via(xw, ybus, 'J1202', 'A9', big=False)
 track([(xe, ybus), (xw, ybus)], 'J1202', 'A4', 0.3, pcbnew.B_Cu)
+# USB ESD U1203 (turned 90 degrees, top row D- pin 6, VBUS pin 5, D+ pin 4): VBUS leaves the B.Cu bar straight
+# down and comes up through a via between the two data pins, so D- and D+ can come straight down from the resistors
+v5 = xy('U1203', 5); v5y = v5[1] - 0.95
+track([(v5[0], ybus), (v5[0], v5y)], 'U1203', 5, 0.3, pcbnew.B_Cu); via(v5[0], v5y, 'U1203', 5, big=False)
+track([(v5[0], v5y), v5], 'U1203', 5, 0.3)
 # RP2040 fanout under the body, as on the Pico: the ring between the pads and the exposed pad (1.4 mm wide)
 # takes 0.45 mm vias, tented under the package.
 #  - DVDD (pins 23, 45, 50) has one via per pin, joined on In2 by a short 0.3 mm track that also reaches the

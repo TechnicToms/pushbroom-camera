@@ -26,6 +26,7 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | W25Q128JV | WSON-8 6 x 5 mm, order W25Q128JVPIQ | `WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm` | Winbond rev F, D2 3.40, E2 4.30 mm |
 | ESP32-C3-WROOM-02 | module with PCB antenna | `ESP32-C3-WROOM-02` | Espressif datasheet, see antenna below |
 | B140, SMAJ15A | SMA (DO-214AC) | `D_SMA` | pad 1 cathode |
+| USBLC6-2SC6 | SOT-23-6 | `SOT-23-6` | ST, I/O1 on pins 1 and 6, I/O2 on 3 and 4, GND 2, VBUS 5 |
 | Resistors, LED | 0603 | `R_0603_1608Metric`, `LED_0603_1608Metric` | |
 | 100n, 10n, 1n C0G, 33n, 15p, 1u | 0603 | `C_0603_1608Metric` | 1u in 25 V X7R for the 10.5 V rail |
 | 4.7u | 0805 | `C_0805_2012Metric` | |
@@ -34,6 +35,7 @@ All footprints are copies in `hardware/lib/pushbroom.pretty`, 3D models (STEP on
 | 47u 25V polymer | 6.3 x 5.8 mm can | `CP_Elec_6.3x5.8` | |
 | 2.2 µH | Coilcraft XAL4020 size | `L_Coilcraft_XAL4020-XXX` | 4 x 4 mm, saturation at least 2 A, DCR at most 50 mΩ (power-design.md) |
 | PTC 0.2 A, 0.5 A | 1812 | `Fuse_1812_4532Metric` | pick a part rated at least 16 V when ordering |
+| PTC 0.1 A (GPIO header) | 0805 | `Fuse_0805_2012Metric` | Littelfuse 0805L010, 15 V |
 | 12 MHz crystal | 3225, 4 pads | `Crystal_SMD_3225-4Pin_3.2x2.5mm` | pads 2 and 4 to ground |
 | RESET, BOOTSEL | 4.2 x 3.2 mm tact switch | `SW_SPST_PTS810` | |
 | 5k trimmer (VRST) | Bourns 3314J | `Potentiometer_Bourns_3314J_Vertical` | |

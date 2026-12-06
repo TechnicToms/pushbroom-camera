@@ -10,6 +10,145 @@
 		(comment 1 "Author: Tom Sander")
 	)
 	(lib_symbols
+		(symbol "pushbroom:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "pushbroom:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -1570,16 +1709,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 222.25) (xy 322.58 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e9ec364-15fb-5df4-9833-8270aee52a52")
-	)
-	(wire
-		(pts
 			(xy 281.94 208.28) (xy 281.94 210.82)
 		)
 		(stroke
@@ -1587,16 +1716,6 @@
 			(type default)
 		)
 		(uuid "3f551b64-d4a2-5aec-b407-4590e4fb278b")
-	)
-	(wire
-		(pts
-			(xy 325.12 219.71) (xy 322.58 219.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "433cb8ab-c1f1-5fcf-903f-fd9ad33e1739")
 	)
 	(wire
 		(pts
@@ -1860,16 +1979,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 217.17) (xy 322.58 217.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "89ae7d2e-42f1-56d4-8ffc-f390094fc9d2")
-	)
-	(wire
-		(pts
 			(xy 213.36 208.28) (xy 213.36 210.82)
 		)
 		(stroke
@@ -2077,16 +2186,6 @@
 			(type default)
 		)
 		(uuid "c1d59e63-7100-5d25-84f0-cd1543f1419e")
-	)
-	(wire
-		(pts
-			(xy 325.12 224.79) (xy 322.58 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c381269b-b168-58d7-9a89-f687f04bb445")
 	)
 	(wire
 		(pts
@@ -2488,16 +2587,6 @@
 		)
 		(uuid "313aae3b-f205-553f-9878-cd1512449c1d")
 	)
-	(label "MOT_EN"
-		(at 322.58 222.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3f3870a0-1bbc-53cc-aaf8-d8c2fbd21ea6")
-	)
 	(label "B1"
 		(at 207.01 87.63 180)
 		(effects
@@ -2748,16 +2837,6 @@
 		)
 		(uuid "9138c143-412a-546f-9046-31740cb57b2d")
 	)
-	(label "STEP"
-		(at 322.58 217.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "95cb4b4f-d57c-569c-905e-17e9ee091a0c")
-	)
 	(label "CH3_IN"
 		(at 107.95 69.85 180)
 		(effects
@@ -2887,16 +2966,6 @@
 			(justify right bottom)
 		)
 		(uuid "c4268b0f-b491-5a37-a9dc-f5e15c515163")
-	)
-	(label "DIR"
-		(at 322.58 219.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c6bbd55b-f465-5ee7-b5cb-121f19b6d3ad")
 	)
 	(label "B1"
 		(at 107.95 87.63 180)
@@ -3214,7 +3283,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:GND")
-		(at 322.58 224.79 0)
+		(at 353.06 234.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3224,7 +3293,7 @@
 		(dnp no)
 		(uuid "192adfaf-4a63-5aab-954c-d403b9477e2c")
 		(property "Reference" "#PWRk022"
-			(at 326.39 223.52 0)
+			(at 356.87 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3236,7 +3305,7 @@
 			)
 		)
 		(property "Value" "C_GND"
-			(at 322.58 228.6 0)
+			(at 353.06 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3247,7 +3316,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 322.58 224.79 0)
+			(at 353.06 234.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3258,7 +3327,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 224.79 0)
+			(at 353.06 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3268,7 +3337,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 322.58 224.79 0)
+			(at 353.06 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5081,7 +5150,7 @@
 	)
 	(symbol
 		(lib_id "pushbroom:Conn_01x04")
-		(at 330.2 219.71 0)
+		(at 360.68 229.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5091,7 +5160,7 @@
 		(dnp no)
 		(uuid "bbaf710f-13cb-5d2e-aac7-ebadacc9963e")
 		(property "Reference" "J1402"
-			(at 334.01 218.44 0)
+			(at 364.49 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5102,7 +5171,7 @@
 			)
 		)
 		(property "Value" "Turntable"
-			(at 334.01 220.98 0)
+			(at 364.49 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5113,7 +5182,7 @@
 			)
 		)
 		(property "Footprint" "pushbroom:PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left"
-			(at 330.2 219.71 0)
+			(at 360.68 229.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5124,7 +5193,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.2 219.71 0)
+			(at 360.68 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5134,7 +5203,7 @@
 			)
 		)
 		(property "Description" "to the TMC2209 driver: 1 STEP, 2 DIR, 3 EN, 4 GND"
-			(at 330.2 219.71 0)
+			(at 360.68 229.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6613,5 +6682,576 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 355.6 234.95) (xy 353.06 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7a60563-a657-41ef-8de7-16be002d8526")
+	)
+	(label "STEP"
+		(at 330.2 222.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7899b970-0031-4b6b-991d-ae5c4bad68e7")
+	)
+	(wire
+		(pts
+			(xy 330.2 222.25) (xy 335.28 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44be100c-4587-4fa7-9c55-19c230efbc27")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 339.09 222.25 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e4f575b-c727-4aed-ad8c-c1617d0d3fc5")
+		(property "Reference" "R1414"
+			(at 339.09 219.71 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 339.09 224.79 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 339.09 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 339.09 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1k series, limits the current into the RP2040 pin on a miswired driver cable (20 mA from 24 V) and slows the edges"
+			(at 339.09 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4428c6d7-33b8-4361-91a8-d209e7850bd7")
+		)
+		(pin "2"
+			(uuid "e14ef139-96ad-4d58-81f9-8d3a8b8cdbc6")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7"
+					(reference "R1414")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "DIR"
+		(at 330.2 229.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1120b0a1-5c20-4c7c-bb4e-b006ea7c4bc0")
+	)
+	(wire
+		(pts
+			(xy 330.2 229.87) (xy 335.28 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b0dc878-fd19-47c0-9afc-e2d19b48db9c")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 339.09 229.87 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e63e0f65-7555-4d32-800b-c29b43501a94")
+		(property "Reference" "R1415"
+			(at 339.09 227.33 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 339.09 232.41 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 339.09 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 339.09 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1k series, limits the current into the RP2040 pin on a miswired driver cable (20 mA from 24 V) and slows the edges"
+			(at 339.09 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "908feecb-9554-498c-b539-c0fa7eb63efa")
+		)
+		(pin "2"
+			(uuid "611ee6dc-13f7-4225-8d5c-28e75f24c29d")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7"
+					(reference "R1415")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "MOT_EN"
+		(at 330.2 237.49 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "635bbf10-a066-4d6c-aaa4-11f5cf98341d")
+	)
+	(wire
+		(pts
+			(xy 330.2 237.49) (xy 335.28 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9746c93-ab12-47df-bd8f-d22f51228cc0")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 339.09 237.49 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a49552a6-7c98-4dc2-babe-8ca6319e9a9f")
+		(property "Reference" "R1416"
+			(at 339.09 234.95 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 339.09 240.03 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 339.09 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 339.09 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1k series, limits the current into the RP2040 pin on a miswired driver cable (20 mA from 24 V) and slows the edges"
+			(at 339.09 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "77e1bc61-9a3c-4c01-a0d4-77d8715a644b")
+		)
+		(pin "2"
+			(uuid "a1f6bf6a-90e9-4381-abd6-9d83a04a0931")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7"
+					(reference "R1416")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 342.9 222.25) (xy 347.98 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "984f0e55-966f-4552-b293-85b55122c0c7")
+	)
+	(wire
+		(pts
+			(xy 347.98 222.25) (xy 347.98 227.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9846dd9-b927-426c-b418-da9d4213c128")
+	)
+	(wire
+		(pts
+			(xy 347.98 227.33) (xy 355.6 227.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f43df715-99fe-41df-a189-e1490d9da6c4")
+	)
+	(wire
+		(pts
+			(xy 342.9 229.87) (xy 355.6 229.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0de3957e-61a4-4049-bf15-ed91175ea859")
+	)
+	(wire
+		(pts
+			(xy 342.9 237.49) (xy 345.44 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "727dec4e-d7c2-4105-aa47-8d3e5e06dca3")
+	)
+	(wire
+		(pts
+			(xy 345.44 237.49) (xy 347.98 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6516a91-c46b-48a2-878b-58b99c05e389")
+	)
+	(wire
+		(pts
+			(xy 347.98 237.49) (xy 347.98 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cd5b53f-5f91-404b-b9cc-72a9e5382c9c")
+	)
+	(wire
+		(pts
+			(xy 347.98 232.41) (xy 355.6 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5ac5c6b-69c7-4c28-b0f7-34f4d1b7cdab")
+	)
+	(junction
+		(at 345.44 237.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ab8e033-989d-41e9-afd4-a67235c9e9be")
+	)
+	(wire
+		(pts
+			(xy 345.44 237.49) (xy 345.44 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03d630f0-414b-4bff-8019-4acbb1136414")
+	)
+	(symbol
+		(lib_id "pushbroom:R")
+		(at 349.25 246.38 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c1721ac-656c-4901-91ac-3a30aa0a9283")
+		(property "Reference" "R1417"
+			(at 349.25 243.84 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 349.25 248.92 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "pushbroom:R_0603_1608Metric"
+			(at 349.25 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "10k pull-up, keeps the TMC2209 disabled (EN high) while the RP2040 boots or sits in BOOTSEL"
+			(at 349.25 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "72dae1f1-2be9-4bdc-803c-a952416d67e7")
+		)
+		(pin "2"
+			(uuid "65e3f354-c845-467e-853b-b5036703b5cd")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7"
+					(reference "R1417")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pushbroom:+5V")
+		(at 353.06 246.38 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c3b6a0d2-0e35-4f91-b5f1-ae285fc31153")
+		(property "Reference" "#PWRk100"
+			(at 353.06 250.19 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "C_3V3"
+			(at 356.36 246.38 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 353.06 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 246.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "92115a53-cf84-4029-88f8-e828526cde4f")
+		)
+		(instances
+			(project "line-sensor"
+				(path "/ce090a1c-41f7-4362-8538-97c9ca3c9a03/f674352c-5535-5a9f-9422-f0de7827bbe7"
+					(reference "#PWRk100")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Turntable: 1k in series on STEP, DIR and MOT_EN against wiring faults at the external driver.\n10k pull-up on MOT_EN, the TMC2209 EN input is active low and the RP2040 pins start as inputs with pull-down."
+		(exclude_from_sim no)
+		(at 190.5 245.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5db6e46c-6883-447a-9caf-bece5e80c1fb")
 	)
 )

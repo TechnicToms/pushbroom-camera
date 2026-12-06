@@ -56,6 +56,11 @@ def place_controller(b, FP, CX, CY):
     place('J1102', 25.4, 42.5, 270)
     place('J1101', 40.2, H - 2.1, 270)
     two('R1104', 35.0, 43.4, 'N')
+    # 4.7k series resistors of the spare inputs (docs/protection.md) in the block west of the ADC driver,
+    # between the pulldown column and U1102 (R1104 for the SMA input sits at the SMA)
+    for r, (x, y) in zip(('R1105', 'R1106', 'R1107', 'R1108', 'R1109'),
+                         ((26.0, 36.0), (26.0, 38.3), (22.6, 36.0), (22.6, 38.3), (19.2, 36.0))):
+        two(r, x, y, 'W')
     # analog LDOs along the north edge, IN on the east side, OUT on the west side
     def ldo(u, cin, cnr, cff, cout, r1, r2, x, y=2.6):
         place(u, x, y, 0)
@@ -103,8 +108,13 @@ def place_controller(b, FP, CX, CY):
     two('R1208', 60.6, 11.0, 'N')
     two('R1205', 41.2, 12.2, 'S')        # QSPI_SS to the boot button
     two('R1206', 42.75, 12.2, 'N')       # QSPI_SS pull-up
-    two('R1209', 64.4, 15.4, 'N')
-    two('D1201', 66.0, 15.4, 'N')
+    place('U1203', 65.3, 16.6, 90)        # USB ESD below the USB series resistors and clear of the VBUS bar, D- (6, 1) west column, D+ (4, 3) east
+    two('R1209', 60.2, 19.4, 'N')         # status LED in the strip above the GPIO header
+    two('D1201', 61.8, 19.4, 'N')
+    two('F1201', 64.6, 19.7, 'W')         # PTC in the 3V3 pin of the GPIO header
+    # turntable 1k series resistors and the MOT_EN pull-up east of the GPIO header
+    two('R1414', 70.45, 33.4, 'W'); two('R1415', 73.55, 33.4, 'W')
+    two('R1416', 70.45, 34.95, 'W'); two('R1417', 73.55, 34.95, 'W')
 
     # ------------------------------------------------------------ power entry and buck (north east)
     place('J1001', 83.4, 4.6, 0)
@@ -129,6 +139,6 @@ def place_controller(b, FP, CX, CY):
     two('R1303', 72.6, 30.8, 'S'); two('R1304', 74.2, 30.8, 'S'); two('R1302', 70.2, 30.8, 'N')
 
     # ------------------------------------------------------------ test points, mounting holes
-    place('T1004', 26.55, 9.2); place('T1003', 38.7, 9.2); place('T1002', 50.85, 9.2); place('T1005', 25.8, 37.0)
-    place('T1001', 72.4, 22.6); place('T1006', 72.2, 34.0); place('T1007', 72.2, 37.2); place('T1201', 60.0, 14.8)
+    place('T1004', 26.55, 9.2); place('T1003', 38.7, 9.2); place('T1002', 50.85, 9.2); place('T1005', 46.3, 39.1)
+    place('T1001', 72.4, 22.6); place('T1006', 17.6, 9.7); place('T1007', 72.2, 37.2); place('T1201', 60.0, 14.8)
     return W, H
