@@ -37,7 +37,7 @@ Two shops cover everything, checked on 2026-12-04 (Mouser could not be checked, 
 
 LCSC ships together with a JLCPCB order (one parcel, choose the combined shipping), so the second shop adds almost no shipping. DigiKey ships free above about 60 USD. Both totals are without VAT. Import VAT is due on both parcels, at DigiKey depending on whether the checkout shows duties included.
 
-`python3 scripts/order_split.py` (in `hardware/line-sensor`) writes `order_digikey.csv` and `order_lcsc.csv` from the list, ready for the DigiKey BOM upload and the LCSC BOM tool, and prints the totals. Move a line by changing its buy_from (both numbers are in the list) and run it again. Check the stock in both carts before paying, several lines were close to running out (see the notes).
+`python3 scripts/order_split.py` (in `hardware/line-sensor`) writes `order_digikey.csv` and `order_lcsc.csv` from the list, ready for the DigiKey BOM upload and the LCSC BOM tool, and prints the totals. The DigiKey file also carries manufacturer and MPN, so a line without a DigiKey number can be matched by MPN in the BOM manager (choose that column when uploading). The script lists every line without a distributor number. Move a line by changing its buy_from (both numbers are in the list) and run it again. Check the stock in both carts before paying, several lines were close to running out (see the notes).
 
 ## How much to order (decided 2026-12-06)
 
