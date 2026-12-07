@@ -31,8 +31,8 @@ Two shops cover everything, checked on 2026-12-04 (Mouser could not be checked, 
 
 | Shop | Lines | Total | Why |
 | --- | --- | --- | --- |
-| DigiKey (digikey.de) | 32 | about 722 EUR | the only stock of the SST4117 (358 EUR for 160), the MUX36S16 in the 5 x 5 mm package, enough ADG1212 (LCSC had 24 of 36) and the ADS8860. Also the connectors, the 0.1 % 35.2k and the parts LCSC lacks |
-| LCSC (lcsc.com) | 31 | about 129 USD | the XAL4020 inductor (gone at DigiKey) and the parts DigiKey had on backorder (OPA320, TPS7A2033, 0.2 A PTC, several resistors), and everything that is clearly cheaper there. The same lines at DigiKey would cost about 187 EUR |
+| DigiKey (digikey.de) | 31 | about 722 EUR | the only stock of the SST4117 (358 EUR for 160), the MUX36S16 in the 5 x 5 mm package, enough ADG1212 (LCSC had 24 of 36) and the ADS8860. Also the connectors, the 0.1 % 35.2k and the parts LCSC lacks |
+| LCSC (lcsc.com) | 34 | about 131 USD | the XAL4020 inductor (gone at DigiKey) and the parts DigiKey had on backorder (OPA320, TPS7A2033, 0.2 A PTC, several resistors), and everything that is clearly cheaper there. The same lines at DigiKey would cost about 187 EUR |
 | JLCPCB | 1 | with the boards | paste stencil |
 
 LCSC ships together with a JLCPCB order (one parcel, choose the combined shipping), so the second shop adds almost no shipping. DigiKey ships free above about 60 USD. Both totals are without VAT. Import VAT is due on both parcels, at DigiKey depending on whether the checkout shows duties included.
@@ -41,7 +41,7 @@ LCSC ships together with a JLCPCB order (one parcel, choose the combined shippin
 
 ## How much to order (decided 2026-12-06)
 
-One panel, one focal plane board and one controller, with the spares below. About 717 EUR at DigiKey and 129 USD at LCSC, 87 % of the DigiKey part is the pixel channel parts (SST4117 358 EUR, ADG1212 164 EUR, MUX36S16 101 EUR). Two alternatives were looked at and not taken:
+One panel, one focal plane board and one controller, with the spares below. About 722 EUR at DigiKey and 131 USD at LCSC, 87 % of the DigiKey part is the pixel channel parts (SST4117 358 EUR, ADG1212 164 EUR, MUX36S16 101 EUR). Two alternatives were looked at and not taken:
 
 - Parts for 2.5 focal plane boards. About 1670 EUR at DigiKey and 255 USD at LCSC, 2.3 times the single set.
 - A staged order with pixel parts for 2 channels first (about 290 EUR at DigiKey), the other 6 channels after channel 1 is measured. Cheaper at first, slightly more in total.
@@ -98,9 +98,22 @@ Notes for assembly and bring-up that need no board change:
 
 **Photodiode dark current, the largest open question.** The TEMD7000X01 data sheet gives 1 nA typical and 3 nA maximum reverse dark current at 10 V and 25 °C (doc 81951, Basic Characteristics and Fig. 1), about 500 times the 2 pA in the pixel simulations. 1 nA on the 3.7 pF sense node fills the 3.3 V well in about 12 ms, shorter than the planned 18.8 ms integration, and it is 4 times the expected 250 pA indoor signal. At about 3 V reverse bias it will be lower, perhaps half, the data sheet gives no value. The board works either way, integration time is a firmware setting from 1 ms upward. Indoors the camera may need integration times of a few ms with the dark current as a large offset that has to be subtracted with dark frames at the same temperature (the data sheet curve rises about 10 times per 27 °C). Measure it on the first channel in probe mode, as the slope of the sense node in the dark.
 
+## Second check (2026-12-07)
+
+Run again before ordering, on the board as committed after the review above.
+
+- ERC 0 violations. DRC 0 unconnected items, schematic parity 0. What remains are 8 starved thermals (ground pads of the channel muxes, still connected by tracks) and 4 silk warnings (ESP32 module outline over the board edge, J1 and J1001 outlines over their hold-down pads).
+- order.csv against the netlist, all 675 orderable parts have exactly one row with the right value and footprint, quantities match. JP1 is copper only.
+- Mounting holes H1 to H4 match BOARD_HOLES in body_std.scad, H5 and H6 match the controller inserts of the back wall, the photodiode rows sit at ±1.725 mm about the optical axis.
+- JLCPCB limits, smallest track 0.15 mm, clearance 0.1 mm, vias 0.2/0.45 mm, mouse bite holes 0.5 mm NPTH, silk text at least 0.8 mm high. About 2500 footprint outline lines are 0.12 mm wide, below the recommended 0.15 mm, they print thin.
+- Every exposed pad has divided paste apertures. The 0.2 mm vias in the pads of the ribbon headers take about 0.05 mm³ of solder each against about 0.3 mm³ of metal from the paste, so filled vias are not needed.
+- Footprints against the manufacturers' drawings, independent of the review above. TEMD7000X01, SST4117 (SOT-23), ADG1212 (CP-16-21), MUX36S16 (RTV0032E), ADS8860 (DRC), T520B on the 1210 pads, USBLC6-2SC6, TPS62933F (SOT-583), TPS7A49 (DGN), TPS7A2033, 0805L010YR, XAL4020, W25Q128JV (WSON-8), RP2040 and the crystal all fit, pad 1 and the exposed pads land on the right nets. The T520B sits fully on its pads but with a short toe fillet (about 0.3 mm).
+
+At the JLCPCB order page choose 4 layers, 1.6 mm, stackup JLC04161H-7628 (the one the capacitance extraction assumed), ENIG, panel size 182.1 x 110.85 mm with 2 different designs, and check what the 0.2 mm vias add to the price.
+
 ## Open points
 
-- **Lines without a price** (added or changed on 2026-12-06). USBLC6-2SC6 (LCSC C7519, minimum 5), 0805L010YR (DigiKey F2769CT-ND, LCSC C207020), the 4.7k and 1M resistors, R1005 35.7k 0.1 %, C1107 T520B476M006ATE070 and J1402 TSM-104-01-T-SV. They are left out of the totals of `order_split.py`. Check stock and price in the carts and fill in the distributor numbers.
+- **Lines without a price.** Filled in on 2026-12-07 (USBLC6-2SC6 LCSC C7519, R1005 DigiKey YAG1642CT-ND, 1M LCSC C105578, 4.7k LCSC C99782, C1107 DigiKey 399-4024-1-ND, J1402 DigiKey SAM8983-ND). The 0.1 A PTC F1201 moved to LCSC (C207020, 0.19 USD against 0.94 EUR at DigiKey). Every line of both carts now has a distributor number and a price.
 - **5V3_REF divider, R1005 and R1006 both 0.1 %.** Now 35.7k over 10k (5.415 V), see the review above. Both must be 0.1 %, a 1 % R2 alone moves the output by up to 0.86 % (46 mV).
 - **Ribbon header J2, J1401.** 3M D2526-6V0C-AR-WE (DigiKey MSH26ECT-ND). Checked against the 3M drawing, each 0.62 mm lead foot lands fully on the 1.02 mm pad of the footprint, no change needed.
 - **SMD pin headers J1102, J1201, J1402, J1203.** Samtec TSM from DigiKey. The single-row TSM ...-SV has the leg of pin 1 on the right. J1402 now has the Pin1Right footprint and takes the 4-pin part directly. J1201 (1 x 3, odd) fits the Pin1Left footprint turned around. J1102 (1 x 6) takes the 7-pin with pin 1 snipped, mounted with the leftover block at the pad 6 end. J1203 (2 x 6) fits as it is. The DigiKey numbers of the 3-pin, 7-pin and 2 x 6 came from a search, check them in the cart.
@@ -110,5 +123,5 @@ Notes for assembly and bring-up that need no board change:
 - **Schematic descriptions** corrected on 2026-12-06 (LDO output capacitors, C1107, F1, F1001, J1, J1001).
 - **Polymer capacitor C1, C1001.** Checked, the Panasonic C6 land (a = 2.1, b = 9.1, c = 1.6 mm) matches the footprint.
 - **12 V terminal J1, J1001.** The CSV has Phoenix 1771091 (PTSM 0,5/ 2-2,5-V SMD, same series as the 1814702 of the footprint). Signal and hold-down pads checked against the series drawing, they fit.
-- **Stock.** Several lines had little stock or were on backorder at one shop on 2026-12-04 (REF6050 7 at LCSC, 22 uF 30 at LCSC, 2 x 6 header 27 at DigiKey, OPA320 and TPS7A2033 out at DigiKey). The notes name the fallback at the other shop. Lead times at TI were 6 to 26 weeks, so order soon once the boards are final.
+- **Stock.** Several lines had little stock or were on backorder at one shop on 2026-12-04 (REF6050 7 at LCSC, 22 uF 30 at LCSC, 2 x 6 header 27 at DigiKey, OPA320 and TPS7A2033 out at DigiKey). The notes name the fallback at the other shop. Lead times at TI were 6 to 26 weeks, so order soon once the boards are final. Checked again on 2026-12-07, every critical line is in stock above the order quantity (SST4117 5079, ADG1212 695, MUX36S16 2328, ADS8860 2536 at DigiKey, OPA320 9416, TPS7A2033 164885, XAL4020-222 11260 at LCSC). The REF6050 at LCSC is down to 8, check it right before paying, the DigiKey REF6050IDGKT is the fallback. DigiKey shows 52 weeks factory lead time for the ADG1212, so the 695 in stock are what there is for now.
 - **TEMD7000X01** is MSL 3. Bake it before reflow if the bag has been open longer than its floor life.
