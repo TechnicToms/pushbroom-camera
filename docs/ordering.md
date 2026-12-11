@@ -69,6 +69,24 @@ The mounting holes H1 to H6 and the mouse bites MB1 to MB3 exist only in the PCB
 
 J2 and J1401 are 2 x 13 IDC box headers (26 pins). The cable is plain 26-way grey flat cable at 1.27 mm pitch with an IDC socket at each end, at most 0.4 m long. No special cable with ground wires is needed, the pinout already interleaves them. Every channel CH1 to CH8 sits on an odd pin with a ground pin next to it, RST and the four address lines follow on pins 17 to 22, and pins 23 to 26 are ground again. Order 1 m of cable and four sockets, which allows a second try at crimping. The sockets can be pressed in a vice with two flat jaws.
 
+## Fab outputs
+
+`scripts/fab.sh` (in `hardware/line-sensor`) writes the Gerbers and drill files to `hardware/line-sensor/fab/` and packs `fab/line-sensor-jlcpcb.zip`, the file to upload at JLCPCB. Settings as in JLCPCB's KiCad guide (Protel extensions, no X2 and no netlist attributes, soldermask subtracted from the silkscreen, Excellon in mm with PTH and NPTH separate). The script first checks that the zone fills in the board file are current and stops if a refill would change the copper, so fill the zones (B) and save in KiCad after every board change.
+
+| File | Content |
+| --- | --- |
+| .gtl, .g1, .g2, .gbl | copper F.Cu, In1.Cu, In2.Cu, B.Cu |
+| .gts, .gbs | solder mask |
+| .gto, .gbo | silkscreen |
+| .gtp, .gbp | paste, the top one is the stencil |
+| .gm1 | board outline, 182 x 110.75 mm |
+| PTH.drl | 1555 vias 0.2 mm, 116 vias 0.3 mm, 12 thermal vias 0.2 mm in footprints, 4 USB-C shield slots 0.6 mm |
+| NPTH.drl | 30 mouse bite holes 0.5 mm, 2 USB-C pegs 0.65 mm, 6 mounting holes 3.2 mm |
+
+The drill maps (PDF) stay outside the zip, for checking by eye. JLCPCB shows its own render of the upload, compare it with `docs/pcb/` before paying.
+
+**Ordered 2026-12-11 at JLCPCB**, tag `line-sensor-v0.1` (the zip in `fab/` is the uploaded file). 5 panels, FR-4 4 layers 1.6 mm, stackup JLC04161H-7628, 1 oz outer and 0.5 oz inner copper, 2 different designs as panel by customer, 182 x 110.75 mm, ENIG 1U", green with white silkscreen, plugged vias, minimum via 0.2/0.35 mm (which brings FR4 TG155 and the 4-wire Kelvin test), flying probe test, mark removed. Frameless top stencil, thickness chosen by JLCPCB.
+
 ## Paste stencil
 
 The stencil comes with the PCB order at JLCPCB (top side, frameless is enough for hand printing). All parts sit on the top side except J1 (12 V terminal) and J2 (ribbon header) of the focal plane board. Both have large pads and are soldered with the iron after reflow, so a bottom stencil is not needed.
@@ -109,7 +127,7 @@ Run again before ordering, on the board as committed after the review above.
 - Every exposed pad has divided paste apertures. The 0.2 mm vias in the pads of the ribbon headers take about 0.05 mm³ of solder each against about 0.3 mm³ of metal from the paste, so filled vias are not needed.
 - Footprints against the manufacturers' drawings, independent of the review above. TEMD7000X01, SST4117 (SOT-23), ADG1212 (CP-16-21), MUX36S16 (RTV0032E), ADS8860 (DRC), T520B on the 1210 pads, USBLC6-2SC6, TPS62933F (SOT-583), TPS7A49 (DGN), TPS7A2033, 0805L010YR, XAL4020, W25Q128JV (WSON-8), RP2040 and the crystal all fit, pad 1 and the exposed pads land on the right nets. The T520B sits fully on its pads but with a short toe fillet (about 0.3 mm).
 
-At the JLCPCB order page choose 4 layers, 1.6 mm, stackup JLC04161H-7628 (the one the capacitance extraction assumed), ENIG, panel size 182.1 x 110.85 mm with 2 different designs, and check what the 0.2 mm vias add to the price.
+At the JLCPCB order page choose 4 layers, 1.6 mm, stackup JLC04161H-7628 (the one the capacitance extraction assumed), ENIG, panel size 182 x 110.75 mm (outline of the Gerbers) with 2 different designs, and check what the 0.2 mm vias add to the price.
 
 ## Open points
 
