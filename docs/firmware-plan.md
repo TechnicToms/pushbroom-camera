@@ -27,9 +27,9 @@ How the camera is operated and what the firmware on the RP2040 and the ESP32-C3 
 | 3 Calibration | darks, flats, linearity, photon transfer | like scan or live, with fixed settings and many repeats | stacks of lines, mean and variance per pixel |
 | 4 Chain test | electronics without pixels, first channel bring-up | top mux on S9 to S16, or one fixed pixel sampled continuously | ADC values, noise, waveforms |
 
-**Mode 1, live line.** The board repeats reset, reset scan, integration and signal scan without moving the motor. You turn the focus knob until the focus figure peaks. With the 180 mm lens the depth of focus is about ±2.8 mm, so the peak is broad, and the M42 lens gives a sharper peak.
+**Mode 1, live line.** The board repeats reset, reset scan, integration and signal scan without moving the motor. You turn the focus tube of the lens until the focus figure peaks. With the DIY lens at f/11 the depth of focus is about ±5.5 mm, so the peak is broad. Focus at f/8 (±4 mm), then change the stop.
 
-**Mode 2, scan.** Parameters are the number of lines, microsteps per line (18 for one IFOV of the 180 mm lens on the 1:5 belt), direction, integration time and settle time. Always approach the start position from the same side (backlash), so the firmware first moves a few lines past the start and back. The mirror scanner later uses the same mode with 9 microsteps per line.
+**Mode 2, scan.** Parameters are the number of lines, microsteps per line (18.5 for one IFOV of the 175 mm DIY lens on the 1:5 belt, so 18 gives lines 3 % finer than the IFOV and the host resamples), direction, integration time and settle time. Always approach the start position from the same side (backlash), so the firmware first moves a few lines past the start and back. The mirror scanner later uses the same mode with about 9 microsteps per line.
 
 **Mode 3, calibration.** No new firmware function, only fixed settings and repeats, with the host doing the statistics.
 - Darks with the lens cap on. Run them with the motor enabled and disabled, WiFi on and off, and USB on battery and on a charging laptop, to see each disturbance (CLAUDE.md, EMI).
@@ -82,7 +82,7 @@ The RP2040 appears as one USB device with two serial ports (CDC, through TinyUSB
 | 0, camera | commands from the host as text lines, everything from the camera as framed binary packets |
 | 1, ESP bridge | USB to UART bridge to the ESP32-C3, for esptool and the ESP log |
 
-**Commands** are short text lines, for example `SCAN lines=891 step=18 dir=+ int_us=18800 settle_ms=10`, `LIVE int_us=5000`, `CHAIN in=10 n=10000`, `PROBE addr=6 ch=4 rate=200000 rst=pulse`, `STOP`, `STATUS`. Each gets a reply packet (OK or error with text).
+**Commands** are short text lines, for example `SCAN lines=889 step=18 dir=+ int_us=18800 settle_ms=10`, `LIVE int_us=5000`, `CHAIN in=10 n=10000`, `PROBE addr=6 ch=4 rate=200000 rst=pulse`, `STOP`, `STATUS`. Each gets a reply packet (OK or error with text).
 
 **Packets**, little endian:
 
@@ -165,7 +165,7 @@ This order follows the population of the first channel.
 2. ESP bridge on port 1, flash a test firmware onto the ESP, see its log.
 3. ADC through PIO, mode 4 chain test on S9 (offset, noise) and S10 (gain).
 4. RST and the mux addresses from PIO, checked with the scope on the ribbon header J2.
-5. Populate one channel (4 or 5 for the M42 lens). Probe mode on one pixel (reset level, leakage, kTC).
-6. Full line readout and CDS, mode 1 with the M42 lens and the focus knob.
+5. Populate one channel (4 or 5, in the middle of the line). Probe mode on one pixel (reset level, leakage, kTC).
+6. Full line readout and CDS, mode 1 with the DIY lens and its focus tube.
 7. Stepper and mode 2, first panorama.
 8. ESP firmware with the TCP bridge, the same scans over WiFi, then dark frame comparisons in mode 3.

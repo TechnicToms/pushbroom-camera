@@ -1,6 +1,6 @@
 // Lens plate standard of the pushbroom camera body (docs/mechanics.md).
 // Every lens sits on its own plate. The plate closes the opening in the front wall of the body and carries the
-// lens on its optical axis, the focal plane carriage moves behind it on the rail for focus.
+// lens on its optical axis. The focal plane is fixed, so a plate also brings the focus mechanism of its lens.
 //
 // Coordinates: plate centre = optical axis = origin, z = 0 is the back face (inside the body), the front face is at
 // z = PLATE_T, the lens side is +z. +y is up on the camera.
@@ -44,8 +44,10 @@ module plate_label(txt) {
 
 // ISO metric thread, as the solid of the screw. Subtract it to cut an internal thread.
 // The helical thread is invariant under the screw motion, so the exact solid is the planar cross-section extruded
-// with a twist of 360 degrees per pitch. Right hand. clr widens it radially (clearance of a printed nut).
-module iso_thread(d, p, h, clr = 0, n = 120) {
+// with a twist of 360 degrees per lead. Right hand. clr widens it radially (clearance of a printed nut), a negative
+// clr shrinks a printed screw. lead = k * p gives a k-start thread with pitch p.
+module iso_thread(d, p, h, clr = 0, n = 120, lead = undef) {
+    L = is_undef(lead) ? p : lead;
     rmaj = d / 2 + clr;
     rmin = d / 2 - 0.5413 * p + clr;            // nut minor diameter d - 1.0825 p
     // axial profile over one pitch: tooth centred at p/2, flat p/8 at the major and p/4 at the minor diameter
@@ -53,8 +55,8 @@ module iso_thread(d, p, h, clr = 0, n = 120) {
         a <= p / 16 ? rmaj : a >= 3 * p / 8 ? rmin
                            : rmaj - (a - p / 16) / (3 * p / 8 - p / 16) * (rmaj - rmin);
     function m(x) = x - p * floor(x / p);
-    pts = [for (i = [0 : n - 1]) let (th = 360 * i / n, r = prof(m(-p * th / 360))) [r * cos(th), r * sin(th)]];
-    linear_extrude(height = h, twist = -360 * h / p, slices = ceil(h / p * 72), convexity = 10) polygon(pts);
+    pts = [for (i = [0 : n - 1]) let (th = 360 * i / n, r = prof(m(-L * th / 360))) [r * cos(th), r * sin(th)]];
+    linear_extrude(height = h, twist = -360 * h / L, slices = ceil(h / L * 72), convexity = 10) polygon(pts);
 }
 
 // Opened on its own, the file shows the blank plate with the largest opening. A part file sets PART before

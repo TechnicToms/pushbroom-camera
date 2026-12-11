@@ -1,38 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="715" height="318" viewBox="0 0 357.7 158.8" font-family="Helvetica, Arial, sans-serif">
-<rect width="357.7" height="158.8" fill="#fff"/>
-<text x="38.025" y="16" font-size="5" text-anchor="middle">top</text>
-<text x="38.025" y="21" font-size="4" text-anchor="middle" fill="#555">112.1 x 237.6</text>
-<rect x="10" y="24" width="56.05" height="118.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="678" height="272" viewBox="0 0 339.2 135.8" font-family="Helvetica, Arial, sans-serif">
+<rect width="339.2" height="135.8" fill="#fff"/>
+<text x="33.4" y="16" font-size="5" text-anchor="middle">top</text>
+<text x="33.4" y="21" font-size="4" text-anchor="middle" fill="#555">93.6 x 191.6</text>
+<rect x="10" y="24" width="46.8" height="95.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
 <circle cx="48.40" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="48.40" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="20.90" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="20.90" cy="139.90" r="1.3" fill="#fff"/>
-<text x="106.07499999999999" y="16" font-size="5" text-anchor="middle">bottom</text>
-<text x="106.07499999999999" y="21" font-size="4" text-anchor="middle" fill="#555">112.1 x 237.6</text>
-<rect x="78.05" y="24" width="56.05" height="118.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
-<circle cx="95.70" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="95.70" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="123.20" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="123.20" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="105.70" cy="27.40" r="1.3" fill="#d9531e"/>
-<circle cx="105.70" cy="138.40" r="1.3" fill="#d9531e"/>
-<circle cx="115.70" cy="27.40" r="1.3" fill="#d9531e"/>
-<circle cx="115.70" cy="138.40" r="1.3" fill="#d9531e"/>
-<text x="193.0" y="16" font-size="5" text-anchor="middle">right side (+x)</text>
-<text x="193.0" y="21" font-size="4" text-anchor="middle" fill="#555">187.6 x 237.6</text>
-<rect x="146.1" y="24" width="93.8" height="118.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
-<circle cx="163.00" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="163.00" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="193.00" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="193.00" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="223.00" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="223.00" cy="139.90" r="1.3" fill="#fff"/>
-<text x="298.79999999999995" y="16" font-size="5" text-anchor="middle">left side (-x, rail side)</text>
-<text x="298.79999999999995" y="21" font-size="4" text-anchor="middle" fill="#555">187.6 x 237.6</text>
-<rect x="251.89999999999998" y="24" width="93.8" height="118.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
-<circle cx="326.30" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="326.30" cy="139.90" r="1.3" fill="#fff"/>
-<circle cx="271.30" cy="26.90" r="1.3" fill="#fff"/>
-<circle cx="271.30" cy="139.90" r="1.3" fill="#fff"/>
-<text x="10" y="152.8" font-size="4" fill="#555">3 mm black PVC foam, seen from outside, front edge at the top, scale 1:2. White dots are the M3 panel screws, orange dots on the bottom panel the M4 base screws.</text>
+<circle cx="48.40" cy="116.90" r="1.3" fill="#fff"/>
+<circle cx="35.90" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="35.90" cy="116.90" r="1.3" fill="#fff"/>
+<text x="92.19999999999999" y="16" font-size="5" text-anchor="middle">bottom</text>
+<text x="92.19999999999999" y="21" font-size="4" text-anchor="middle" fill="#555">93.6 x 191.6</text>
+<rect x="68.8" y="24" width="46.8" height="95.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
+<circle cx="77.20" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="77.20" cy="116.90" r="1.3" fill="#fff"/>
+<circle cx="104.70" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="104.70" cy="116.90" r="1.3" fill="#fff"/>
+<circle cx="87.20" cy="27.40" r="1.3" fill="#d9531e"/>
+<circle cx="87.20" cy="115.40" r="1.3" fill="#d9531e"/>
+<circle cx="97.20" cy="27.40" r="1.3" fill="#d9531e"/>
+<circle cx="97.20" cy="115.40" r="1.3" fill="#d9531e"/>
+<text x="174.5" y="16" font-size="5" text-anchor="middle">right side (+x)</text>
+<text x="174.5" y="21" font-size="4" text-anchor="middle" fill="#555">187.6 x 191.6</text>
+<rect x="127.6" y="24" width="93.8" height="95.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
+<circle cx="144.50" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="144.50" cy="116.90" r="1.3" fill="#fff"/>
+<circle cx="204.50" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="204.50" cy="116.90" r="1.3" fill="#fff"/>
+<text x="280.29999999999995" y="16" font-size="5" text-anchor="middle">left side (-x)</text>
+<text x="280.29999999999995" y="21" font-size="4" text-anchor="middle" fill="#555">187.6 x 191.6</text>
+<rect x="233.39999999999998" y="24" width="93.8" height="95.8" fill="#2b2b2b" stroke="#000" stroke-width="0.4"/>
+<circle cx="310.30" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="310.30" cy="116.90" r="1.3" fill="#fff"/>
+<circle cx="250.30" cy="26.90" r="1.3" fill="#fff"/>
+<circle cx="250.30" cy="116.90" r="1.3" fill="#fff"/>
+<text x="10" y="129.8" font-size="4" fill="#555">3 mm black PVC foam, seen from outside, front edge at the top, scale 1:2. White dots are the M3 panel screws, orange dots on the bottom panel the M4 base screws.</text>
 </svg>

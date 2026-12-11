@@ -1,9 +1,11 @@
 // Slit mask over the board front. The lens throws a full 2D image onto the focal plane, the board uses only one line
 // of it. The mask, black and matte, takes the rest instead of the shiny parts and white silkscreen, which would
-// scatter it around the box. A 7 mm slit over both pixel rows, vanes leaning out at 20 degrees (wide enough for the
-// f/2 cone of the M42 lens) and end walls make it a stiff trough. Held by the two narrow-side board holes, the screws
-// go on into the carriage inserts.
-// Local coordinates as the carriage (z = 0 at the focal plane). Build: mechanical/build.sh, docs/mechanics.md.
+// scatter it around the box. A 7 mm slit over both pixel rows, vanes leaning out at 20 degrees (the f/8 cone across
+// the line spreads at 3.6 degrees, the 22 degree tilt of the beams to the line ends runs along the vanes) and end
+// walls make it a stiff trough. Held by the two narrow-side board holes, the screws go on into the inserts of the
+// back wall pillars.
+// Local coordinates z = 0 at the focal plane, the part sits at FP_Z in the body. Build: mechanical/build.sh,
+// docs/mechanics.md.
 
 PART = "slit_mask";
 include <body_std.scad>

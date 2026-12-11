@@ -140,3 +140,19 @@ uv run analysis/postlayout/plots.py          # sim/plots/postlayout_*.svg
 
 The circuits are the same as in `pixel_3t.cir` and `readout_first_level.cir` (drawings `pixel_3t.svg`, `readout_chain.svg`).
 
+
+## DIY lens ray trace
+
+`lens_trace.py` traces the self-built lens, one 2 inch plano-convex lens of 175 mm with the flat side to the scene and the stop 25 mm in front, onto the flat focal plane board (`docs/optics.md`). It is plain Python with numpy and scipy, no optics package.
+
+```
+uv run sim/lens_trace.py      # numbers on the terminal, sim/lens_layout.svg and sim/plots/lens_spots.svg
+```
+
+It prints the best flat focus for f/8, f/11 and f/16, the field angle of the line end, distortion and IFOV, the rms spot diameter along the line, the focus travel of the tube, and how much of each beam to the line end gets through the openings of tube, plate and front wall at the ends of the focus range. The lens and mechanics numbers at the top must match `mechanical/diy_lens_std.scad`, `plate2_diy.scad`, `lens_tube.scad` and `front_wall.scad`. FP_Z in `mechanical/body_std.scad` comes from the focal plane it prints.
+
+Things to try
+
+1. Change `STOP_D` between 20 and 30 mm. Further out the line ends get sharper and the beams to them are cut earlier at close focus.
+2. Put in the radius and thickness of another stock lens, for example a 200 mm one (R 103.4 mm), and see how far the board moves.
+3. Set `TR_RANGE` to longer travel and watch the transmission at f/8 drop at closest focus.

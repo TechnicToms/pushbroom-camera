@@ -24,7 +24,7 @@ function raw(i) =
     i == 0 ? ["top", [-X_EDGE[1], -X_EDGE[0]], screws(0, -1)] :
     i == 1 ? ["bottom", X_EDGE, concat(screws(1, 1), [for (x = BASE_INS_X, z = BASE_INS_Z) [x, z, HOLE[1]]])] :
     i == 2 ? ["right side (+x)", Y_EDGE, screws(2, 1)] :
-             ["left side (-x, rail side)", [-Y_EDGE[1], -Y_EDGE[0]], screws(3, -1)];
+             ["left side (-x)", [-Y_EDGE[1], -Y_EDGE[0]], screws(3, -1)];
 // [name, width, length, [[u, v, diameter], ...]]
 function panel(i) = let (r = raw(i))
     [r[0], r[1][1] - r[1][0], Z_EDGE[0] - Z_EDGE[1], [for (h = r[2]) [h[0] - r[1][0], Z_EDGE[0] - h[1], h[2]]]];

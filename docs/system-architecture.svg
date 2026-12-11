@@ -23,15 +23,15 @@
   <text x="97" y="97" text-anchor="middle" font-weight="bold" font-size="14" fill="#5a2a78">Optics</text>
   <g font-size="12" fill="#111" text-anchor="middle">
     <rect x="35" y="115" width="125" height="50" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="136" font-weight="bold">Scene</text><text x="97" y="152">48.6° line FOV</text>
+    <text x="97" y="136" font-weight="bold">Scene</text><text x="97" y="152">55.2° line FOV</text>
     <rect x="35" y="195" width="125" height="50" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="216" font-weight="bold">UV/IR-cut filter</text><text x="97" y="232">screw-in, on lens</text>
+    <text x="97" y="216" font-weight="bold">IR-cut filter</text><text x="97" y="232">25 mm disc at the stop</text>
     <rect x="35" y="275" width="125" height="70" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="296" font-weight="bold">Enlarger lens</text><text x="97" y="312">180 mm f/5.6</text><text x="97" y="328">image circle ≈ 210 mm</text>
+    <text x="97" y="296" font-weight="bold">DIY lens</text><text x="97" y="312">plano-convex 175 mm</text><text x="97" y="328">stop f/11 in front</text>
     <rect x="35" y="375" width="125" height="110" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="396" font-weight="bold">Image of one line</text><text x="97" y="412">162.6 mm long</text><text x="97" y="428">IFOV 7.06 mrad</text><text x="97" y="444">≈ 250 pA per pixel</text><text x="97" y="460">indoors at f/5.6</text>
+    <text x="97" y="396" font-weight="bold">Image of one line</text><text x="97" y="412">162.6 mm long</text><text x="97" y="428">IFOV 7.29 mrad</text><text x="97" y="444">≈ 65 pA per pixel</text><text x="97" y="460">indoors at f/11</text>
     <rect x="35" y="515" width="125" height="90" rx="5" fill="#fff" stroke="#7b3fa0"/>
-    <text x="97" y="536" font-weight="bold">Body</text><text x="97" y="552">box, lens plates,</text><text x="97" y="568">carriage on a rail,</text><text x="97" y="584">matte black inside</text>
+    <text x="97" y="536" font-weight="bold">Body</text><text x="97" y="552">box, focus tube,</text><text x="97" y="568">board on pillars,</text><text x="97" y="584">matte black inside</text>
   </g>
   <g stroke="#7b3fa0" stroke-width="2" fill="none">
     <line x1="97" y1="165" x2="97" y2="193" marker-end="url(#ao)"/>
@@ -240,7 +240,7 @@
   <text x="1225" y="117" font-size="10">TMC2209 + NEMA17</text>
   <text x="1225" y="131" font-size="10">GT2 belt 1:5, 16x microstep</text>
   <text x="1225" y="145" font-size="10">one step = one line</text>
-  <text x="1225" y="159" font-size="10">0.404° ≈ 18 microsteps</text>
+  <text x="1225" y="159" font-size="10">0.417° ≈ 18.5 microsteps</text>
   <text x="1225" y="173" font-size="10">axis through entrance pupil</text>
   <text x="1225" y="187" font-size="10">mirror scanner later</text>
   <path d="M1172,428 L1195,428 L1195,180 L1213,180" stroke="#1f5fa8" stroke-width="2" fill="none" marker-end="url(#ad)"/>
@@ -259,7 +259,7 @@
   <g font-size="12" fill="#111">
     <rect x="35" y="720" width="160" height="95" rx="5" fill="#fff" stroke="#1f5fa8"/>
     <text x="45" y="740" font-weight="bold">1. Step and settle</text>
-    <text x="45" y="758" font-size="11">turntable moves 0.404°</text>
+    <text x="45" y="758" font-size="11">turntable moves 0.417°</text>
     <text x="45" y="774" font-size="11">wait 10 to 50 ms</text>
     <text x="45" y="790" font-size="11">WiFi may send here</text>
 
@@ -301,8 +301,8 @@
     <line x1="1035" y1="767" x2="1053" y2="767" marker-end="url(#ad)"/>
   </g>
   <g font-size="11" fill="#333">
-    <text x="35" y="845">Budget at 250 pA indoors: ≈ 1.1 V swing per 18.8 ms exposure, shot noise ≈ 180 µV rms at the output, ADC noise ≈ 40 µV rms, full well ≈ 66 million electrons.</text>
-    <text x="35" y="863">Line time with the turntable ≈ 45 ms (stop and stare), a 360° panorama is ≈ 128 x 891 px and takes ≈ 40 s.</text>
+    <text x="35" y="845">Budget at 65 pA indoors (f/11): ≈ 0.29 V swing per 18.8 ms exposure, shot noise ≈ 92 µV rms at the output, ADC noise ≈ 40 µV rms, full well ≈ 66 million electrons.</text>
+    <text x="35" y="863">Line time with the turntable ≈ 45 ms (stop and stare), a 360° panorama is ≈ 128 x 863 px and takes ≈ 40 s.</text>
     <text x="35" y="881">Steps 3 and 5 take 256 conversions per line. With 10 µs settling per sample that is ≈ 2.6 ms, with slow mux settling (220k load, 50 pF) it grows to ≈ 33 ms.</text>
     <text x="35" y="899">Parts chosen: MUX36S16 (both levels), OPA4323 buffers, OPA320 driver, TPS7A49 LDOs, TPS62933F buck, TPS7A2033. Power values in docs/power-design.md.</text>
     <text x="35" y="917">The first fab populates channel 1 only, it is measured (leakage, conversion gain, noise) before the other 112 pixels go on.</text>
